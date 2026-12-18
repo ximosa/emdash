@@ -17,11 +17,13 @@ const contactInput = z.object({
 	website: z.string().max(0).optional(),
 });
 
+const settingsInput = z.object({ recipientAddress: z.string().trim().email().max(254) });
+
 export function createPlugin() {
 	return definePlugin({
 		id: pluginId,
 		version: "1.0.0",
-		capabilities: ["email:send", "email:provide", "network:fetch"],
+		capabilities: ["email:send", "hooks.email-transport:register", "network:request"],
 		allowedHosts: ["api.resend.com"],
 		admin: { pages: adminPages },
 		hooks: {
@@ -66,9 +68,10 @@ export function createPlugin() {
 				}),
 			},
 			"settings/save": {
-				input: z.object({ recipientAddress: z.string().trim().email().max(254) }),
+				input: settingsInput,
 				handler: async (ctx) => {
-					await ctx.kv.set("settings:recipientAddress", ctx.input.recipientAddress);
+					const { recipientAddress } = settingsInput.parse(ctx.input);
+					await ctx.kv.set("settings:recipientAddress", recipientAddress);
 					return { success: true };
 				},
 			},
@@ -76,7 +79,9 @@ export function createPlugin() {
 				public: true,
 				input: contactInput,
 				handler: async (ctx) => {
-					const { name, email, company, projectType, message, website } = ctx.input;
+					const { name, email, company, projectType, message, website } = contactInput.parse(
+						ctx.input,
+					);
 					// Honeypot for basic bot filtering. Return a success-shaped response to bots.
 					if (website) return { success: true };
 					if (!ctx.email) {

@@ -10,7 +10,7 @@ export function contactFormPlugin(entrypoint: string): PluginDescriptor {
 		entrypoint,
 		adminEntry: entrypoint.replace(/runtime\.ts$/, "admin.tsx"),
 		adminPages: [{ path: "/settings", label: "Formulario de contacto", icon: "mail" }],
-		capabilities: ["email:send", "email:provide", "network:fetch"],
+		capabilities: ["email:send", "hooks.email-transport:register", "network:request"],
 		allowedHosts: ["api.resend.com"],
 	};
 }

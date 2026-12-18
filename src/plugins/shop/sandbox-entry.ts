@@ -1,5 +1,4 @@
-import { definePlugin } from "emdash";
-import type { PluginContext } from "emdash";
+import type { PluginContext, SandboxedPlugin, SandboxedRouteContext } from "emdash/plugin";
 import { z } from "astro/zod";
 
 const API_LIVE = "https://api-m.paypal.com";
@@ -8,18 +7,21 @@ const API_SANDBOX = "https://api-m.sandbox.paypal.com";
 type CartLine = { slug: string; qty: number };
 
 /** Minimal shape of the standard-format route context we rely on. */
-type RouteCtx<TInput> = {
+type RouteCtx<TInput> = Omit<SandboxedRouteContext, "input"> & {
 	input: TInput;
-	request: { url: string; json(): Promise<unknown> };
 };
 
 /**
  * Admin routes have no input schema, so the parsed body is not always
- * pre-populated. Fall back to reading the request ourselves.
+ * pre-populated. Fall back to reading the request ourselves when available.
  */
 async function readBody(routeCtx: RouteCtx<unknown>): Promise<unknown> {
+	const req = routeCtx.request as SandboxedRouteContext["request"] & {
+		json?: () => Promise<unknown>;
+	};
+	if (typeof req.json !== "function") return null;
 	try {
-		return await routeCtx.request.json();
+		return await req.json();
 	} catch {
 		return null;
 	}
@@ -141,7 +143,7 @@ function buildCart(catalogue: Product[], lines: CartLine[]) {
 	return { items: resolved, total };
 }
 
-export default definePlugin({
+const plugin: SandboxedPlugin = {
 	hooks: {},
 
 	routes: {
@@ -449,7 +451,9 @@ export default definePlugin({
 			},
 		},
 	},
-});
+};
+
+export default plugin;
 
 async function buildSettingsBlocks(ctx: PluginContext) {
 	const [clientId, mode, currency] = await Promise.all([

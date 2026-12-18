@@ -9,7 +9,7 @@ export function shopPlugin(entrypoint: string): PluginDescriptor {
 		format: "standard",
 		entrypoint,
 		options: {},
-		capabilities: ["read:content", "network:fetch"],
+		capabilities: ["content:read", "network:request"],
 		allowedHosts: ["api-m.paypal.com", "api-m.sandbox.paypal.com"],
 		storage: {
 			orders: {
