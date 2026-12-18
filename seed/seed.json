@@ -66,6 +66,43 @@
 				}
 			]
 		}
+		,
+		{
+			"slug": "products",
+			"label": "Productos",
+			"labelSingular": "Producto",
+			"supports": ["drafts", "search", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Nombre",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "price",
+					"label": "Precio",
+					"type": "number",
+					"required": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Imagen",
+					"type": "image"
+				},
+				{
+					"slug": "description",
+					"label": "Descripcion",
+					"type": "text"
+				},
+				{
+					"slug": "available",
+					"label": "Disponible",
+					"type": "boolean"
+				}
+			]
+		}
 	],
 
 	"taxonomies": [

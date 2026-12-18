@@ -1,0 +1,260 @@
+---
+import { getEmDashCollection, getSiteSettings } from "emdash";
+import type { MediaValue } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const { entries: products } = await getEmDashCollection("products", {
+	status: "published",
+	orderBy: { created_at: "desc" },
+});
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seo = {
+	title: siteTitle ? `Productos | ${siteTitle}` : "Productos",
+	description: "Productos y servicios disponibles.",
+};
+
+const currency = "EUR";
+
+type ProductRow = {
+	slug: string;
+	title: string;
+	price: number;
+	description: string;
+	image: MediaValue | string | undefined;
+	available: boolean;
+};
+
+const rows: ProductRow[] = products.map((product) => {
+	const data = product.data as unknown as {
+		title?: string;
+		price?: number;
+		description?: string;
+		featured_image?: MediaValue | string;
+		available?: boolean;
+	};
+	return {
+		slug: product.id,
+		title: typeof data.title === "string" ? data.title : product.id,
+		price: typeof data.price === "number" ? data.price : 0,
+		description: typeof data.description === "string" ? data.description : "",
+		image: data.featured_image,
+		available: data.available !== false,
+	};
+});
+---
+
+<Base title={seo.title} description={seo.description}>
+	<div class="shop">
+		<header class="shop-header">
+			<h1 class="shop-title">Productos</h1>
+			<p class="shop-intro">
+				Selecciona lo que necesites. El pago se completa de forma segura con PayPal.
+			</p>
+		</header>
+
+		{
+			rows.length === 0 ? (
+				<p class="shop-empty">Todavia no hay productos publicados.</p>
+			) : (
+				<ul class="product-grid">
+					{rows.map((product) => (
+						<li class="product-card">
+							<div class="product-media">
+								{product.image ? (
+									<Image image={product.image} alt={product.title} />
+								) : (
+									<div class="product-placeholder" aria-hidden="true" />
+								)}
+							</div>
+							<div class="product-body">
+								<h2 class="product-name">{product.title}</h2>
+								{product.description && (
+									<p class="product-desc">{product.description}</p>
+								)}
+								<div class="product-footer">
+									<span class="product-price">
+										{new Intl.NumberFormat("es-ES", {
+											style: "currency",
+											currency,
+										}).format(product.price)}
+									</span>
+									<button
+										type="button"
+										class="product-add"
+										data-add
+										data-slug={product.slug}
+										data-title={product.title}
+										data-price={product.price}
+										disabled={!product.available}
+									>
+										{product.available ? "Anadir al carrito" : "Agotado"}
+									</button>
+								</div>
+							</div>
+						</li>
+					))}
+				</ul>
+			)
+		}
+
+		<p class="shop-toast" data-toast role="status" aria-live="polite"></p>
+	</div>
+</Base>
+
+<script>
+	import { addToCart, readCart } from "../scripts/cart";
+
+	const toast = document.querySelector<HTMLElement>("[data-toast]");
+
+	function annotate() {
+		document.querySelectorAll<HTMLButtonElement>("[data-add]").forEach((button) => {
+			const inCart = readCart()
+				.filter((i) => i.slug === button.dataset.slug)
+				.reduce((n, i) => n + i.qty, 0);
+			button.dataset.inCart = String(inCart);
+		});
+	}
+
+	document.querySelectorAll<HTMLButtonElement>("[data-add]").forEach((button) => {
+		button.addEventListener("click", () => {
+			addToCart({
+				slug: button.dataset.slug ?? "",
+				title: button.dataset.title ?? "",
+				price: Number(button.dataset.price ?? 0),
+				qty: 1,
+			});
+
+			const original = button.textContent;
+			button.textContent = "Anadido";
+			setTimeout(() => {
+				button.textContent = original;
+			}, 1200);
+
+			if (toast) {
+				toast.textContent = `${button.dataset.title} anadido al carrito`;
+				setTimeout(() => {
+					toast.textContent = "";
+				}, 2000);
+			}
+		});
+	});
+
+	annotate();
+	window.addEventListener("cart:change", annotate);
+</script>
+
+<style>
+	.shop {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		padding: var(--spacing-16) var(--spacing-6);
+	}
+
+	.shop-header {
+		max-width: 60ch;
+		margin-bottom: var(--spacing-10);
+	}
+
+	.shop-title {
+		font-size: clamp(1.75rem, 4vw, var(--font-size-3xl));
+		font-weight: 700;
+		margin-bottom: var(--spacing-2);
+	}
+
+	.shop-intro {
+		color: var(--color-text-secondary);
+	}
+
+	.product-grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: var(--spacing-8);
+	}
+
+	.product-card {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+		background: var(--color-bg);
+	}
+
+	.product-media :global(img) {
+		width: 100%;
+		height: 180px;
+		object-fit: cover;
+		display: block;
+	}
+
+	.product-placeholder {
+		height: 180px;
+		background: var(--color-surface);
+	}
+
+	.product-body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-2);
+		padding: var(--spacing-5);
+		flex: 1;
+	}
+
+	.product-name {
+		font-size: var(--font-size-lg);
+		font-weight: 600;
+	}
+
+	.product-desc {
+		font-size: var(--font-size-sm);
+		color: var(--color-text-secondary);
+		flex: 1;
+	}
+
+	.product-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		margin-top: var(--spacing-2);
+	}
+
+	.product-price {
+		font-weight: 600;
+		font-size: var(--font-size-lg);
+	}
+
+	.product-add {
+		padding: var(--spacing-2) var(--spacing-4);
+		background: var(--color-accent);
+		color: var(--color-on-accent);
+		border: none;
+		border-radius: var(--radius);
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.product-add:disabled {
+		background: var(--color-surface);
+		color: var(--color-muted);
+		cursor: not-allowed;
+	}
+
+	.shop-toast {
+		margin-top: var(--spacing-6);
+		min-height: 1.2em;
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+
+	.shop-empty {
+		color: var(--color-text-secondary);
+	}
+</style>

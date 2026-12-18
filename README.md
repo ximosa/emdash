@@ -15,7 +15,8 @@ A clean, minimal blog built with [EmDash](https://github.com/emdash-cms/emdash) 
 - RSS feed
 - SEO metadata and JSON-LD
 - Dark/light mode
-- Forms plugin and webhook notifier
+- Contact form with Resend email delivery
+- Webhook notifier
 
 ## Pages
 
@@ -51,6 +52,20 @@ pnpm install
 pnpm bootstrap
 pnpm dev
 ```
+
+## Contact Form Email
+
+The `/contacto` form is provided by the first-party `webgae-contact-form` plugin. It validates submissions, filters basic bot traffic with a honeypot field, and sends messages through EmDash's email pipeline.
+
+For local development, EmDash uses its development email provider when no provider is selected. Submissions are written to the dev server terminal; no Resend account or paid Cloudflare plan is needed to check the form flow.
+
+To deliver real email:
+
+1. In the EmDash admin, open Plugins → **Formulario de contacto** and set the destination inbox.
+2. Set `RESEND_API_KEY` as a Worker secret and `CONTACT_FROM` as the verified sender address in Cloudflare. For local development, put both values in the ignored `.dev.vars` file.
+3. Open Settings → Email and select **webgae-contact-form** as the active provider.
+
+Do not commit `.dev.vars` or paste the API key into source files.
 
 ## Deploying
 

@@ -1,8 +1,11 @@
 import cloudflare from "@astrojs/cloudflare";
+import { fileURLToPath } from "node:url";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
+import { contactFormPlugin } from "./src/plugins/contact-form/index.ts";
+import { shopPlugin } from "./src/plugins/shop/index.ts";
 
 export default defineConfig({
 	output: "server",
@@ -16,6 +19,20 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto" }),
 			storage: r2({ binding: "MEDIA" }),
+			plugins: [
+				contactFormPlugin(
+					fileURLToPath(new URL("./src/plugins/contact-form/runtime.ts", import.meta.url)).replaceAll(
+						"\\",
+						"/",
+				),
+			),
+			shopPlugin(
+				fileURLToPath(new URL("./src/plugins/shop/sandbox-entry.ts", import.meta.url)).replaceAll(
+					"\\",
+					"/",
+				),
+			),
+		],
 		}),
 	],
 	fonts: [

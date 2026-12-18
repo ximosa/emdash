@@ -34,27 +34,28 @@ const seoDescription =
 
 			<form
 				class="contact-form"
-				action="https://formsubmit.co/info@webgae.com"
+				action="/_emdash/api/plugins/webgae-contact-form/send"
 				method="post"
 			>
-				<input type="hidden" name="_subject" value="Nueva solicitud desde webgae.com" />
-				<input type="hidden" name="_cc" value="ximosa@gmail.com" />
-				<input type="hidden" name="_captcha" value="false" />
+				<label class="contact-honeypot" aria-hidden="true">
+					No rellenar
+					<input type="text" name="website" tabindex="-1" autocomplete="off" />
+				</label>
 				<label>
 					Nombre
-					<input type="text" name="nombre" required />
+					<input type="text" name="name" autocomplete="name" minlength="2" maxlength="100" required />
 				</label>
 				<label>
 					Email
-					<input type="email" name="email" required />
+					<input type="email" name="email" autocomplete="email" maxlength="254" required />
 				</label>
 				<label>
 					Empresa
-					<input type="text" name="empresa" />
+					<input type="text" name="company" maxlength="120" />
 				</label>
 				<label>
 					Tipo de proyecto
-					<select name="tipo">
+					<select name="projectType">
 						<option>Web corporativa</option>
 						<option>Landing de conversion</option>
 						<option>Ecommerce</option>
@@ -64,17 +65,54 @@ const seoDescription =
 				<label>
 					Mensaje
 					<textarea
-						name="mensaje"
+						name="message"
 						rows={5}
+						minlength="10"
+						maxlength="5000"
 						placeholder="Objetivos, plazos y contexto del proyecto"
 						required
 					></textarea>
 				</label>
+				<p class="contact-status" role="status" aria-live="polite"></p>
 				<button type="submit">Enviar solicitud</button>
 			</form>
 		</div>
 	</section>
 </Base>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>(".contact-form");
+	const status = form?.querySelector<HTMLElement>(".contact-status");
+	const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+	form?.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		if (!status || !submitButton) return;
+
+		status.textContent = "Enviando tu mensaje…";
+		submitButton.disabled = true;
+		try {
+			const response = await fetch(form.action, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(Object.fromEntries(new FormData(form))),
+			});
+			const result = (await response.json()) as { success?: boolean; error?: string };
+			if (!response.ok || !result.success) {
+				throw new Error(result.error || "No se pudo enviar el mensaje.");
+			}
+
+			form.reset();
+			status.textContent = "Gracias. Hemos recibido tu mensaje y te responderemos pronto.";
+		} catch (error) {
+			status.textContent = error instanceof Error
+				? error.message
+				: "No se pudo enviar el mensaje. Inténtalo de nuevo.";
+		} finally {
+			submitButton.disabled = false;
+		}
+	});
+</script>
 
 <style>
 	.contact {
@@ -137,6 +175,19 @@ const seoDescription =
 	.contact-form {
 		display: grid;
 		gap: var(--spacing-4);
+	}
+
+	.contact-honeypot {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.contact-status:empty {
+		display: none;
 	}
 
 	.contact-form label {
