@@ -116,11 +116,6 @@ const headerMenu = await getMenu("header");
 								</a>
 							))
 						}
-						<a href="/productos">Productos</a>
-						<a href="/carrito" class="cart-link" data-cart-link>
-							Carrito
-							<span class="cart-count" data-cart-count hidden>0</span>
-						</a>
 					</div>
 				</div>
 			</nav>
@@ -151,14 +146,12 @@ const headerMenu = await getMenu("header");
 							<li><a href="/#proceso">Proceso</a></li>
 							<li><a href="/#proyectos">Proyectos</a></li>
 							<li><a href="/posts">Blog</a></li>
-							<li><a href="/contacto">Contacto</a></li>
 						</ul>
 					</div>
 					<div class="footer-nav">
 						<h4 class="footer-heading">Recursos</h4>
 						<ul class="footer-links">
 							<li><a href="/sobre-mi">Sobre mi</a></li>
-							<li><a href="/contacto">Contacto</a></li>
 							<li><a href="/rss.xml">Canal RSS</a></li>
 							<li><a href="/_emdash/admin">Acceder al admin</a></li>
 						</ul>
@@ -319,22 +312,6 @@ const headerMenu = await getMenu("header");
 						root.classList.toggle("dark", e.matches);
 					}
 				});
-		</script>
-
-		<script>
-			// Keep the header cart badge in sync with the cart in localStorage.
-			import { cartCount } from "../scripts/cart";
-
-			function paintCartBadge() {
-				const badge = document.querySelector<HTMLElement>("[data-cart-count]");
-				if (!badge) return;
-				const count = cartCount();
-				badge.textContent = String(count);
-				badge.hidden = count === 0;
-			}
-
-			paintCartBadge();
-			window.addEventListener("cart:change", paintCartBadge);
 		</script>
 
 		<style is:global>
@@ -627,31 +604,6 @@ const headerMenu = await getMenu("header");
 
 			.nav-links a:hover {
 				color: var(--color-accent);
-			}
-
-			.nav-links .cart-link {
-				display: inline-flex;
-				align-items: center;
-				gap: var(--spacing-1);
-			}
-
-			.nav-links .cart-count {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				min-width: 18px;
-				height: 18px;
-				padding: 0 5px;
-				border-radius: 999px;
-				background: var(--color-accent);
-				color: var(--color-on-accent);
-				font-size: 11px;
-				font-weight: 600;
-				line-height: 1;
-			}
-
-			.nav-links .cart-count[hidden] {
-				display: none;
 			}
 
 			/* Search styling */
