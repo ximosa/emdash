@@ -992,3 +992,64 @@ h1 {
 		animation: none;
 	}
 }
+
+/* ------------------------------------------------------------------ */
+/* Hero Grid (sobre-mi y otras páginas)                              */
+/* ------------------------------------------------------------------ */
+
+.hero-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+	gap: clamp(32px, 5vw, 64px);
+	align-items: center;
+	padding-block: clamp(56px, 8vw, 104px);
+}
+
+/* Hero copy within hero-grid */
+.hero-copy {
+	display: grid;
+	gap: var(--spacing-6);
+	justify-items: start;
+	min-width: 0;
+}
+
+/* Hero body - the paragraph "Me especializo en..." */
+.hero-body {
+	font-family: var(--font-sans);
+	font-size: clamp(0.875rem, 1.5vw, 1rem);
+	line-height: 1.6;
+	color: var(--color-text-secondary);
+	margin-top: calc(var(--spacing-4));
+}
+
+/* Stack tiles */
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+@media (max-width: 960px) {
+	.tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.tiles {
+		grid-template-columns: 1fr;
+	}
+}
+
+.tiles li:hover .tile-mark {
+	transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tiles li:hover .tile-mark {
+		transform: none;
+	}
+}
