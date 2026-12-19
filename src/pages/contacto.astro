@@ -6,75 +6,180 @@ import { resolveBlogSiteIdentity } from "../utils/site-identity";
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const seoTitle = `Contacto | ${siteTitle}`;
 const seoDescription =
-	"Escribenos para contar tu proyecto web. Respondemos personalmente a cada mensaje.";
+	"Cuéntanos tu proyecto web y te responderemos por email con los siguientes pasos. Sin compromiso.";
 ---
 
 <Base title={seoTitle} description={seoDescription}>
 	<section class="contact">
 		<header class="hero">
 			<p class="eyebrow">Contacto</p>
-			<h1>Cuenta tu proyecto</h1>
-			<p>
-				Rellena el formulario y te respondemos a tu correo. Si lo prefieres, tambien
-				puedes escribirnos directamente a <a href="mailto:info@webgae.com">info@webgae.com</a>.
+			<h1>Hablemos de tu proyecto</h1>
+			<p class="hero-text">
+				Cuéntanos qué necesitas y te responderemos por email con los siguientes pasos.
+				Sin compromiso: primero escuchamos, después proponemos.
 			</p>
 		</header>
 
-		<form id="contact-form" class="form" method="post" action="/api/contacto" novalidate>
-			<div class="field">
-				<label for="nombre">Nombre</label>
-				<input
-					id="nombre"
-					name="nombre"
-					type="text"
-					autocomplete="name"
-					required
-					maxlength="100"
-					placeholder="Tu nombre"
-				/>
-			</div>
+		<div class="layout">
+			<aside class="info">
+				<div class="card">
+					<h2>Email directo</h2>
+					<p>
+						Si lo prefieres, escríbenos directamente a
+						<a class="direct-email" href="mailto:info@webgae.com">info@webgae.com</a>.
+					</p>
+				</div>
 
-			<div class="field">
-				<label for="email">Email</label>
-				<input
-					id="email"
-					name="email"
-					type="email"
-					autocomplete="email"
-					required
-					maxlength="254"
-					placeholder="tu@email.com"
-				/>
-			</div>
+				<div class="card">
+					<h2>Qué pasa después de enviar</h2>
+					<ol class="steps">
+						<li>
+							<span class="step-number">01</span>
+							<div>
+								<h3>Leemos tu mensaje</h3>
+								<p>Lo revisa una persona, no un robot.</p>
+							</div>
+						</li>
+						<li>
+							<span class="step-number">02</span>
+							<div>
+								<h3>Te respondemos</h3>
+								<p>Con dudas o con una propuesta de siguientes pasos.</p>
+							</div>
+						</li>
+						<li>
+							<span class="step-number">03</span>
+							<div>
+								<h3>Lo planificamos</h3>
+								<p>Alcance, tiempos y presupuesto claros desde el inicio.</p>
+							</div>
+						</li>
+					</ol>
+				</div>
 
-			<div class="field">
-				<label for="mensaje">Mensaje</label>
-				<textarea
-					id="mensaje"
-					name="mensaje"
-					rows="6"
-					required
-					maxlength="5000"
-					placeholder="Cuentanos que necesitas…"></textarea>
-			</div>
+				<div class="card">
+					<h2>También te puede interesar</h2>
+					<ul class="chips">
+						<li><a href="/servicios">Web corporativa</a></li>
+						<li><a href="/servicios">Tienda online</a></li>
+						<li><a href="/servicios">Landing page</a></li>
+						<li><a href="/servicios">Mantenimiento web</a></li>
+					</ul>
+				</div>
+			</aside>
 
-			<!-- Honeypot anti-spam: los bots rellenan este campo y el endpoint lo descarta en silencio. -->
-			<div class="honeypot" aria-hidden="true">
-				<label>
-					Empresa
-					<input name="empresa" type="text" tabindex="-1" autocomplete="off" />
-				</label>
-			</div>
+			<div class="form-wrap">
+				<form id="contact-form" class="form" method="post" action="/api/contacto" novalidate>
+					<div class="row">
+						<div class="field">
+							<label for="nombre">Nombre <span class="required" aria-hidden="true">*</span></label>
+							<input
+								id="nombre"
+								name="nombre"
+								type="text"
+								autocomplete="name"
+								required
+								maxlength="100"
+								placeholder="Tu nombre"
+							/>
+						</div>
+						<div class="field">
+							<label for="email">Email <span class="required" aria-hidden="true">*</span></label>
+							<input
+								id="email"
+								name="email"
+								type="email"
+								autocomplete="email"
+								required
+								maxlength="254"
+								placeholder="tu@email.com"
+							/>
+						</div>
+					</div>
 
-			<button type="submit" class="submit" id="contact-submit">Enviar mensaje</button>
-			<p id="contact-status" class="status" role="status" aria-live="polite"></p>
-			<noscript>
-				<p class="status status-error">
-					Este formulario necesita JavaScript. Escríbenos a
-					<a href="mailto:info@webgae.com">info@webgae.com</a>.
-				</p>
-			</noscript>
-		</form>
+					<div class="row">
+						<div class="field">
+							<label for="empresa">Empresa <span class="optional">(opcional)</span></label>
+							<input
+								id="empresa"
+								name="empresa"
+								type="text"
+								autocomplete="organization"
+								maxlength="100"
+								placeholder="Nombre de tu empresa"
+							/>
+						</div>
+						<div class="field">
+							<label for="telefono">Teléfono <span class="optional">(opcional)</span></label>
+							<input
+								id="telefono"
+								name="telefono"
+								type="tel"
+								autocomplete="tel"
+								maxlength="30"
+								placeholder="+34 600 000 000"
+							/>
+						</div>
+					</div>
+
+					<div class="field">
+						<label for="mensaje">Mensaje <span class="required" aria-hidden="true">*</span></label>
+						<textarea
+							id="mensaje"
+							name="mensaje"
+							rows="6"
+							required
+							maxlength="5000"
+							placeholder="Cuéntanos tu idea, negocio y plazos aproximados…"
+						></textarea>
+					</div>
+
+					<!-- Honeypot anti-spam: los bots rellenan este campo y el endpoint lo descarta en silencio. -->
+					<div class="honeypot" aria-hidden="true">
+						<label>
+							Web
+							<input name="web" type="text" tabindex="-1" autocomplete="off" />
+						</label>
+					</div>
+
+					<p id="contact-status" class="status" role="alert" aria-live="polite" hidden></p>
+
+					<button type="submit" class="submit" id="contact-submit">Enviar mensaje</button>
+					<p class="privacy">
+						Al enviar aceptas que usemos tus datos únicamente para responder a tu consulta.
+						Sin spam ni cesiones a terceros.
+					</p>
+					<noscript>
+						<p class="status status-error" role="alert">
+							Este formulario necesita JavaScript. Escríbenos a
+							<a href="mailto:info@webgae.com">info@webgae.com</a>.
+						</p>
+					</noscript>
+				</form>
+
+				<div id="contact-success" class="success" hidden>
+					<svg
+						class="success-icon"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+					>
+						<circle cx="12" cy="12" r="10"></circle>
+						<path d="m9 12 2 2 4-4"></path>
+					</svg>
+					<h2>Mensaje enviado</h2>
+					<p>
+						Gracias por escribirnos. Hemos recibido tu mensaje y te responderemos por email
+						en breve.
+					</p>
+					<button type="button" class="submit" id="contact-again">Enviar otro mensaje</button>
+				</div>
+			</div>
+		</div>
 	</section>
 </Base>
 
@@ -82,15 +187,31 @@ const seoDescription =
 	const form = document.querySelector<HTMLFormElement>("#contact-form");
 	const submit = document.querySelector<HTMLButtonElement>("#contact-submit");
 	const status = document.querySelector<HTMLParagraphElement>("#contact-status");
+	const success = document.querySelector<HTMLDivElement>("#contact-success");
+	const again = document.querySelector<HTMLButtonElement>("#contact-again");
+
+	function showStatus(message: string, isError: boolean) {
+		if (!status) return;
+		status.hidden = false;
+		status.className = isError ? "status status-error" : "status";
+		status.textContent = message;
+	}
 
 	form?.addEventListener("submit", async (event) => {
 		event.preventDefault();
-		if (!form || !submit || !status) return;
+		if (!form || !submit || !status || !success) return;
+
+		// Validación nativa antes de intentar el envío (el form usa novalidate).
+		if (!form.checkValidity()) {
+			showStatus("Revisa los campos marcados antes de enviar.", true);
+			form.reportValidity();
+			return;
+		}
 
 		const data = Object.fromEntries(new FormData(form).entries());
 		submit.disabled = true;
-		status.className = "status";
-		status.textContent = "Enviando…";
+		submit.textContent = "Enviando…";
+		status.hidden = true;
 
 		try {
 			const response = await fetch("/api/contacto", {
@@ -105,19 +226,28 @@ const seoDescription =
 
 			if (response.ok && result?.ok) {
 				form.reset();
-				status.className = "status status-success";
-				status.textContent = "Mensaje enviado. Gracias, te responderemos en breve.";
+				form.hidden = true;
+				success.hidden = false;
 			} else {
-				status.className = "status status-error";
-				status.textContent =
-					result?.error ?? "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.";
+				showStatus(
+					result?.error ?? "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.",
+					true,
+				);
 			}
 		} catch {
-			status.className = "status status-error";
-			status.textContent = "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.";
+			showStatus("No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.", true);
 		} finally {
 			submit.disabled = false;
+			submit.textContent = "Enviar mensaje";
 		}
+	});
+
+	again?.addEventListener("click", () => {
+		if (!form || !success) return;
+		success.hidden = true;
+		form.hidden = false;
+		if (status) status.hidden = true;
+		form.querySelector<HTMLElement>("#nombre")?.focus();
 	});
 </script>
 
@@ -127,7 +257,7 @@ const seoDescription =
 		margin: 0 auto;
 		padding: var(--spacing-16) var(--spacing-6);
 		display: grid;
-		gap: var(--spacing-10);
+		gap: var(--spacing-12);
 	}
 
 	.hero {
@@ -148,19 +278,116 @@ const seoDescription =
 		line-height: var(--leading-tight);
 	}
 
-	.hero p {
+	.hero-text {
 		color: var(--color-text-secondary);
 		font-size: var(--font-size-lg);
 	}
 
-	.form {
-		max-width: 640px;
+	.layout {
+		display: grid;
+		grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+		gap: var(--spacing-8);
+		align-items: start;
+	}
+
+	.info {
 		display: grid;
 		gap: var(--spacing-5);
+	}
+
+	.card {
 		border: 1px solid var(--color-border);
 		border-radius: 14px;
 		padding: var(--spacing-6);
 		background: var(--color-bg-subtle);
+		display: grid;
+		gap: var(--spacing-3);
+	}
+
+	.card h2 {
+		font-size: var(--font-size-lg);
+		line-height: var(--leading-snug);
+	}
+
+	.card p {
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+	}
+
+	.direct-email {
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.steps {
+		list-style: none;
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.steps li {
+		display: flex;
+		gap: var(--spacing-3);
+		align-items: flex-start;
+	}
+
+	.step-number {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		color: var(--color-accent);
+		padding-top: 2px;
+	}
+
+	.steps h3 {
+		font-size: var(--font-size-base);
+		margin-bottom: var(--spacing-1);
+	}
+
+	.steps p {
+		font-size: var(--font-size-sm);
+	}
+
+	.chips {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-2);
+	}
+
+	.chips a {
+		display: inline-block;
+		padding: var(--spacing-1) var(--spacing-3);
+		font-size: var(--font-size-sm);
+		color: var(--color-text);
+		text-decoration: none;
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: 999px;
+		transition:
+			border-color var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.chips a:hover {
+		color: var(--color-accent);
+		border-color: var(--color-accent);
+	}
+
+	.form {
+		border: 1px solid var(--color-border);
+		border-radius: 14px;
+		padding: var(--spacing-8);
+		background: var(--color-bg-subtle);
+		display: grid;
+		gap: var(--spacing-5);
+		box-shadow: var(--shadow-dropdown);
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-4);
 	}
 
 	.field {
@@ -172,6 +399,15 @@ const seoDescription =
 		font-size: var(--font-size-sm);
 		font-weight: 600;
 		color: var(--color-text);
+	}
+
+	.required {
+		color: var(--color-accent);
+	}
+
+	.optional {
+		font-weight: 400;
+		color: var(--color-muted);
 	}
 
 	.field input,
@@ -241,25 +477,82 @@ const seoDescription =
 		cursor: wait;
 	}
 
-	.status {
-		min-height: 1.5em;
-		font-size: var(--font-size-sm);
-		color: var(--color-text-secondary);
+	.privacy {
+		font-size: var(--font-size-xs);
+		color: var(--color-muted);
+		line-height: var(--leading-relaxed);
 	}
 
-	.status-success {
-		color: var(--color-accent);
+	.status {
+		padding: var(--spacing-3) var(--spacing-4);
+		border-radius: var(--radius-lg);
+		font-size: var(--font-size-sm);
 		font-weight: 600;
 	}
 
 	.status-error {
 		color: #c0392b;
-		font-weight: 600;
+		background: color-mix(in srgb, #c0392b 8%, var(--color-bg));
+		border: 1px solid color-mix(in srgb, #c0392b 35%, var(--color-border));
+	}
+
+	.success {
+		border: 1px solid var(--color-border);
+		border-radius: 14px;
+		padding: var(--spacing-10) var(--spacing-8);
+		background: var(--color-bg-subtle);
+		box-shadow: var(--shadow-dropdown);
+		display: grid;
+		gap: var(--spacing-4);
+		justify-items: start;
+		text-align: left;
+	}
+
+	.success[hidden] {
+		display: none;
+	}
+
+	.success-icon {
+		width: 48px;
+		height: 48px;
+		color: var(--color-accent);
+	}
+
+	.success h2 {
+		font-size: var(--font-size-2xl);
+	}
+
+	.success p {
+		color: var(--color-text-secondary);
+		max-width: 52ch;
+	}
+
+	.form[hidden] {
+		display: none;
+	}
+
+	@media (max-width: 900px) {
+		.layout {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	@media (max-width: 640px) {
 		.contact {
 			padding: var(--spacing-10) var(--spacing-4);
+		}
+
+		.row {
+			grid-template-columns: 1fr;
+		}
+
+		.form,
+		.success {
+			padding: var(--spacing-5) var(--spacing-4);
+		}
+
+		.submit {
+			justify-self: stretch;
 		}
 	}
 </style>

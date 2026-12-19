@@ -5,12 +5,11 @@ export const prerender = false;
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 
-// TODO: replace "tudominio.com" with a domain verified in Resend
-// (SPF/DKIM DNS records), e.g. "Web <noreply@webgae.com>".
-// Env var CONTACT_FROM overrides this default when set.
-const DEFAULT_FROM = "Web <noreply@tudominio.com>";
+// Sender on the domain verified in Resend (SPF/DKIM records live in
+// Cloudflare DNS for webgae.com). Env var CONTACT_FROM overrides this.
+const DEFAULT_FROM = "Web <noreply@webgae.com>";
 
-// TODO: confirm the destination inbox for contact form submissions.
+// Destination inbox for contact form submissions.
 // Env var CONTACT_TO overrides this default when set.
 const DEFAULT_TO = "info@webgae.com";
 
@@ -18,6 +17,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NOMBRE_LENGTH = 100;
 const MAX_EMAIL_LENGTH = 254;
 const MAX_MENSAJE_LENGTH = 5000;
+const MAX_EMPRESA_LENGTH = 100;
+const MAX_TELEFONO_LENGTH = 30;
 
 function jsonResponse(body: { ok: boolean; error?: string; id?: string }, status = 200): Response {
 	return new Response(JSON.stringify(body), {
@@ -47,11 +48,11 @@ export const POST: APIRoute = async ({ request }) => {
 		return jsonResponse({ ok: false, error: "El cuerpo debe ser un objeto JSON." }, 400);
 	}
 
-	const { nombre, email, mensaje, empresa } = payload as Record<string, unknown>;
+	const { nombre, email, mensaje, empresa, telefono, web } = payload as Record<string, unknown>;
 
-	// Honeypot anti-spam: un campo relleno que el humano nunca ve.
+	// Honeypot anti-spam ("web"): un campo relleno que el humano nunca ve.
 	// Se responde como si todo hubiera ido bien y no se envía nada.
-	if (typeof empresa === "string" && empresa.trim().length > 0) {
+	if (typeof web === "string" && web.trim().length > 0) {
 		return jsonResponse({ ok: true }, 200);
 	}
 
@@ -74,6 +75,19 @@ export const POST: APIRoute = async ({ request }) => {
 			400,
 		);
 	}
+	// Campos opcionales del formulario profesional.
+	if (empresa !== undefined && (typeof empresa !== "string" || empresa.trim().length > MAX_EMPRESA_LENGTH)) {
+		return jsonResponse(
+			{ ok: false, error: `El campo "empresa" supera los ${MAX_EMPRESA_LENGTH} caracteres.` },
+			400,
+		);
+	}
+	if (typeof telefono === "string" && telefono.trim().length > MAX_TELEFONO_LENGTH) {
+		return jsonResponse(
+			{ ok: false, error: `El campo "telefono" supera los ${MAX_TELEFONO_LENGTH} caracteres.` },
+			400,
+		);
+	}
 
 	const apiKey = env.RESEND_API_KEY;
 	if (!apiKey) {
@@ -85,6 +99,8 @@ export const POST: APIRoute = async ({ request }) => {
 	const to = env.CONTACT_TO ?? DEFAULT_TO;
 	const nombreLimpio = cleanInline(nombre);
 	const emailLimpio = email.trim();
+	const empresaLimpia = typeof empresa === "string" ? cleanInline(empresa) : "";
+	const telefonoLimpio = typeof telefono === "string" ? cleanInline(telefono) : "";
 
 	let resendResponse: Response;
 	try {
@@ -100,9 +116,15 @@ export const POST: APIRoute = async ({ request }) => {
 				to: [to],
 				reply_to: emailLimpio,
 				subject: `Nuevo mensaje de contacto — ${nombreLimpio}`,
-				text: [`Nombre: ${nombreLimpio}`, `Email: ${emailLimpio}`, "", "Mensaje:", mensaje.trim()].join(
-					"\n",
-				),
+				text: [
+					`Nombre: ${nombreLimpio}`,
+					`Email: ${emailLimpio}`,
+					...(empresaLimpia ? [`Empresa: ${empresaLimpia}`] : []),
+					...(telefonoLimpio ? [`Teléfono: ${telefonoLimpio}`] : []),
+					"",
+					"Mensaje:",
+					mensaje.trim(),
+				].join("\n"),
 			}),
 		});
 	} catch (error) {

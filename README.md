@@ -61,7 +61,7 @@ EmDash's own system email (magic links, invites, password recovery, comment noti
 
 To deliver real email from the contact endpoint:
 
-1. Verify a sending domain in Resend and replace the `tudominio.com` placeholder at the top of `src/pages/api/contacto.ts` (or set the `CONTACT_FROM` Worker var, e.g. `Web <noreply@webgae.com>`). Optionally set `CONTACT_TO` to override the destination inbox (default: `info@webgae.com`).
+1. Verify a sending domain in Resend; the endpoint's default sender is `Web <noreply@webgae.com>` (override with the `CONTACT_FROM` Worker var). Optionally set `CONTACT_TO` to override the destination inbox (default: `info@webgae.com`).
 2. Create the API key secret (never commit it):
    ```bash
    npx wrangler secret put RESEND_API_KEY
