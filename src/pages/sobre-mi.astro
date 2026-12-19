@@ -10,6 +10,7 @@ const seoDescription =
 ---
 
 <Base title={seoTitle} description={seoDescription}>
+
 	<section class="about-hero">
 		<div class="container hero-grid">
 			<div class="hero-copy" data-hero-in>
@@ -82,36 +83,52 @@ const seoDescription =
 
 			<ul class="tiles" data-stagger>
 				<li class="tile">
-					<span class="tile-mark" aria-hidden="true">AS</span>
-					<span class="tile-label">Astro</span>
+					<div class="tech-icon astro">
+						<span class="tile-mark" aria-hidden="true">AS</span>
+						<span class="tile-label">Astro</span>
+					</div>
 				</li>
 				<li class="tile">
-					<span class="tile-mark" aria-hidden="true">NX</span>
-					<span class="tile-label">Next.js</span>
+					<div class="tech-icon nextjs">
+						<span class="tile-mark" aria-hidden="true">NX</span>
+						<span class="tile-label">Next.js</span>
+					</div>
 				</li>
 				<li class="tile">
-					<span class="tile-mark" aria-hidden="true">RE</span>
-					<span class="tile-label">React</span>
+					<div class="tech-icon react">
+						<span class="tile-mark" aria-hidden="true">RE</span>
+						<span class="tile-label">React</span>
+					</div>
 				</li>
 				<li class="tile">
-					<span class="tile-mark" aria-hidden="true">TS</span>
-					<span class="tile-label">TypeScript</span>
+					<div class="tech-icon typescript">
+						<span class="tile-mark" aria-hidden="true">TS</span>
+						<span class="tile-label">TypeScript</span>
+					</div>
 				</li>
 				<li class="tile">
-					<span class="tile-mark" aria-hidden="true">WP</span>
-					<span class="tile-label">WordPress</span>
+					<div class="tech-icon wordpress">
+						<span class="tile-mark" aria-hidden="true">WP</span>
+						<span class="tile-label">WordPress</span>
+					</div>
 				</li>
 				<li class="tile">
-					<span class="tile-mark" aria-hidden="true">ND</span>
-					<span class="tile-label">Node.js</span>
+					<div class="tech-icon nodejs">
+						<span class="tile-mark" aria-hidden="true">ND</span>
+						<span class="tile-label">Node.js</span>
+					</div>
 				</li>
 				<li class="tile">
-					<span class="tile-mark" aria-hidden="true">PHP</span>
-					<span class="tile-label">PHP</span>
+					<div class="tech-icon php">
+						<span class="tile-mark" aria-hidden="true">PHP</span>
+						<span class="tile-label">PHP</span>
+					</div>
 				</li>
 				<li class="tile">
-					<span class="tile-mark" aria-hidden="true">CF</span>
-					<span class="tile-label">Cloudflare</span>
+					<div class="tech-icon cloudflare">
+						<span class="tile-mark" aria-hidden="true">CF</span>
+						<span class="tile-label">Cloudflare</span>
+					</div>
 				</li>
 			</ul>
 		</div>
@@ -169,170 +186,5 @@ const seoDescription =
 			</div>
 		</div>
 	</section>
-</Base>
 
-<style>
-	.about-hero {
-		position: relative;
-		overflow: hidden;
-		border-bottom: 1px solid var(--color-line-soft);
-	}
-
-	.about-hero::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		background-image:
-			linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
-			linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
-		background-size: 64px 64px;
-		-webkit-mask-image: radial-gradient(900px 480px at 78% 22%, #000, transparent 78%);
-		mask-image: radial-gradient(900px 480px at 78% 22%, #000, transparent 78%);
-		pointer-events: none;
-	}
-
-	.hero-grid {
-		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-		gap: clamp(32px, 5vw, 64px);
-		align-items: center;
-		padding-block: clamp(56px, 8vw, 104px);
-	}
-
-	.hero-copy {
-		display: grid;
-		gap: var(--spacing-5);
-		justify-items: start;
-	}
-
-	.hero-copy .t-h1 {
-		max-width: 17ch;
-	}
-
-	.hero-copy .t-lead {
-		max-width: 52ch;
-	}
-
-	.hero-body {
-		max-width: 54ch;
-		font-size: 0.9375rem;
-		line-height: 1.7;
-		color: var(--color-text-secondary);
-	}
-
-	.profile {
-		min-width: 0;
-	}
-
-	/* Stack: tiles cuadrados con ficha de tinta */
-	.tiles {
-		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 12px;
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.tile {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 12px;
-		aspect-ratio: 1;
-		padding: 16px 10px;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-sm);
-		background: var(--color-surface);
-		transition:
-			transform var(--motion-base) var(--motion-ease-out),
-			background-color 0.25s ease,
-			border-color 0.25s ease,
-			box-shadow var(--motion-base) ease;
-	}
-
-	.tile:hover {
-		transform: translateY(-4px);
-		background: var(--color-surface-raised);
-		border-color: var(--color-line-strong);
-		box-shadow: var(--shadow-card-lift);
-	}
-
-	.tile-mark {
-		display: grid;
-		place-items: center;
-		width: 44px;
-		height: 44px;
-		border-radius: 50%;
-		background: #101010;
-		color: #fffdfa;
-		font-family: var(--font-mono);
-		font-size: 12px;
-		font-weight: 500;
-		letter-spacing: 0.04em;
-		transition: transform var(--motion-base) var(--motion-ease-out);
-	}
-
-	.tile:hover .tile-mark {
-		transform: translateY(-4px);
-	}
-
-	.tile-label {
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-muted);
-		text-align: center;
-	}
-
-	/* Valores */
-	.values-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 16px;
-	}
-
-	.value-card {
-		min-height: 220px;
-	}
-
-	.value-card .card__title {
-		margin-top: 6px;
-	}
-
-	.cta-wrap {
-		max-width: var(--wide-width);
-		margin: 0 auto;
-		padding: 0 var(--spacing-4) clamp(48px, 6vw, 72px);
-	}
-
-	@media (max-width: 960px) {
-		.hero-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.values-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.value-card {
-			min-height: 0;
-		}
-	}
-
-	@media (max-width: 640px) {
-		.tiles {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.tile:hover,
-		.tile:hover .tile-mark {
-			transform: none;
-		}
-	}
 </style>
