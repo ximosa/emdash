@@ -1,7 +1,6 @@
 ---
 import { getEmDashCollection, getEntryTerms } from "emdash";
 import Base from "../../layouts/Base.astro";
-import Mascot from "../../components/Mascot.astro";
 import { getReadingTime } from "../../utils/reading-time";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts");
@@ -52,7 +51,6 @@ const formatDate = (date: Date) =>
 						<span class="window-title">blog — sin entradas</span>
 					</div>
 					<div class="empty-body">
-						<Mascot class="empty-mark" variant="muted" />
 						<p>Todavía no hay artículos.</p>
 					</div>
 				</div>

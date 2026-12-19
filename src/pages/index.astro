@@ -2,7 +2,6 @@
 import { getEmDashCollection, getSiteSettings } from "emdash";
 import { Image } from "emdash/ui";
 import Base from "../layouts/Base.astro";
-import Mascot from "../components/Mascot.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
@@ -26,9 +25,6 @@ const featuredProjects = posts
 	<section class="hero">
 		<div class="container hero-inner">
 			<div class="hero-copy" data-hero-in>
-				<div class="hero-mark" aria-hidden="true">
-					<Mascot class="hero-mark-svg" />
-				</div>
 				<span class="eyebrow"><span class="dot"></span> Agencia digital · {siteTitle}</span>
 				<h1 class="t-display">
 					Desarrollo web para marcas que quieren vender más.
@@ -201,7 +197,6 @@ const featuredProjects = posts
 			{
 				featuredProjects.length === 0 ? (
 					<div class="empty-projects card" data-reveal>
-						<Mascot class="empty-mark" variant="muted" />
 						<p>
 							Aún no hay proyectos publicados. Publica contenido desde el panel
 							para mostrar casos aquí.

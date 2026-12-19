@@ -1,7 +1,8 @@
 ---
 /**
  * Marca-objeto de Webgae: una unidad "contenedor con cola" en trazo monolínea.
- * No es un personaje: no tiene cara, no sigue el ratón y no se anima.
+ * No es un personaje: no tiene cara, no sigue el ratón.
+ * Float sutil y lentísimo, respeta prefers-reduced-motion.
  * Se usa muy pequeña (20–48px) en hero, estados vacíos y CTA, nunca en el header.
  */
 interface Props {
@@ -13,7 +14,6 @@ interface Props {
 const { class: className = "", variant = "mark", title = "" } = Astro.props;
 const decorative = title === "";
 ---
-
 <svg
 	class:list={["brand-mark", `brand-mark-${variant}`, className]}
 	viewBox="0 0 64 64"
@@ -41,14 +41,51 @@ const decorative = title === "";
 </svg>
 
 <style>
-	.brand-mark {
-		display: block;
-		height: auto;
-		color: var(--color-text-secondary);
-	}
+/* ----- Efectos visuales tipo Docker ----- */
 
-	.brand-mark-muted {
-		color: var(--color-muted);
-		opacity: 0.7;
+/* Fondo gradient azulado suave vía mask-image sobre el SVG */
+.brand-mark {
+	display: block;
+	height: auto;
+	color: var(--color-text-secondary);
+	/* Gradiente radial suave que actúa como máscara de "grid tenue" */
+	mask-image: radial-gradient(ellipse at 40% 30%, #475bff 0%, transparent 70%);
+	-webkit-mask-image: radial-gradient(ellipse at 40% 30%, #475bff 0%, transparent 70%);
+	/* Sombra/brillo sutil alrededor */
+	filter: drop-shadow(0 0 12px rgba(71, 91, 255, 0.15));
+}
+
+/* ----- Animación float lentísima ----- */
+
+/* Keyframes: levantamiento muy suave de 8px en 25 segundos */
+@keyframes float-slow {
+	0% {
+		transform: translateY(0);
 	}
+	50% {
+		transform: translateY(-8px);
+	}
+	100% {
+		transform: translateY(0);
+	}
+}
+
+/* Aplicar la animación: muy lenta, infinita */
+.brand-mark {
+	animation: float-slow 25s ease-in-out infinite;
+}
+
+/* ----- Respetar prefers-reduced-motion ----- */
+@media (prefers-reduced-motion: reduce) {
+	.brand-mark {
+		animation: none !important;
+	}
+}
+
+/* Variante muted: color más suave */
+.brand-mark-muted {
+	color: var(--color-muted);
+	opacity: 0.7;
+	filter: none;
+}
 </style>
