@@ -55,15 +55,25 @@ pnpm dev
 
 ## Contact Form Email
 
-The `/contacto` form is provided by the first-party `webgae-contact-form` plugin. It validates submissions, filters basic bot traffic with a honeypot field, and sends messages through EmDash's email pipeline.
+Contact submissions are handled by `POST /api/contacto` (`src/pages/api/contacto.ts`), a JSON endpoint that validates `nombre`, `email` and `mensaje` and sends the message through the Resend HTTP API (`https://api.resend.com/emails`) using native `fetch` — no Resend SDK and no SMTP sockets. The visitor's address is used as `reply_to`; the sender (`from`) must belong to a domain verified in Resend (SPF/DKIM records).
 
-For local development, EmDash uses its development email provider when no provider is selected. Submissions are written to the dev server terminal; no Resend account or paid Cloudflare plan is needed to check the form flow.
+EmDash's own system email (magic links, invites, password recovery, comment notifications) is a separate path: it goes through the email pipeline provider selected in **Settings → Email** (built-in SMTP `emdash-builtin-smtp`, or an email provider plugin). EmDash 1.8.0 has no built-in Resend provider; the contact endpoint above does not go through Settings → Email.
 
-To deliver real email:
+To deliver real email from the contact endpoint:
 
-1. In the EmDash admin, open Plugins → **Formulario de contacto** and set the destination inbox.
-2. Set `RESEND_API_KEY` as a Worker secret and `CONTACT_FROM` as the verified sender address in Cloudflare. For local development, put both values in the ignored `.dev.vars` file.
-3. Open Settings → Email and select **webgae-contact-form** as the active provider.
+1. Verify a sending domain in Resend and replace the `tudominio.com` placeholder at the top of `src/pages/api/contacto.ts` (or set the `CONTACT_FROM` Worker var, e.g. `Web <noreply@webgae.com>`). Optionally set `CONTACT_TO` to override the destination inbox (default: `info@webgae.com`).
+2. Create the API key secret (never commit it):
+   ```bash
+   npx wrangler secret put RESEND_API_KEY
+   ```
+   For local development, put `RESEND_API_KEY` (and optionally `CONTACT_FROM` / `CONTACT_TO`) in the ignored `.dev.vars` file instead.
+3. Deploy with `pnpm deploy`, then test:
+   ```bash
+   curl -X POST https://my-emdash-site.ximosa.workers.dev/api/contacto \
+     -H "Content-Type: application/json" \
+     -d '{"nombre":"Prueba","email":"visitor@example.com","mensaje":"Hola"}'
+   ```
+   Expect `{"ok":true}` (400 for validation errors, 500 if the secret/upstream fails).
 
 Do not commit `.dev.vars` or paste the API key into source files.
 
