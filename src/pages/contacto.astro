@@ -1,0 +1,265 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seoTitle = `Contacto | ${siteTitle}`;
+const seoDescription =
+	"Escribenos para contar tu proyecto web. Respondemos personalmente a cada mensaje.";
+---
+
+<Base title={seoTitle} description={seoDescription}>
+	<section class="contact">
+		<header class="hero">
+			<p class="eyebrow">Contacto</p>
+			<h1>Cuenta tu proyecto</h1>
+			<p>
+				Rellena el formulario y te respondemos a tu correo. Si lo prefieres, tambien
+				puedes escribirnos directamente a <a href="mailto:info@webgae.com">info@webgae.com</a>.
+			</p>
+		</header>
+
+		<form id="contact-form" class="form" method="post" action="/api/contacto" novalidate>
+			<div class="field">
+				<label for="nombre">Nombre</label>
+				<input
+					id="nombre"
+					name="nombre"
+					type="text"
+					autocomplete="name"
+					required
+					maxlength="100"
+					placeholder="Tu nombre"
+				/>
+			</div>
+
+			<div class="field">
+				<label for="email">Email</label>
+				<input
+					id="email"
+					name="email"
+					type="email"
+					autocomplete="email"
+					required
+					maxlength="254"
+					placeholder="tu@email.com"
+				/>
+			</div>
+
+			<div class="field">
+				<label for="mensaje">Mensaje</label>
+				<textarea
+					id="mensaje"
+					name="mensaje"
+					rows="6"
+					required
+					maxlength="5000"
+					placeholder="Cuentanos que necesitas…"></textarea>
+			</div>
+
+			<!-- Honeypot anti-spam: los bots rellenan este campo y el endpoint lo descarta en silencio. -->
+			<div class="honeypot" aria-hidden="true">
+				<label>
+					Empresa
+					<input name="empresa" type="text" tabindex="-1" autocomplete="off" />
+				</label>
+			</div>
+
+			<button type="submit" class="submit" id="contact-submit">Enviar mensaje</button>
+			<p id="contact-status" class="status" role="status" aria-live="polite"></p>
+			<noscript>
+				<p class="status status-error">
+					Este formulario necesita JavaScript. Escríbenos a
+					<a href="mailto:info@webgae.com">info@webgae.com</a>.
+				</p>
+			</noscript>
+		</form>
+	</section>
+</Base>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>("#contact-form");
+	const submit = document.querySelector<HTMLButtonElement>("#contact-submit");
+	const status = document.querySelector<HTMLParagraphElement>("#contact-status");
+
+	form?.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		if (!form || !submit || !status) return;
+
+		const data = Object.fromEntries(new FormData(form).entries());
+		submit.disabled = true;
+		status.className = "status";
+		status.textContent = "Enviando…";
+
+		try {
+			const response = await fetch("/api/contacto", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(data),
+			});
+			const result = (await response.json().catch(() => null)) as {
+				ok?: boolean;
+				error?: string;
+			} | null;
+
+			if (response.ok && result?.ok) {
+				form.reset();
+				status.className = "status status-success";
+				status.textContent = "Mensaje enviado. Gracias, te responderemos en breve.";
+			} else {
+				status.className = "status status-error";
+				status.textContent =
+					result?.error ?? "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.";
+			}
+		} catch {
+			status.className = "status status-error";
+			status.textContent = "No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.";
+		} finally {
+			submit.disabled = false;
+		}
+	});
+</script>
+
+<style>
+	.contact {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		padding: var(--spacing-16) var(--spacing-6);
+		display: grid;
+		gap: var(--spacing-10);
+	}
+
+	.hero {
+		max-width: 72ch;
+		display: grid;
+		gap: var(--spacing-4);
+	}
+
+	.eyebrow {
+		font-size: var(--font-size-xs);
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-wider);
+		color: var(--color-muted);
+	}
+
+	.hero h1 {
+		font-size: clamp(2rem, 4vw, 3.2rem);
+		line-height: var(--leading-tight);
+	}
+
+	.hero p {
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-lg);
+	}
+
+	.form {
+		max-width: 640px;
+		display: grid;
+		gap: var(--spacing-5);
+		border: 1px solid var(--color-border);
+		border-radius: 14px;
+		padding: var(--spacing-6);
+		background: var(--color-bg-subtle);
+	}
+
+	.field {
+		display: grid;
+		gap: var(--spacing-2);
+	}
+
+	.field label {
+		font-size: var(--font-size-sm);
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	.field input,
+	.field textarea {
+		width: 100%;
+		padding: var(--spacing-3) var(--spacing-4);
+		font-family: var(--font-sans);
+		font-size: var(--font-size-base);
+		color: var(--color-text);
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		transition:
+			border-color var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.field textarea {
+		resize: vertical;
+	}
+
+	.field input::placeholder,
+	.field textarea::placeholder {
+		color: var(--color-muted);
+	}
+
+	.field input:focus,
+	.field input:focus-visible,
+	.field textarea:focus,
+	.field textarea:focus-visible {
+		outline: none;
+		border-color: var(--color-accent) !important;
+		box-shadow: 0 0 0 3px var(--color-accent-ring);
+	}
+
+	.honeypot {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	.submit {
+		justify-self: start;
+		padding: var(--spacing-3) var(--spacing-6);
+		font-family: var(--font-sans);
+		font-size: var(--font-size-base);
+		font-weight: 600;
+		color: var(--color-on-accent);
+		background: var(--color-accent);
+		border: 1px solid var(--color-accent);
+		border-radius: var(--radius-lg);
+		cursor: pointer;
+		transition:
+			background var(--transition-fast),
+			border-color var(--transition-fast);
+	}
+
+	.submit:hover:not(:disabled) {
+		background: var(--color-accent-hover);
+		border-color: var(--color-accent-hover);
+	}
+
+	.submit:disabled {
+		opacity: 0.6;
+		cursor: wait;
+	}
+
+	.status {
+		min-height: 1.5em;
+		font-size: var(--font-size-sm);
+		color: var(--color-text-secondary);
+	}
+
+	.status-success {
+		color: var(--color-accent);
+		font-weight: 600;
+	}
+
+	.status-error {
+		color: #c0392b;
+		font-weight: 600;
+	}
+
+	@media (max-width: 640px) {
+		.contact {
+			padding: var(--spacing-10) var(--spacing-4);
+		}
+	}
+</style>

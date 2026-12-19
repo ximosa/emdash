@@ -47,7 +47,13 @@ export const POST: APIRoute = async ({ request }) => {
 		return jsonResponse({ ok: false, error: "El cuerpo debe ser un objeto JSON." }, 400);
 	}
 
-	const { nombre, email, mensaje } = payload as Record<string, unknown>;
+	const { nombre, email, mensaje, empresa } = payload as Record<string, unknown>;
+
+	// Honeypot anti-spam: un campo relleno que el humano nunca ve.
+	// Se responde como si todo hubiera ido bien y no se envía nada.
+	if (typeof empresa === "string" && empresa.trim().length > 0) {
+		return jsonResponse({ ok: true }, 200);
+	}
 
 	if (!isNonEmptyString(nombre) || nombre.trim().length > MAX_NOMBRE_LENGTH) {
 		return jsonResponse(
