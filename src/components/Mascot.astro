@@ -1,0 +1,54 @@
+---
+/**
+ * Marca-objeto de Webgae: una unidad "contenedor con cola" en trazo monolínea.
+ * No es un personaje: no tiene cara, no sigue el ratón y no se anima.
+ * Se usa muy pequeña (20–48px) en hero, estados vacíos y CTA, nunca en el header.
+ */
+interface Props {
+	class?: string;
+	variant?: "mark" | "muted";
+	title?: string;
+}
+
+const { class: className = "", variant = "mark", title = "" } = Astro.props;
+const decorative = title === "";
+---
+
+<svg
+	class:list={["brand-mark", `brand-mark-${variant}`, className]}
+	viewBox="0 0 64 64"
+	width="64"
+	height="64"
+	role={decorative ? undefined : "img"}
+	aria-hidden={decorative ? "true" : undefined}
+	aria-label={decorative ? undefined : title}
+	focusable="false"
+>
+	{decorative ? null : <title>{title}</title>}
+	<g
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2.4"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	>
+		<rect x="9" y="19" width="38" height="26" rx="7"></rect>
+		<path d="M17 27h20M17 33h14"></path>
+		<path d="M47 25l10-6-3 10 3 10-10-6"></path>
+		<path d="M14 51h26" opacity="0.5"></path>
+	</g>
+	<circle cx="17" cy="15" r="2.2" fill="var(--color-accent)"></circle>
+</svg>
+
+<style>
+	.brand-mark {
+		display: block;
+		height: auto;
+		color: var(--color-text-secondary);
+	}
+
+	.brand-mark-muted {
+		color: var(--color-muted);
+		opacity: 0.7;
+	}
+</style>

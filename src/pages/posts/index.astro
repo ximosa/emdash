@@ -1,6 +1,7 @@
 ---
 import { getEmDashCollection, getEntryTerms } from "emdash";
 import Base from "../../layouts/Base.astro";
+import Mascot from "../../components/Mascot.astro";
 import { getReadingTime } from "../../utils/reading-time";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts");
@@ -30,23 +31,35 @@ const formatDate = (date: Date) =>
 	});
 ---
 
-<Base title="Todos los articulos" description="Explora todos los articulos del blog">
-	<div class="posts-page">
-		<header class="page-header">
-			<h1 class="page-title">Todos los articulos</h1>
+<Base title="Todos los artículos" description="Explora todos los artículos del blog">
+	<section class="page-header">
+		<div class="posts-container header-inner" data-hero-in>
+			<span class="eyebrow"><span class="dot"></span> Blog / Notas</span>
+			<h1 class="t-h1">Todos los artículos</h1>
 			<p class="page-description">
 				{posts.length}
-				{posts.length === 1 ? " articulo" : " articulos"}
+				{posts.length === 1 ? " artículo" : " artículos"}
 			</p>
-		</header>
+		</div>
+	</section>
 
+	<div class="posts-container posts-body">
 		{
 			sortedPosts.length === 0 ? (
-				<p class="empty">Todavia no hay articulos.</p>
+				<div class="empty window" data-reveal>
+					<div class="window-bar">
+						<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						<span class="window-title">blog — sin entradas</span>
+					</div>
+					<div class="empty-body">
+						<Mascot class="empty-mark" variant="muted" />
+						<p>Todavía no hay artículos.</p>
+					</div>
+				</div>
 			) : (
-				<div class="posts-list">
+				<div class="posts-list" data-stagger>
 					{postsWithTags.map(({ post, tags, bylines }) => (
-						<article class="post-item">
+						<article class="card post-item">
 							<a href={`/posts/${post.id}`} class="post-link">
 								<div class="post-meta">
 									{bylines.length > 0 && (
@@ -73,19 +86,25 @@ const formatDate = (date: Date) =>
 													<span class="byline-more">+{bylines.length - 2}</span>
 												)}
 											</div>
-											<span class="meta-dot" />
+											<span class="meta-dot" aria-hidden="true" />
 										</>
 									)}
 									{post.data.publishedAt && (
-										<time>{formatDate(post.data.publishedAt)}</time>
+										<time datetime={post.data.publishedAt.toISOString()}>
+											{formatDate(post.data.publishedAt)}
+										</time>
 									)}
-									{post.data.publishedAt && <span class="meta-dot" />}
+									{post.data.publishedAt && <span class="meta-dot" aria-hidden="true" />}
 									<span>{getReadingTime(post.data.content)} min de lectura</span>
 								</div>
 								<h2 class="post-title">{post.data.title}</h2>
 								{post.data.excerpt && (
 									<p class="post-excerpt">{post.data.excerpt}</p>
 								)}
+								<span class="post-more">
+									Leer artículo
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+								</span>
 							</a>
 							{tags.length > 0 && (
 								<div class="post-tags">
@@ -105,64 +124,100 @@ const formatDate = (date: Date) =>
 </Base>
 
 <style>
-	.posts-page {
-		max-width: var(--content-width);
-		margin: 0 auto;
-		padding: var(--spacing-8) var(--spacing-6) var(--spacing-16);
-	}
-
 	.page-header {
-		margin-bottom: var(--spacing-12);
+		position: relative;
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-line-soft);
 	}
 
-	.page-title {
-		font-size: var(--font-size-4xl);
-		font-weight: 700;
-		letter-spacing: var(--tracking-tight);
-		margin-bottom: var(--spacing-2);
+	.page-header::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+		background-size: 64px 64px;
+		-webkit-mask-image: radial-gradient(760px 380px at 22% 0%, #000, transparent 78%);
+		mask-image: radial-gradient(760px 380px at 22% 0%, #000, transparent 78%);
+		pointer-events: none;
+	}
+
+	.posts-container {
+		width: 100%;
+		max-width: 840px;
+		margin-inline: auto;
+		padding-inline: var(--spacing-6);
+	}
+
+	.header-inner {
+		position: relative;
+		display: grid;
+		gap: var(--spacing-4);
+		justify-items: start;
+		padding-block: clamp(56px, 8vw, 96px) clamp(32px, 5vw, 56px);
 	}
 
 	.page-description {
-		font-size: var(--font-size-lg);
+		font-family: var(--font-mono);
+		font-size: 12px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
 		color: var(--color-muted);
 	}
 
-	.empty {
-		color: var(--color-muted);
-		font-size: var(--font-size-lg);
+	.posts-body {
+		padding-block: clamp(32px, 5vw, 56px) clamp(56px, 8vw, 96px);
 	}
 
 	.posts-list {
 		display: flex;
 		flex-direction: column;
+		gap: 16px;
 	}
 
 	.post-item {
-		padding: var(--spacing-8) 0;
-		border-bottom: 1px solid var(--color-border-subtle);
+		padding: 0;
+		background: var(--color-surface);
+		transition:
+			transform 0.2s var(--motion-ease-out),
+			box-shadow 0.2s var(--motion-ease-out),
+			border-color 0.2s ease,
+			background-color 0.25s ease;
 	}
 
-	.post-item:first-child {
-		padding-top: 0;
-	}
-
-	.post-item:last-child {
-		border-bottom: none;
+	/* Sombra dura azul al pasar el ratón, como las plan cards de Docker */
+	.post-item:hover,
+	.post-item:focus-within {
+		transform: translate(-4px, -6px);
+		box-shadow: var(--shadow-card-hard);
+		border-color: var(--color-line-strong);
+		background: var(--color-surface-raised);
 	}
 
 	.post-link {
 		display: block;
+		padding: var(--spacing-6) var(--spacing-6) var(--spacing-5);
 		text-decoration: none;
 		color: inherit;
 	}
 
+	.post-link:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: -2px;
+		border-radius: var(--radius-sm);
+	}
+
 	.post-meta {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--spacing-3);
-		font-size: var(--font-size-sm);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.02em;
 		color: var(--color-muted);
-		margin-bottom: var(--spacing-2);
+		margin-bottom: var(--spacing-3);
 	}
 
 	.meta-dot {
@@ -203,18 +258,20 @@ const formatDate = (date: Date) =>
 	}
 
 	.byline-more {
-		font-size: var(--font-size-xs);
+		font-size: 11px;
 		color: var(--color-muted);
 		margin-left: 2px;
 	}
 
 	.post-title {
-		font-size: var(--font-size-2xl);
-		font-weight: 600;
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-snug);
+		font-family: var(--font-display);
+		font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+		font-weight: 400;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		color: var(--color-text);
 		margin-bottom: var(--spacing-2);
-		transition: color var(--transition-fast);
+		transition: color var(--motion-fast) ease;
 	}
 
 	.post-link:hover .post-title {
@@ -222,47 +279,107 @@ const formatDate = (date: Date) =>
 	}
 
 	.post-excerpt {
-		font-size: var(--font-size-lg);
-		line-height: var(--leading-relaxed);
+		font-size: 0.9375rem;
+		line-height: 1.65;
 		color: var(--color-text-secondary);
+		max-width: 68ch;
+	}
+
+	.post-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: var(--spacing-4);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+	}
+
+	.post-more svg {
+		width: 13px;
+		height: 13px;
+		transition: transform var(--motion-fast) var(--motion-ease-out);
+	}
+
+	.post-link:hover .post-more svg {
+		transform: translateX(3px);
 	}
 
 	.post-tags {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--spacing-2);
-		margin-top: var(--spacing-4);
+		padding: 0 var(--spacing-6) var(--spacing-6);
 	}
 
 	.post-tag {
 		display: inline-block;
-		padding: var(--tag-padding-y) var(--spacing-3);
-		font-size: var(--font-size-sm);
+		padding: 3px 8px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.04em;
 		color: var(--color-text-secondary);
-		background: var(--color-surface);
-		border-radius: var(--radius);
+		background: transparent;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-sm);
 		text-decoration: none;
 		transition:
-			color var(--transition-fast),
-			background var(--transition-fast);
+			color var(--motion-fast) ease,
+			background-color var(--motion-fast) ease,
+			border-color var(--motion-fast) ease;
 	}
 
 	.post-tag:hover {
-		color: var(--color-text);
-		background: var(--color-border);
+		color: var(--color-accent);
+		background: var(--color-accent-soft);
+		border-color: var(--color-accent-ring);
 	}
 
-	@media (max-width: 600px) {
-		.posts-page {
-			padding: var(--spacing-6) var(--spacing-4) var(--spacing-12);
+	/* Estado vacío */
+	.empty {
+		border-radius: var(--radius-md);
+	}
+
+	.empty-body {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-4);
+		padding: var(--spacing-8);
+	}
+
+	.empty-mark {
+		width: 34px;
+		flex: none;
+	}
+
+	.empty-body p {
+		color: var(--color-text-secondary);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.post-item:hover,
+		.post-item:focus-within {
+			transform: none;
 		}
 
-		.page-title {
-			font-size: var(--font-size-3xl);
+		.post-link:hover .post-more svg {
+			transform: none;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.posts-container {
+			padding-inline: var(--spacing-4);
 		}
 
-		.post-title {
-			font-size: var(--font-size-xl);
+		.post-link {
+			padding: var(--spacing-5);
+		}
+
+		.post-tags {
+			padding: 0 var(--spacing-5) var(--spacing-5);
 		}
 	}
 </style>

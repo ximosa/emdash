@@ -4,165 +4,335 @@ import Base from "../layouts/Base.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
-const seoTitle = `Sobre mi | ${siteTitle}`;
+const seoTitle = `Sobre mí | ${siteTitle}`;
 const seoDescription =
-	"Joaquin, desarrollador web especializado en React, Astro, Node.js y WordPress avanzado.";
+	"Joaquín, desarrollador web especializado en React, Astro, Node.js y WordPress avanzado.";
 ---
 
 <Base title={seoTitle} description={seoDescription}>
-	<section class="about">
-		<header class="hero">
-			<p class="eyebrow">Sobre mi</p>
-			<h1>Soy Joaquin, desarrollador web apasionado por el ecosistema moderno.</h1>
-			<p>
-				Acompano proyectos desde el concepto inicial hasta convertirlos en
-				productos digitales de alto rendimiento, priorizando siempre la
-				experiencia de usuario y la calidad del codigo.
-			</p>
-			<p>
-				Me especializo en dos mundos: el desarrollo a medida con JavaScript
-				(React, Astro, Node.js) y WordPress avanzado. Esta combinacion me
-				permite elegir la herramienta perfecta para cada problema.
-			</p>
-		</header>
-
-		<section class="stack">
-			<h2>Stack tecnologico</h2>
-			<div class="grid">
-				<article class="card">
-					<h3>Frontend y modern web</h3>
-					<ul>
-						<li>Astro y Next.js</li>
-						<li>React y TypeScript</li>
-						<li>Tailwind CSS</li>
-						<li>Web Performance (Core Web Vitals)</li>
-					</ul>
-				</article>
-				<article class="card">
-					<h3>Backend y CMS</h3>
-					<ul>
-						<li>WordPress avanzado (temas y plugins)</li>
-						<li>Node.js y PHP</li>
-						<li>Bases de datos SQL y NoSQL</li>
-						<li>Cloudflare y Serverless</li>
-					</ul>
-				</article>
+	<section class="about-hero">
+		<div class="container hero-grid">
+			<div class="hero-copy" data-hero-in>
+				<span class="eyebrow"><span class="dot"></span> Sobre mí</span>
+				<h1 class="t-h1">
+					Soy Joaquín, desarrollador web apasionado por el ecosistema moderno.
+				</h1>
+				<p class="t-lead">
+					Acompaño proyectos desde el concepto inicial hasta convertirlos en
+					productos digitales de alto rendimiento, priorizando siempre la
+					experiencia de usuario y la calidad del código.
+				</p>
+				<p class="hero-body">
+					Me especializo en dos mundos: el desarrollo a medida con JavaScript
+					(React, Astro, Node.js) y WordPress avanzado. Esta combinación me
+					permite elegir la herramienta perfecta para cada problema.
+				</p>
 			</div>
-		</section>
 
-		<section class="values">
-			<h2>Mi filosofia de trabajo</h2>
-			<div class="grid">
-				<article class="card">
-					<h3>Codigo limpio</h3>
-					<p>
-						Escribo codigo mantenible y escalable, pensando siempre en el futuro
+			<aside class="profile" data-hero-in data-delay="1" aria-label="Perfil técnico">
+				<div class="window window--dark">
+					<div class="window-bar">
+						<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						<span class="window-title">webgae — perfil.json</span>
+					</div>
+					<div class="window-body">
+						<div class="window-line">
+							<span class="window-key">rol</span>
+							<span class="window-val">desarrollador web full-stack</span>
+						</div>
+						<div class="window-line">
+							<span class="window-key">enfoque</span>
+							<span class="window-val">producto · rendimiento</span>
+						</div>
+						<div class="window-line">
+							<span class="window-key">frontend</span>
+							<span class="window-val window-accent">Astro · Next.js · React · TypeScript</span>
+						</div>
+						<div class="window-line">
+							<span class="window-key">backend</span>
+							<span class="window-val">WordPress · Node.js · PHP</span>
+						</div>
+						<div class="window-line">
+							<span class="window-key">datos</span>
+							<span class="window-val">SQL · NoSQL</span>
+						</div>
+						<div class="window-line">
+							<span class="window-key">edge</span>
+							<span class="window-val">Cloudflare · serverless</span>
+						</div>
+						<hr class="window-rule" />
+						<div class="window-line">
+							<span class="window-key">estado</span>
+							<span class="window-val">disponible para proyectos <span class="window-cursor" aria-hidden="true"></span></span>
+						</div>
+					</div>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="section stack">
+		<div class="container">
+			<header class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow"><span class="dot"></span> Herramientas</span>
+					<h2 class="t-h2">Stack tecnológico</h2>
+				</div>
+			</header>
+
+			<ul class="tiles" data-stagger>
+				<li class="tile">
+					<span class="tile-mark" aria-hidden="true">AS</span>
+					<span class="tile-label">Astro</span>
+				</li>
+				<li class="tile">
+					<span class="tile-mark" aria-hidden="true">NX</span>
+					<span class="tile-label">Next.js</span>
+				</li>
+				<li class="tile">
+					<span class="tile-mark" aria-hidden="true">RE</span>
+					<span class="tile-label">React</span>
+				</li>
+				<li class="tile">
+					<span class="tile-mark" aria-hidden="true">TS</span>
+					<span class="tile-label">TypeScript</span>
+				</li>
+				<li class="tile">
+					<span class="tile-mark" aria-hidden="true">WP</span>
+					<span class="tile-label">WordPress</span>
+				</li>
+				<li class="tile">
+					<span class="tile-mark" aria-hidden="true">ND</span>
+					<span class="tile-label">Node.js</span>
+				</li>
+				<li class="tile">
+					<span class="tile-mark" aria-hidden="true">PHP</span>
+					<span class="tile-label">PHP</span>
+				</li>
+				<li class="tile">
+					<span class="tile-mark" aria-hidden="true">CF</span>
+					<span class="tile-label">Cloudflare</span>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section values">
+		<div class="container">
+			<header class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow"><span class="dot"></span> Principios</span>
+					<h2 class="t-h2">Mi filosofía de trabajo</h2>
+				</div>
+			</header>
+
+			<div class="values-grid" data-stagger>
+				<article class="card card--hover value-card">
+					<span class="card__eyebrow">/código</span>
+					<h3 class="card__title">Código limpio</h3>
+					<p class="card__body">
+						Escribo código mantenible y escalable, pensando siempre en el futuro
 						del proyecto.
 					</p>
 				</article>
-				<article class="card">
-					<h3>Rendimiento</h3>
-					<p>
+				<article class="card card--hover value-card">
+					<span class="card__eyebrow">/perf</span>
+					<h3 class="card__title">Rendimiento</h3>
+					<p class="card__body">
 						La velocidad no es negociable. Cada milisegundo cuenta para la
 						experiencia de usuario.
 					</p>
 				</article>
-				<article class="card">
-					<h3>Transparencia</h3>
-					<p>
-						Comunicacion clara y honesta durante todo el proceso de desarrollo.
+				<article class="card card--hover value-card">
+					<span class="card__eyebrow">/proceso</span>
+					<h3 class="card__title">Transparencia</h3>
+					<p class="card__body">
+						Comunicación clara y honesta durante todo el proceso de desarrollo.
 					</p>
 				</article>
 			</div>
-		</section>
+		</div>
+	</section>
+
+	<section class="cta-wrap" data-reveal>
+		<div class="cta-band">
+			<div class="cta-band__lead">
+				<span class="eyebrow eyebrow--light"><span class="dot"></span> Contacto</span>
+				<h2 class="t-h2">Trabajemos juntos.</h2>
+				<p>Si tenés un proyecto o una idea, escribime y la analizamos.</p>
+			</div>
+			<div class="cta-band__action">
+				<a href="/contacto" class="btn btn--lg btn--zero">
+					Escribirme
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+				</a>
+			</div>
+		</div>
 	</section>
 </Base>
 
 <style>
-	.about {
-		max-width: var(--wide-width);
-		margin: 0 auto;
-		padding: var(--spacing-16) var(--spacing-6);
+	.about-hero {
+		position: relative;
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
+	.about-hero::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+		background-size: 64px 64px;
+		-webkit-mask-image: radial-gradient(900px 480px at 78% 22%, #000, transparent 78%);
+		mask-image: radial-gradient(900px 480px at 78% 22%, #000, transparent 78%);
+		pointer-events: none;
+	}
+
+	.hero-grid {
+		position: relative;
 		display: grid;
-		gap: var(--spacing-12);
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+		gap: clamp(32px, 5vw, 64px);
+		align-items: center;
+		padding-block: clamp(56px, 8vw, 104px);
 	}
 
-	.hero {
-		max-width: 72ch;
-		display: grid;
-		gap: var(--spacing-4);
-	}
-
-	.eyebrow {
-		font-size: var(--font-size-xs);
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		color: var(--color-muted);
-	}
-
-	.hero h1 {
-		font-size: clamp(2rem, 4vw, 3.2rem);
-		line-height: var(--leading-tight);
-	}
-
-	.hero p {
-		color: var(--color-text-secondary);
-		font-size: var(--font-size-lg);
-	}
-
-	.stack,
-	.values {
+	.hero-copy {
 		display: grid;
 		gap: var(--spacing-5);
+		justify-items: start;
 	}
 
-	.stack h2,
-	.values h2 {
-		font-size: clamp(1.4rem, 2.8vw, 2rem);
+	.hero-copy .t-h1 {
+		max-width: 17ch;
 	}
 
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--spacing-4);
+	.hero-copy .t-lead {
+		max-width: 52ch;
 	}
 
-	.values .grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.card {
-		border: 1px solid var(--color-border);
-		border-radius: 14px;
-		padding: var(--spacing-6);
-		background: var(--color-bg-subtle);
-	}
-
-	.card h3 {
-		margin-bottom: var(--spacing-3);
-	}
-
-	.card ul {
-		padding-left: var(--spacing-4);
-		display: grid;
-		gap: var(--spacing-2);
-	}
-
-	.card p,
-	.card li {
+	.hero-body {
+		max-width: 54ch;
+		font-size: 0.9375rem;
+		line-height: 1.7;
 		color: var(--color-text-secondary);
 	}
 
-	@media (max-width: 900px) {
-		.grid,
-		.values .grid {
+	.profile {
+		min-width: 0;
+	}
+
+	/* Stack: tiles cuadrados con ficha de tinta */
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 12px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.tile {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 12px;
+		aspect-ratio: 1;
+		padding: 16px 10px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-sm);
+		background: var(--color-surface);
+		transition:
+			transform var(--motion-base) var(--motion-ease-out),
+			background-color 0.25s ease,
+			border-color 0.25s ease,
+			box-shadow var(--motion-base) ease;
+	}
+
+	.tile:hover {
+		transform: translateY(-4px);
+		background: var(--color-surface-raised);
+		border-color: var(--color-line-strong);
+		box-shadow: var(--shadow-card-lift);
+	}
+
+	.tile-mark {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: #101010;
+		color: #fffdfa;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		transition: transform var(--motion-base) var(--motion-ease-out);
+	}
+
+	.tile:hover .tile-mark {
+		transform: translateY(-4px);
+	}
+
+	.tile-label {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+		text-align: center;
+	}
+
+	/* Valores */
+	.values-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.value-card {
+		min-height: 220px;
+	}
+
+	.value-card .card__title {
+		margin-top: 6px;
+	}
+
+	.cta-wrap {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		padding: 0 var(--spacing-4) clamp(48px, 6vw, 72px);
+	}
+
+	@media (max-width: 960px) {
+		.hero-grid {
 			grid-template-columns: 1fr;
+		}
+
+		.values-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.value-card {
+			min-height: 0;
 		}
 	}
 
 	@media (max-width: 640px) {
-		.about {
-			padding: var(--spacing-10) var(--spacing-4);
+		.tiles {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tile:hover,
+		.tile:hover .tile-mark {
+			transform: none;
 		}
 	}
 </style>

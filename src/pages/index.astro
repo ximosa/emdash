@@ -2,12 +2,13 @@
 import { getEmDashCollection, getSiteSettings } from "emdash";
 import { Image } from "emdash/ui";
 import Base from "../layouts/Base.astro";
+import Mascot from "../components/Mascot.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const seoTitle = `${siteTitle} | Agencia de desarrollo web`;
 const seoDescription =
-	"webgae disena y desarrolla sitios web rapidos, claros y orientados a resultados para negocios digitales.";
+	"webgae diseña y desarrolla sitios web rápidos, claros y orientados a resultados para negocios digitales.";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts");
 Astro.cache.set(cacheHint);
@@ -22,402 +23,573 @@ const featuredProjects = posts
 ---
 
 <Base title={seoTitle} description={seoDescription}>
-	<nav class="page-nav">
-		<a href="#servicios">Servicios</a>
-		<a href="#proceso">Proceso</a>
-		<a href="#proyectos">Proyectos</a>
-	</nav>
-
 	<section class="hero">
-		<div class="hero-copy">
-			<p class="eyebrow">Agencia digital</p>
-			<h1>
-				Desarrollo web para marcas que quieren vender mas y verse mejor.
-			</h1>
-			<p class="lead">
-				En webgae creamos webs corporativas, landings y plataformas a medida
-				con foco en velocidad, SEO y conversion.
-			</p>
-			<div class="hero-cta">
-				<a href="mailto:info@webgae.com" class="btn btn-primary">Solicitar propuesta</a>
-				<a href="/posts" class="btn btn-ghost">Ver proyectos</a>
+		<div class="container hero-inner">
+			<div class="hero-copy" data-hero-in>
+				<div class="hero-mark" aria-hidden="true">
+					<Mascot class="hero-mark-svg" />
+				</div>
+				<span class="eyebrow"><span class="dot"></span> Agencia digital · {siteTitle}</span>
+				<h1 class="t-display">
+					Desarrollo web para marcas que quieren vender más.
+				</h1>
+				<p class="t-lead">
+					En {siteTitle} creamos webs corporativas, landings y plataformas a medida
+					con foco en velocidad, SEO y conversión.
+				</p>
+				<div class="hero-actions">
+					<a href="mailto:info@webgae.com" class="btn btn--lg btn--primary">
+						Solicitar propuesta
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</a>
+					<a href="#proyectos" class="btn btn--lg btn--outline">Ver proyectos</a>
+				</div>
+				<p class="hero-meta">Astro · Headless WordPress · Core Web Vitals</p>
+			</div>
+
+			<div class="hero-visual" data-hero-in data-delay="1">
+				<div class="window window--dark">
+					<div class="window-bar">
+						<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						<span class="window-title">webgae — nuevo proyecto</span>
+					</div>
+					<div class="window-body">
+						<div class="window-line">
+							<span class="window-key">$</span>
+							<span class="window-val">webgae new proyecto</span>
+						</div>
+						<hr class="window-rule" />
+						<div class="window-line">
+							<span class="window-key">01</span>
+							<span class="window-val">estrategia y contenidos</span>
+						</div>
+						<div class="window-line">
+							<span class="window-key">02</span>
+							<span class="window-val">diseño y prototipos</span>
+						</div>
+						<div class="window-line">
+							<span class="window-key">03</span>
+							<span class="window-val">
+								desarrollo <span class="window-accent">Astro</span> ·
+								<span class="window-accent">Headless WP</span>
+							</span>
+						</div>
+						<div class="window-line">
+							<span class="window-key">04</span>
+							<span class="window-val">SEO técnico y Core Web Vitals</span>
+						</div>
+						<hr class="window-rule" />
+						<div class="window-line">
+							<span class="window-key">$</span>
+							<span class="window-val">
+								deploy --prod <span class="window-cursor" aria-hidden="true"></span>
+							</span>
+						</div>
+					</div>
+				</div>
+				<p class="hero-note">
+					<span class="hero-note-dot" aria-hidden="true"></span>
+					Del discovery al deploy, sin humo.
+				</p>
 			</div>
 		</div>
-		<div class="hero-card">
-			<p class="card-title">Enfoque de trabajo</p>
-			<ul>
-				<li>Discovery y estrategia</li>
-				<li>UX/UI con prototipos reales</li>
-				<li>Desarrollo con stack moderno</li>
-				<li>SEO tecnico y rendimiento</li>
-			</ul>
-		</div>
 	</section>
 
-	<section class="services" id="servicios">
-		<header class="section-head">
-			<p class="eyebrow">Servicios</p>
-			<h2>Todo lo necesario para lanzar y escalar tu presencia digital</h2>
-		</header>
-		<div class="services-grid">
-			<article>
-				<h3>Web corporativa</h3>
-				<p>
-					Sitios claros y profesionales para comunicar tu propuesta de valor y
-					generar confianza.
-				</p>
-			</article>
-			<article>
-				<h3>Landing de conversion</h3>
-				<p>
-					Paginas enfocadas en captar leads o ventas con copy, estructura y
-					velocidad optimizadas.
-				</p>
-			</article>
-			<article>
-				<h3>Ecommerce y producto</h3>
-				<p>
-					Implementacion de tiendas y plataformas con arquitectura solida para
-					crecer sin friccion.
-				</p>
-			</article>
-		</div>
-	</section>
-
-	<section class="process" id="proceso">
-		<header class="section-head">
-			<p class="eyebrow">Metodo</p>
-			<h2>Un proceso simple, medible y sin humo</h2>
-		</header>
-		<ol class="steps">
-			<li>
-				<span>01</span>
+	<section class="section" id="servicios">
+		<div class="container">
+			<header class="section-head" data-reveal>
 				<div>
-					<h3>Analisis</h3>
+					<span class="eyebrow"><span class="dot"></span> Servicios</span>
+					<h2 class="t-h2">
+						Todo lo necesario para lanzar y escalar tu presencia digital.
+					</h2>
+				</div>
+				<a href="/servicios" class="link-arrow">
+					Ver servicios
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+				</a>
+			</header>
+
+			<div class="services-grid" data-stagger>
+				<a href="/servicios" class="card card--interactive service-card">
+					<span class="card__eyebrow">/01 · corporativa</span>
+					<h3 class="card__title">Web corporativa</h3>
+					<p class="card__body">
+						Sitios claros y profesionales para comunicar tu propuesta de valor y
+						generar confianza.
+					</p>
+					<span class="card__footer card-link">
+						Explorar
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</span>
+				</a>
+				<a href="/servicios" class="card card--interactive service-card">
+					<span class="card__eyebrow">/02 · conversión</span>
+					<h3 class="card__title">Landing de conversión</h3>
+					<p class="card__body">
+						Páginas enfocadas en captar leads o ventas con copy, estructura y
+						velocidad optimizadas.
+					</p>
+					<span class="card__footer card-link">
+						Explorar
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</span>
+				</a>
+				<a href="/servicios" class="card card--interactive service-card">
+					<span class="card__eyebrow">/03 · producto</span>
+					<h3 class="card__title">Ecommerce y producto</h3>
+					<p class="card__body">
+						Implementación de tiendas y plataformas con arquitectura sólida para
+						crecer sin fricción.
+					</p>
+					<span class="card__footer card-link">
+						Explorar
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="band-dark band" id="proceso">
+		<div class="container">
+			<header class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow eyebrow--light"><span class="dot"></span> Método</span>
+					<h2 class="t-h2">Un proceso simple, medible y sin humo.</h2>
+				</div>
+			</header>
+
+			<ol class="steps" data-stagger>
+				<li>
+					<span class="step-num" aria-hidden="true">01</span>
+					<h3>Análisis</h3>
 					<p>Objetivos, competencia y mapa de contenidos.</p>
-				</div>
-			</li>
-			<li>
-				<span>02</span>
-				<div>
-					<h3>Diseno</h3>
-					<p>Wireframes y diseno visual con enfoque en conversion.</p>
-				</div>
-			</li>
-			<li>
-				<span>03</span>
-				<div>
+				</li>
+				<li>
+					<span class="step-num" aria-hidden="true">02</span>
+					<h3>Diseño</h3>
+					<p>Wireframes y diseño visual con enfoque en conversión.</p>
+				</li>
+				<li>
+					<span class="step-num" aria-hidden="true">03</span>
 					<h3>Desarrollo</h3>
-					<p>Codigo limpio, rendimiento alto y SEO tecnico desde base.</p>
-				</div>
-			</li>
-			<li>
-				<span>04</span>
-				<div>
+					<p>Código limpio, rendimiento alto y SEO técnico desde la base.</p>
+				</li>
+				<li>
+					<span class="step-num" aria-hidden="true">04</span>
 					<h3>Lanzamiento</h3>
-					<p>Publicacion, medicion y roadmap de mejoras continuas.</p>
-				</div>
-			</li>
-		</ol>
+					<p>Publicación, medición y roadmap de mejoras continuas.</p>
+				</li>
+			</ol>
+		</div>
 	</section>
 
-	<section class="projects" id="proyectos">
-		<header class="section-head">
-			<p class="eyebrow">Proyectos recientes</p>
-			<h2>Resultados reales en experiencias web reales</h2>
-		</header>
-		{
-			featuredProjects.length === 0 ? (
-				<p class="empty-projects">
-					Aun no hay proyectos publicados. Publica contenido desde el panel para
-					mostrar casos aqui.
-				</p>
-			) : (
-				<div class="project-grid">
-					{featuredProjects.map((project) => (
-						<a href={`/posts/${project.id}`} class="project-card">
-							{project.data.featured_image && (
-								<div class="project-media">
-									<Image image={project.data.featured_image} />
-								</div>
-							)}
-							<div class="project-copy">
-								<h3>{project.data.title}</h3>
-								<p>{project.data.excerpt || "Ver detalle del proyecto"}</p>
-							</div>
-						</a>
-					))}
+	<section class="section" id="proyectos">
+		<div class="container">
+			<header class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow"><span class="dot"></span> Proyectos recientes</span>
+					<h2 class="t-h2">Resultados reales en experiencias web reales.</h2>
 				</div>
-			)
-		}
+				<a href="/posts" class="link-arrow">
+					Ver el blog
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+				</a>
+			</header>
+
+			{
+				featuredProjects.length === 0 ? (
+					<div class="empty-projects card" data-reveal>
+						<Mascot class="empty-mark" variant="muted" />
+						<p>
+							Aún no hay proyectos publicados. Publica contenido desde el panel
+							para mostrar casos aquí.
+						</p>
+					</div>
+				) : (
+					<div class="project-grid" data-stagger>
+						{featuredProjects.map((project) => (
+							<a href={`/posts/${project.id}`} class="card card--interactive project-card">
+								{project.data.featured_image && (
+									<div class="project-media">
+										<Image image={project.data.featured_image} />
+									</div>
+								)}
+								<div class="project-copy">
+									<h3 class="card__title">{project.data.title}</h3>
+									<p class="card__body">
+										{project.data.excerpt || "Ver detalle del proyecto"}
+									</p>
+									<span class="card__footer card-link">
+										Leer caso
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+									</span>
+								</div>
+							</a>
+						))}
+					</div>
+				)
+			}
+		</div>
+	</section>
+
+	<section class="cta-wrap" data-reveal>
+		<div class="cta-band">
+			<div class="cta-band__lead">
+				<span class="eyebrow eyebrow--light"><span class="dot"></span> Siguiente paso</span>
+				<h2 class="t-h2">¿Tenés un proyecto en mente?</h2>
+				<p>
+					Contanos el objetivo y te proponemos un camino claro para alcanzarlo.
+				</p>
+			</div>
+			<div class="cta-band__action">
+				<a href="/contacto" class="btn btn--lg btn--zero">
+					Hablemos
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+				</a>
+			</div>
+		</div>
 	</section>
 </Base>
 
 <style>
-	.page-nav {
-		display: flex;
-		justify-content: center;
-		gap: var(--spacing-6);
-		padding: var(--spacing-4);
-		background: var(--color-bg-subtle);
-		border-bottom: 1px solid var(--color-border-subtle);
-		font-size: var(--font-size-sm);
-		font-weight: 500;
-	}
-
-	.page-nav a {
-		color: var(--color-text-secondary);
-		text-decoration: none;
-		transition: color var(--transition-fast);
-	}
-
-	.page-nav a:hover {
-		color: var(--color-text);
-	}
-
-	.hero,
-	.services,
-	.process,
-	.projects {
-		max-width: var(--wide-width);
-		margin: 0 auto;
-		padding: var(--spacing-12) var(--spacing-6);
-	}
-
+	/* Hero con rejilla técnica muy tenue, como la retícula de Docker */
 	.hero {
+		position: relative;
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
+	.hero::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+		background-size: 64px 64px;
+		-webkit-mask-image: radial-gradient(900px 520px at 72% 18%, #000, transparent 78%);
+		mask-image: radial-gradient(900px 520px at 72% 18%, #000, transparent 78%);
+		pointer-events: none;
+	}
+
+	.hero-inner {
+		position: relative;
 		display: grid;
-		grid-template-columns: 1.5fr 1fr;
-		gap: var(--spacing-8);
-		align-items: stretch;
-		padding-top: var(--spacing-16);
-	}
-
-	.hero-copy h1 {
-		font-size: clamp(2rem, 5vw, 3.8rem);
-		line-height: 1.04;
-		max-width: 16ch;
-		margin-top: var(--spacing-3);
-	}
-
-	.lead {
-		font-size: var(--font-size-lg);
-		color: var(--color-text-secondary);
-		max-width: 56ch;
-		margin-top: var(--spacing-4);
-	}
-
-	.eyebrow {
-		font-size: var(--font-size-xs);
-		text-transform: uppercase;
-		letter-spacing: var(--tracking-wider);
-		color: var(--color-muted);
-	}
-
-	.hero-cta {
-		display: flex;
-		gap: var(--spacing-3);
-		margin-top: var(--spacing-6);
-	}
-
-	.btn {
-		display: inline-flex;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: clamp(32px, 5vw, 64px);
 		align-items: center;
-		justify-content: center;
-		padding: var(--spacing-3) var(--spacing-5);
-		border-radius: var(--radius-lg);
-		font-weight: 600;
-		text-decoration: none;
+		padding-block: clamp(56px, 8vw, 104px);
 	}
 
-	.btn-primary {
-		background: #0c0f1d;
-		color: #ffffff;
+	.hero-copy {
+		display: grid;
+		gap: var(--spacing-6);
+		justify-items: start;
+		min-width: 0;
 	}
 
-	.btn-primary:hover {
-		background: #1d2a68;
-		color: #ffffff;
-	}
-
-	.btn-ghost {
-		background: transparent;
-		color: var(--color-text);
-		border: 1px solid var(--color-border);
-	}
-
-	.btn-ghost:hover {
+	.hero-mark {
+		display: grid;
+		place-items: center;
+		width: 46px;
+		height: 46px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-sm);
 		background: var(--color-surface);
 		color: var(--color-text);
 	}
 
-	.hero-card {
-		border: 1px solid var(--color-border);
-		border-radius: 18px;
-		background: radial-gradient(
-			circle at top right,
-			#f6f8ff 0%,
-			var(--color-bg) 70%
-		);
-		padding: var(--spacing-6);
+	.hero-mark-svg {
+		width: 28px;
 	}
 
-	:root.dark .hero-card {
-		background: radial-gradient(
-			circle at top right,
-			rgba(75, 110, 255, 0.14) 0%,
-			var(--color-bg) 72%
-		);
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
 	}
 
-	.card-title {
-		font-weight: 600;
-		margin-bottom: var(--spacing-4);
+	.hero-meta {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-muted);
 	}
 
-	.hero-card ul {
+	.hero-visual {
 		display: grid;
-		gap: var(--spacing-3);
-		list-style: none;
-		padding: 0;
+		gap: 14px;
+		min-width: 0;
 	}
 
-	.hero-card li {
-		padding-bottom: var(--spacing-2);
-		border-bottom: 1px solid var(--color-border-subtle);
+	.hero-note {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-muted);
 	}
 
-	.section-head h2 {
-		margin-top: var(--spacing-2);
-		font-size: clamp(1.5rem, 3.2vw, 2.4rem);
-		max-width: 24ch;
+	.hero-note-dot {
+		width: 6px;
+		height: 6px;
+		flex: none;
+		border-radius: 50%;
+		background: var(--color-accent-warm);
 	}
 
+	/* Servicios */
 	.services-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--spacing-4);
-		margin-top: var(--spacing-6);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
 	}
 
-	.services-grid article {
-		padding: var(--spacing-5);
-		border: 1px solid var(--color-border);
-		border-radius: 14px;
-		background: var(--color-bg-subtle);
+	.service-card {
+		min-height: 270px;
+		color: var(--color-text);
+		text-decoration: none;
 	}
 
-	.services-grid h3 {
-		margin-bottom: var(--spacing-3);
+	.service-card:hover {
+		color: var(--color-text);
 	}
 
-	.services-grid p {
-		color: var(--color-text-secondary);
+	.card-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+	}
+
+	.card-link svg {
+		width: 13px;
+		height: 13px;
+		transition: transform var(--motion-fast) var(--motion-ease-out);
+	}
+
+	.card--interactive:hover .card-link svg {
+		transform: translateX(3px);
+	}
+
+	/* Banda oscura del método */
+	.band {
+		padding-block: clamp(56px, 8vw, 112px);
+	}
+
+	.band .section-head {
+		margin-bottom: clamp(32px, 5vw, 56px);
 	}
 
 	.steps {
-		list-style: none;
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: var(--spacing-4);
-		margin-top: var(--spacing-6);
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		list-style: none;
+		margin: 0;
 		padding: 0;
 	}
 
 	.steps li {
-		display: flex;
-		gap: var(--spacing-4);
-		padding: var(--spacing-5);
-		border-radius: 14px;
-		border: 1px solid var(--color-border);
+		padding: 0 24px;
+		border-left: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
 	}
 
-	.steps span {
-		font-size: var(--font-size-sm);
-		font-weight: 700;
-		color: #1d2a68;
+	.steps li:first-child {
+		padding-left: 0;
+		border-left: 0;
 	}
 
-	:root.dark .steps span {
-		color: #9ab0ff;
+	.steps li:last-child {
+		padding-right: 0;
+	}
+
+	.step-num {
+		display: block;
+		margin-bottom: var(--spacing-6);
+		font-family: var(--font-display);
+		font-size: clamp(3rem, 5vw, 4.5rem);
+		font-weight: 300;
+		line-height: 1;
+		letter-spacing: -0.05em;
+		color: var(--bd-ink, #fffdfa);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.steps h3 {
+		margin-bottom: var(--spacing-2);
+		font-size: 1.25rem;
+		font-weight: 400;
 	}
 
 	.steps p {
-		margin-top: var(--spacing-2);
-		color: var(--color-text-secondary);
+		font-size: 0.9375rem;
+		line-height: 1.6;
 	}
 
+	/* Proyectos */
 	.project-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: var(--spacing-4);
-		margin-top: var(--spacing-6);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
 	}
 
 	.project-card {
-		display: block;
-		border: 1px solid var(--color-border);
-		border-radius: 14px;
+		padding: 0;
 		overflow: hidden;
-		background: var(--color-bg);
 		color: var(--color-text);
+		text-decoration: none;
 	}
 
 	.project-card:hover {
 		color: var(--color-text);
-		border-color: var(--color-accent);
 	}
 
-	.project-media img {
+	.project-media {
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-line);
+		background: var(--color-bg-subtle);
+	}
+
+	.project-media :global(img) {
 		width: 100%;
-		height: auto;
 		aspect-ratio: 16 / 10;
 		object-fit: cover;
+		transition: transform var(--motion-base) var(--motion-ease-out);
+	}
+
+	.project-card:hover .project-media :global(img) {
+		transform: scale(1.03);
 	}
 
 	.project-copy {
-		padding: var(--spacing-5);
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		padding: var(--spacing-6);
 	}
 
-	.project-copy h3 {
-		margin-bottom: var(--spacing-2);
+	.project-copy .card__title {
+		margin-top: 0;
 	}
 
-	.project-copy p,
+	.project-copy .card-link {
+		margin-top: auto;
+		padding-top: var(--spacing-6);
+	}
+
 	.empty-projects {
-		color: var(--color-text-secondary);
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-4);
 	}
 
-	@media (max-width: 900px) {
-		.hero {
+	.empty-mark {
+		width: 32px;
+		flex: none;
+	}
+
+	/* CTA azul */
+	.cta-wrap {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		padding: 0 var(--spacing-4) clamp(48px, 6vw, 72px);
+	}
+
+	/* Responsive */
+	@media (max-width: 960px) {
+		.hero-inner {
 			grid-template-columns: 1fr;
+			padding-block: clamp(40px, 6vw, 72px);
 		}
 
 		.services-grid,
 		.project-grid {
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
 		.steps {
-			grid-template-columns: 1fr;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.steps li {
+			padding: 24px;
+			border-left: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
+			border-top: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
+		}
+
+		.steps li:nth-child(odd) {
+			padding-left: 0;
+			border-left: 0;
+		}
+
+		.steps li:nth-child(even) {
+			padding-right: 0;
+		}
+
+		.steps li:nth-child(-n + 2) {
+			padding-top: 0;
+			border-top: 0;
 		}
 	}
 
 	@media (max-width: 640px) {
-		.hero,
-		.services,
-		.process,
-		.projects {
-			padding: var(--spacing-8) var(--spacing-4);
+		.hero-mark {
+			width: 40px;
+			height: 40px;
+		}
+
+		.hero-mark-svg {
+			width: 24px;
 		}
 
 		.services-grid,
-		.project-grid {
+		.project-grid,
+		.steps {
 			grid-template-columns: 1fr;
 		}
 
-		.hero-cta {
-			flex-direction: column;
+		.steps li {
+			padding: 20px 0;
+			border-left: 0;
+			border-top: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
+		}
+
+		.steps li:nth-child(2),
+		.steps li:nth-child(3) {
+			padding-top: 20px;
+			border-top: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
+		}
+
+		.steps li:first-child {
+			padding-top: 0;
+			border-top: 0;
+		}
+
+		.steps li:last-child {
+			padding-bottom: 0;
+		}
+
+		.steps li:nth-child(odd),
+		.steps li:nth-child(even) {
+			padding-left: 0;
+			padding-right: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.project-card:hover .project-media :global(img),
+		.card--interactive:hover .card-link svg {
+			transform: none;
 		}
 	}
 </style>
-
