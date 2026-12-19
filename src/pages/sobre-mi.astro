@@ -65,11 +65,14 @@ const seoDescription =
 				</div>
 			</aside>
 		</div>
-		<p class="hero-body">
-			Me especializo en dos mundos: el desarrollo a medida con JavaScript
-			(React, Astro, Node.js) y WordPress avanzado. Esta combinación me
-			permite elegir la herramienta perfecta para cada problema.
-		</p>
+
+		<div class="container">
+			<p class="hero-body">
+				Me especializo en dos mundos: el desarrollo a medida con JavaScript
+				(React, Astro, Node.js) y WordPress avanzado. Esta combinación me
+				permite elegir la herramienta perfecta para cada problema.
+			</p>
+		</div>
 	</section>
 
 	<section class="section stack">
@@ -83,52 +86,52 @@ const seoDescription =
 
 			<ul class="tiles" data-stagger>
 				<li class="tile">
-					<div class="tech-icon astro">
+					<div class="tech-icon astro" aria-label="Astro">
 						<span class="tile-mark" aria-hidden="true">AS</span>
-						<span class="tile-label">Astro</span>
 					</div>
+					<span class="tile-label">Astro</span>
 				</li>
 				<li class="tile">
-					<div class="tech-icon nextjs">
+					<div class="tech-icon nextjs" aria-label="Next.js">
 						<span class="tile-mark" aria-hidden="true">NX</span>
-						<span class="tile-label">Next.js</span>
 					</div>
+					<span class="tile-label">Next.js</span>
 				</li>
 				<li class="tile">
-					<div class="tech-icon react">
+					<div class="tech-icon react" aria-label="React">
 						<span class="tile-mark" aria-hidden="true">RE</span>
-						<span class="tile-label">React</span>
 					</div>
+					<span class="tile-label">React</span>
 				</li>
 				<li class="tile">
-					<div class="tech-icon typescript">
+					<div class="tech-icon typescript" aria-label="TypeScript">
 						<span class="tile-mark" aria-hidden="true">TS</span>
-						<span class="tile-label">TypeScript</span>
 					</div>
+					<span class="tile-label">TypeScript</span>
 				</li>
 				<li class="tile">
-					<div class="tech-icon wordpress">
+					<div class="tech-icon wordpress" aria-label="WordPress">
 						<span class="tile-mark" aria-hidden="true">WP</span>
-						<span class="tile-label">WordPress</span>
 					</div>
+					<span class="tile-label">WordPress</span>
 				</li>
 				<li class="tile">
-					<div class="tech-icon nodejs">
+					<div class="tech-icon nodejs" aria-label="Node.js">
 						<span class="tile-mark" aria-hidden="true">ND</span>
-						<span class="tile-label">Node.js</span>
 					</div>
+					<span class="tile-label">Node.js</span>
 				</li>
 				<li class="tile">
-					<div class="tech-icon php">
+					<div class="tech-icon php" aria-label="PHP">
 						<span class="tile-mark" aria-hidden="true">PHP</span>
-						<span class="tile-label">PHP</span>
 					</div>
+					<span class="tile-label">PHP</span>
 				</li>
 				<li class="tile">
-					<div class="tech-icon cloudflare">
+					<div class="tech-icon cloudflare" aria-label="Cloudflare">
 						<span class="tile-mark" aria-hidden="true">CF</span>
-						<span class="tile-label">Cloudflare</span>
 					</div>
+					<span class="tile-label">Cloudflare</span>
 				</li>
 			</ul>
 		</div>
@@ -186,5 +189,132 @@ const seoDescription =
 			</div>
 		</div>
 	</section>
+</Base>
 
+<style>
+	.about-hero {
+		display: grid;
+		gap: var(--spacing-12);
+	}
+
+	.profile {
+		max-width: 380px;
+	}
+
+	.stack {
+		display: grid;
+		gap: clamp(3rem, 6vw, 6rem);
+	}
+
+	.stack > * + * {
+		margin-top: clamp(3rem, 6vw, 6rem);
+	}
+
+	.tile {
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+		align-items: center;
+	}
+
+	.tech-icon {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 56px;
+		height: 56px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-bg);
+		color: var(--color-text);
+		transition:
+			border-color var(--motion-fast) ease,
+			color var(--motion-fast) ease,
+			background var(--motion-fast) ease,
+			transform var(--motion-base) var(--motion-ease-out);
+		cursor: default;
+	}
+
+	.tech-icon:hover {
+		border-color: var(--tech);
+		color: var(--tech);
+		background: color-mix(in srgb, var(--tech) 8%, var(--color-bg));
+		transform: translateY(-2px);
+	}
+
+	.tile-mark {
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		font-weight: 700;
+		letter-spacing: var(--tracking-label);
+		color: var(--color-muted);
+	}
+
+	.tile-label {
+		display: block;
+		text-align: center;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: var(--tracking-label);
+		color: var(--color-text-secondary);
+	}
+
+	.tech-icon.astro {
+		--tech: #bc51ee;
+	}
+
+	.tech-icon.nextjs {
+		--tech: #000000;
+	}
+
+	.tech-icon.react {
+		--tech: #61dafb;
+	}
+
+	.tech-icon.typescript {
+		--tech: #3178c6;
+	}
+
+	.tech-icon.wordpress {
+		--tech: #21759b;
+	}
+
+	.tech-icon.nodejs {
+		--tech: #339933;
+	}
+
+	.tech-icon.php {
+		--tech: #777bb3;
+	}
+
+	.tech-icon.cloudflare {
+		--tech: #f38020;
+	}
+
+	.values {
+		display: grid;
+		gap: var(--spacing-10);
+	}
+
+	.value-card {
+		display: block;
+	}
+
+	.cta-wrap {
+		padding-block: var(--spacing-16);
+		background: var(--color-bg-subtle);
+		border-radius: var(--radius-band);
+	}
+
+	@media (max-width: 960px) {
+		.hero-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.hero-body {
+		max-width: 48ch;
+		margin-inline: auto;
+	}
 </style>
