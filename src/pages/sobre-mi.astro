@@ -8,20 +8,28 @@ import { getReadingTime } from "../utils/reading-time";
 const { siteTitle, siteTagline } = resolveBlogSiteIdentity(await getSiteSettings());
 const seoTitle = `Sobre mí | ${siteTitle}`;
 const seoDescription =
-	"Joaquín, desarrollador web especializado en React, Astro, Node.js y WordPress avanzado.";
+	"Joaquín, desarrollador web. Ayudo a negocios y emprendedores a tener una web clara, rápida y pensada para conseguir clientes.";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts");
 Astro.cache.set(cacheHint);
 
-const techStack = [
-	{ name: "Astro", mark: "AS", role: "Framework web", key: "astro" },
-	{ name: "Next.js", mark: "NX", role: "Framework React", key: "nextjs" },
-	{ name: "React", mark: "RE", role: "Interfaces", key: "react" },
-	{ name: "TypeScript", mark: "TS", role: "Tipado", key: "typescript" },
-	{ name: "WordPress", mark: "WP", role: "CMS", key: "wordpress" },
-	{ name: "Node.js", mark: "ND", role: "Backend", key: "nodejs" },
-	{ name: "PHP", mark: "PHP", role: "Servidor", key: "php" },
-	{ name: "Cloudflare", mark: "CF", role: "Edge y deploy", key: "cloudflare" },
+const expectations = [
+	{ name: "Claro y directo", mark: "01", role: "Sin palabras raras", key: "clarity" },
+	{ name: "Plazos que se cumplen", mark: "02", role: "Sabes cuándo estará", key: "plazos" },
+	{ name: "Webs rápidas", mark: "03", role: "Carga al instante", key: "speed" },
+	{
+		name: "Enfoque en clientes",
+		mark: "04",
+		role: "Cada página tiene un objetivo",
+		key: "results",
+	},
+	{
+		name: "Tú tienes el control",
+		mark: "05",
+		role: "Edita tu web sin depender de nadie",
+		key: "control",
+	},
+	{ name: "Soporte cercano", mark: "06", role: "Sigo aquí tras el lanzamiento", key: "support" },
 ];
 
 const latestPosts = posts
@@ -54,58 +62,54 @@ const formatDate = (date: Date) =>
 			<div class="hero-copy" data-hero-in>
 				<span class="eyebrow"><span class="dot"></span> Sobre mí</span>
 				<h1 class="t-h1">
-					Soy Joaquín, desarrollador web apasionado por el ecosistema moderno.
+					Soy Joaquín. Hago webs claras, rápidas y pensadas para conseguir clientes.
 				</h1>
 				<p class="t-lead">
-					Acompaño proyectos desde el concepto inicial hasta convertirlos en
-					productos digitales de alto rendimiento, priorizando siempre la
-					experiencia de usuario y la calidad del código.
+					Te acompaño de principio a fin: desde la primera idea hasta que tu web
+					está online. Sin tecnicismos, sin sorpresas y con una web que de verdad
+					te sirve.
 				</p>
 				<div class="hero-actions">
 					<a href="/contacto" class="btn btn--lg btn--primary">
-						Trabajemos juntos
+						Hablemos de tu proyecto
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
 					</a>
 					<a href="/servicios" class="btn btn--lg btn--outline">Ver servicios</a>
 				</div>
-				<p class="hero-meta">Astro · Next.js · React · Node.js · WordPress</p>
+				<p class="hero-meta">Trato cercano · Plazos claros · Sin tecnicismos</p>
 			</div>
 
-			<aside class="profile" data-hero-in data-delay="1" aria-label="Perfil técnico">
+			<aside class="profile" data-hero-in data-delay="1" aria-label="Resumen de mi perfil">
 				<div class="window window--dark">
 					<div class="window-bar">
 						<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-						<span class="window-title">webgae — perfil.json</span>
+						<span class="window-title">webgae — quién soy</span>
 					</div>
 					<div class="window-body">
 						<div class="window-line">
 							<span class="window-key">rol</span>
-							<span class="window-val">desarrollador web full-stack</span>
+							<span class="window-val">diseño y desarrollo webs para negocios como el tuyo</span>
 						</div>
 						<div class="window-line">
 							<span class="window-key">enfoque</span>
-							<span class="window-val">producto · rendimiento</span>
+							<span class="window-val">que te encuentren, te entiendan y te contacten</span>
 						</div>
 						<div class="window-line">
-							<span class="window-key">frontend</span>
-							<span class="window-val window-accent">Astro · Next.js · React · TypeScript</span>
+							<span class="window-key">hago</span>
+							<span class="window-val window-accent">webs de empresa, tiendas online y páginas para vender</span>
 						</div>
 						<div class="window-line">
-							<span class="window-key">backend</span>
-							<span class="window-val">WordPress · Node.js · PHP</span>
+							<span class="window-key">trabajo</span>
+							<span class="window-val">en remoto, con clientes de cualquier lugar</span>
 						</div>
 						<div class="window-line">
-							<span class="window-key">datos</span>
-							<span class="window-val">SQL · NoSQL</span>
-						</div>
-						<div class="window-line">
-							<span class="window-key">edge</span>
-							<span class="window-val">Cloudflare · serverless</span>
+							<span class="window-key">cómo</span>
+							<span class="window-val">explicando claro y cumpliendo plazos</span>
 						</div>
 						<hr class="window-rule" />
 						<div class="window-line">
 							<span class="window-key">estado</span>
-							<span class="window-val">disponible para proyectos <span class="window-cursor" aria-hidden="true"></span></span>
+							<span class="window-val">disponible para nuevos proyectos <span class="window-cursor" aria-hidden="true"></span></span>
 						</div>
 					</div>
 				</div>
@@ -121,32 +125,33 @@ const formatDate = (date: Date) =>
 		<div class="container focus-grid">
 			<header class="focus-head" data-reveal>
 				<span class="eyebrow"><span class="dot"></span> Enfoque</span>
-				<h2 class="t-h2">Dos mundos, una misma forma de trabajar.</h2>
+				<h2 class="t-h2">Me adapto a tu proyecto, no al revés.</h2>
 			</header>
 
 			<div class="focus-body" data-reveal>
 				<p class="t-lead">
-					Me especializo en dos mundos: el desarrollo a medida con JavaScript
-					(React, Astro, Node.js) y WordPress avanzado. Esta combinación me
-					permite elegir la herramienta perfecta para cada problema.
+					A veces necesitas una web nueva desde cero. Otras, mejorar la que ya
+					tienes. Puedo ayudarte en ambos casos, eligiendo siempre lo que más te
+					conviene.
 				</p>
 				<ul class="checklist">
 					<li>
 						<div>
-							<strong>Desarrollo a medida.</strong> Sitios y aplicaciones con
-							tecnologías modernas, pensados para crecer sin deuda técnica.
+							<strong>Web nueva desde cero.</strong> Diseñada a tu medida y pensada
+							para crecer contigo.
 						</div>
 					</li>
 					<li>
 						<div>
-							<strong>WordPress avanzado.</strong> Temas y plugins a medida,
-							rendimiento y seguridad sin sacrificar la experiencia de edición.
+							<strong>Mejorar tu web actual.</strong> Si va lenta o se ve anticuada,
+							la renovamos sin perder lo que ya funciona.
 						</div>
 					</li>
 					<li>
 						<div>
-							<strong>Rendimiento y SEO técnico.</strong> Core Web Vitals
-							cuidados desde la primera línea de código hasta el deploy.
+							<strong>Que te encuentren y te contacten.</strong> Cuidamos la
+							velocidad, los textos y la estructura para que tus visitantes den el
+							paso.
 						</div>
 					</li>
 				</ul>
@@ -162,24 +167,24 @@ const formatDate = (date: Date) =>
 		<div class="container">
 			<header class="section-head" data-reveal>
 				<div>
-					<span class="eyebrow"><span class="dot"></span> Herramientas</span>
-					<h2 class="t-h2">Stack tecnológico</h2>
+					<span class="eyebrow"><span class="dot"></span> Cómo trabajo</span>
+					<h2 class="t-h2">Lo que puedes esperar de mí</h2>
 				</div>
 				<p class="section-side">
-					Las herramientas que uso a diario para diseñar, construir y desplegar.
+					Compromisos sencillos que hacen la diferencia en tu proyecto.
 				</p>
 			</header>
 
 			<ul class="stack-grid" data-stagger>
 				{
-					techStack.map((tech) => (
+					expectations.map((item) => (
 						<li class="card card--hover stack-card">
-							<div class={`tech-icon ${tech.key}`} aria-hidden="true">
-								<span class="tile-mark">{tech.mark}</span>
+							<div class={`tech-icon ${item.key}`} aria-hidden="true">
+								<span class="tile-mark">{item.mark}</span>
 							</div>
 							<div class="stack-copy">
-								<span class="stack-name">{tech.name}</span>
-								<span class="stack-role">{tech.role}</span>
+								<span class="stack-name">{item.name}</span>
+								<span class="stack-role">{item.role}</span>
 							</div>
 						</li>
 					))
@@ -193,32 +198,33 @@ const formatDate = (date: Date) =>
 			<header class="section-head" data-reveal>
 				<div>
 					<span class="eyebrow eyebrow--light"><span class="dot"></span> Principios</span>
-					<h2 class="t-h2">Mi filosofía de trabajo</h2>
+					<h2 class="t-h2">Tres cosas que no negocio.</h2>
 				</div>
 			</header>
 
 			<ol class="principles" data-stagger>
 				<li>
 					<span class="principle-num" aria-hidden="true">01</span>
-					<h3>Código limpio</h3>
+					<h3>Claridad ante todo</h3>
 					<p>
-						Escribo código mantenible y escalable, pensando siempre en el futuro
-						del proyecto.
+						Sabes qué se va a hacer, cuándo y por cuánto. Sin letra pequeña ni
+						sorpresas al final.
 					</p>
 				</li>
 				<li>
 					<span class="principle-num" aria-hidden="true">02</span>
-					<h3>Rendimiento</h3>
+					<h3>Cuidado en cada detalle</h3>
 					<p>
-						La velocidad no es negociable. Cada milisegundo cuenta para la
-						experiencia de usuario.
+						Reviso cada página y cada botón, en el móvil y en el ordenador. Se nota
+						cuando una web está hecha con cariño.
 					</p>
 				</li>
 				<li>
 					<span class="principle-num" aria-hidden="true">03</span>
-					<h3>Transparencia</h3>
+					<h3>Compromiso real</h3>
 					<p>
-						Comunicación clara y honesta durante todo el proceso de desarrollo.
+						Cumplo lo que acordamos y sigo disponible después del lanzamiento. Tu
+						web no se entrega y se olvida.
 					</p>
 				</li>
 			</ol>
@@ -232,7 +238,7 @@ const formatDate = (date: Date) =>
 					<header class="section-head" data-reveal>
 						<div>
 							<span class="eyebrow"><span class="dot"></span> Blog</span>
-							<h2 class="t-h2">Lo que escribo últimamente</h2>
+							<h2 class="t-h2">Consejos útiles para tu web</h2>
 						</div>
 						<a href="/posts" class="link-arrow">
 							Ver todos los artículos
@@ -277,12 +283,12 @@ const formatDate = (date: Date) =>
 		<div class="cta-band">
 			<div class="cta-band__lead">
 				<span class="eyebrow eyebrow--light"><span class="dot"></span> Contacto</span>
-				<h2 class="t-h2">Trabajemos juntos.</h2>
-				<p>Si tenés un proyecto o una idea, escribime y la analizamos.</p>
+				<h2 class="t-h2">¿Te ayudo con tu web?</h2>
+				<p>Si tienes un proyecto o una idea, escríbeme y la vemos juntos.</p>
 			</div>
 			<div class="cta-band__action">
 				<a href="/contacto" class="btn btn--lg btn--zero">
-					Escribirme
+					Escríbeme
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
 				</a>
 			</div>
@@ -392,7 +398,7 @@ const formatDate = (date: Date) =>
 		color: var(--color-text);
 	}
 
-	/* Stack */
+	/* Cómo trabajo */
 	.section-side {
 		max-width: 30ch;
 		font-family: var(--font-mono);
@@ -405,7 +411,7 @@ const formatDate = (date: Date) =>
 
 	.stack-grid {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 16px;
 		list-style: none;
 		margin: 0;
@@ -469,36 +475,28 @@ const formatDate = (date: Date) =>
 		color: var(--color-muted);
 	}
 
-	.tech-icon.astro {
+	.tech-icon.clarity {
 		--tech: #bc51ee;
 	}
 
-	.tech-icon.nextjs {
-		--tech: #6e6e6e;
-	}
-
-	.tech-icon.react {
-		--tech: #61dafb;
-	}
-
-	.tech-icon.typescript {
+	.tech-icon.plazos {
 		--tech: #3178c6;
 	}
 
-	.tech-icon.wordpress {
-		--tech: #21759b;
+	.tech-icon.speed {
+		--tech: #f38020;
 	}
 
-	.tech-icon.nodejs {
+	.tech-icon.results {
 		--tech: #339933;
 	}
 
-	.tech-icon.php {
-		--tech: #777bb3;
+	.tech-icon.control {
+		--tech: #21759b;
 	}
 
-	.tech-icon.cloudflare {
-		--tech: #f38020;
+	.tech-icon.support {
+		--tech: #61dafb;
 	}
 
 	/* Banda de principios */

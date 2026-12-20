@@ -153,7 +153,7 @@
 			"label": "Navegacion principal",
 			"items": [
 				{ "type": "custom", "label": "Inicio", "url": "/" },
-				{ "type": "custom", "label": "Sobre mi", "url": "/sobre-mi" },
+				{ "type": "custom", "label": "Sobre mí", "url": "/sobre-mi" },
 				{ "type": "custom", "label": "Servicios", "url": "/#servicios" },
 				{ "type": "custom", "label": "Proceso", "url": "/#proceso" },
 				{ "type": "custom", "label": "Proyectos", "url": "/#proyectos" },

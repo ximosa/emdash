@@ -5,9 +5,9 @@ import Base from "../layouts/Base.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
-const seoTitle = `${siteTitle} | Agencia de desarrollo web`;
+const seoTitle = `${siteTitle} | Webs claras y rápidas para vender más`;
 const seoDescription =
-	"webgae diseña y desarrolla sitios web rápidos, claros y orientados a resultados para negocios digitales.";
+	"webgae diseña y desarrolla webs claras, rápidas y pensadas para que tu negocio consiga más clientes.";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts");
 Astro.cache.set(cacheHint);
@@ -25,22 +25,22 @@ const featuredProjects = posts
 	<section class="hero">
 		<div class="container hero-inner">
 			<div class="hero-copy" data-hero-in>
-				<span class="eyebrow"><span class="dot"></span> Agencia digital · {siteTitle}</span>
+				<span class="eyebrow"><span class="dot"></span> Diseño y desarrollo web · {siteTitle}</span>
 				<h1 class="t-display">
-					Desarrollo web para marcas que quieren vender más.
+					Hacemos webs que te traen clientes.
 				</h1>
 				<p class="t-lead">
-					En {siteTitle} creamos webs corporativas, landings y plataformas a medida
-					con foco en velocidad, SEO y conversión.
+					En {siteTitle} diseñamos y desarrollamos tu web de principio a fin: clara,
+					rápida y pensada para que quien te visite termine escribiéndote.
 				</p>
 				<div class="hero-actions">
-					<a href="mailto:info@webgae.com" class="btn btn--lg btn--primary">
-						Solicitar propuesta
+					<a href="/contacto" class="btn btn--lg btn--primary">
+						Quiero mi propuesta
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
 					</a>
-					<a href="#proyectos" class="btn btn--lg btn--outline">Ver proyectos</a>
+					<a href="/servicios" class="btn btn--lg btn--outline">Ver servicios</a>
 				</div>
-				<p class="hero-meta">Astro · Headless WordPress · Core Web Vitals</p>
+				<p class="hero-meta">Rápida · Fácil de actualizar · Lista para Google</p>
 			</div>
 
 			<div class="hero-visual" data-hero-in data-delay="1">
@@ -52,40 +52,37 @@ const featuredProjects = posts
 					<div class="window-body">
 						<div class="window-line">
 							<span class="window-key">$</span>
-							<span class="window-val">webgae new proyecto</span>
+							<span class="window-val">webgae nuevo proyecto</span>
 						</div>
 						<hr class="window-rule" />
 						<div class="window-line">
 							<span class="window-key">01</span>
-							<span class="window-val">estrategia y contenidos</span>
+							<span class="window-val">entendemos tu negocio</span>
 						</div>
 						<div class="window-line">
 							<span class="window-key">02</span>
-							<span class="window-val">diseño y prototipos</span>
+							<span class="window-val">diseño claro y a tu medida</span>
 						</div>
 						<div class="window-line">
 							<span class="window-key">03</span>
-							<span class="window-val">
-								desarrollo <span class="window-accent">Astro</span> ·
-								<span class="window-accent">Headless WP</span>
-							</span>
+							<span class="window-val">web rápida y fácil de usar</span>
 						</div>
 						<div class="window-line">
 							<span class="window-key">04</span>
-							<span class="window-val">SEO técnico y Core Web Vitals</span>
+							<span class="window-val">lista para Google y para vender</span>
 						</div>
 						<hr class="window-rule" />
 						<div class="window-line">
 							<span class="window-key">$</span>
 							<span class="window-val">
-								deploy --prod <span class="window-cursor" aria-hidden="true"></span>
+								publicar tu web <span class="window-cursor" aria-hidden="true"></span>
 							</span>
 						</div>
 					</div>
 				</div>
 				<p class="hero-note">
 					<span class="hero-note-dot" aria-hidden="true"></span>
-					Del discovery al deploy, sin humo.
+					Sin tecnicismos: solo una web que funciona.
 				</p>
 			</div>
 		</div>
@@ -97,7 +94,7 @@ const featuredProjects = posts
 				<div>
 					<span class="eyebrow"><span class="dot"></span> Servicios</span>
 					<h2 class="t-h2">
-						Todo lo necesario para lanzar y escalar tu presencia digital.
+						Elige cómo quieres que tu web trabaje para ti.
 					</h2>
 				</div>
 				<a href="/servicios" class="link-arrow">
@@ -108,11 +105,11 @@ const featuredProjects = posts
 
 			<div class="services-grid" data-stagger>
 				<a href="/servicios" class="card card--interactive service-card">
-					<span class="card__eyebrow">/01 · corporativa</span>
+					<span class="card__eyebrow">/01 · tu empresa</span>
 					<h3 class="card__title">Web corporativa</h3>
 					<p class="card__body">
-						Sitios claros y profesionales para comunicar tu propuesta de valor y
-						generar confianza.
+						Explica quién eres, qué haces y por qué confiar en ti. Clara,
+						profesional y fácil de entender.
 					</p>
 					<span class="card__footer card-link">
 						Explorar
@@ -120,11 +117,11 @@ const featuredProjects = posts
 					</span>
 				</a>
 				<a href="/servicios" class="card card--interactive service-card">
-					<span class="card__eyebrow">/02 · conversión</span>
-					<h3 class="card__title">Landing de conversión</h3>
+					<span class="card__eyebrow">/02 · más clientes</span>
+					<h3 class="card__title">Página para captar clientes</h3>
 					<p class="card__body">
-						Páginas enfocadas en captar leads o ventas con copy, estructura y
-						velocidad optimizadas.
+						Una sola página, enfocada en un objetivo: que te escriban, pidan
+						presupuesto o compren.
 					</p>
 					<span class="card__footer card-link">
 						Explorar
@@ -132,11 +129,11 @@ const featuredProjects = posts
 					</span>
 				</a>
 				<a href="/servicios" class="card card--interactive service-card">
-					<span class="card__eyebrow">/03 · producto</span>
-					<h3 class="card__title">Ecommerce y producto</h3>
+					<span class="card__eyebrow">/03 · ventas</span>
+					<h3 class="card__title">Tienda online</h3>
 					<p class="card__body">
-						Implementación de tiendas y plataformas con arquitectura sólida para
-						crecer sin fricción.
+						Vende por internet sin complicaciones: catálogo, pagos y envíos, todo
+						fácil de gestionar por ti.
 					</p>
 					<span class="card__footer card-link">
 						Explorar
@@ -151,31 +148,31 @@ const featuredProjects = posts
 		<div class="container">
 			<header class="section-head" data-reveal>
 				<div>
-					<span class="eyebrow eyebrow--light"><span class="dot"></span> Método</span>
-					<h2 class="t-h2">Un proceso simple, medible y sin humo.</h2>
+					<span class="eyebrow eyebrow--light"><span class="dot"></span> Cómo trabajamos</span>
+					<h2 class="t-h2">Un proceso simple, claro y sin sorpresas.</h2>
 				</div>
 			</header>
 
 			<ol class="steps" data-stagger>
 				<li>
 					<span class="step-num" aria-hidden="true">01</span>
-					<h3>Análisis</h3>
-					<p>Objetivos, competencia y mapa de contenidos.</p>
+					<h3>Entendemos</h3>
+					<p>Nos cuentas qué necesitas y a quién quieres llegar.</p>
 				</li>
 				<li>
 					<span class="step-num" aria-hidden="true">02</span>
-					<h3>Diseño</h3>
-					<p>Wireframes y diseño visual con enfoque en conversión.</p>
+					<h3>Diseñamos</h3>
+					<p>Te mostramos cómo se verá tu web antes de construirla.</p>
 				</li>
 				<li>
 					<span class="step-num" aria-hidden="true">03</span>
-					<h3>Desarrollo</h3>
-					<p>Código limpio, rendimiento alto y SEO técnico desde la base.</p>
+					<h3>Construimos</h3>
+					<p>Hacemos una web rápida, cuidada y perfecta en el móvil y en el ordenador.</p>
 				</li>
 				<li>
 					<span class="step-num" aria-hidden="true">04</span>
-					<h3>Lanzamiento</h3>
-					<p>Publicación, medición y roadmap de mejoras continuas.</p>
+					<h3>Lanzamos</h3>
+					<p>Tu web sale online y seguimos a tu lado para mejorarla.</p>
 				</li>
 			</ol>
 		</div>
@@ -186,7 +183,7 @@ const featuredProjects = posts
 			<header class="section-head" data-reveal>
 				<div>
 					<span class="eyebrow"><span class="dot"></span> Proyectos recientes</span>
-					<h2 class="t-h2">Resultados reales en experiencias web reales.</h2>
+					<h2 class="t-h2">Casos reales, contados en claro.</h2>
 				</div>
 				<a href="/posts" class="link-arrow">
 					Ver el blog
@@ -198,8 +195,8 @@ const featuredProjects = posts
 				featuredProjects.length === 0 ? (
 					<div class="empty-projects card" data-reveal>
 						<p>
-							Aún no hay proyectos publicados. Publica contenido desde el panel
-							para mostrar casos aquí.
+							Muy pronto publicaremos aquí proyectos reales. ¿Quieres que el tuyo
+							sea el siguiente? Escríbenos y lo vemos.
 						</p>
 					</div>
 				) : (
@@ -233,9 +230,9 @@ const featuredProjects = posts
 		<div class="cta-band">
 			<div class="cta-band__lead">
 				<span class="eyebrow eyebrow--light"><span class="dot"></span> Siguiente paso</span>
-				<h2 class="t-h2">¿Tenés un proyecto en mente?</h2>
+				<h2 class="t-h2">¿Tienes un proyecto en mente?</h2>
 				<p>
-					Contanos el objetivo y te proponemos un camino claro para alcanzarlo.
+					Cuéntanos qué necesitas y te proponemos un camino claro, sin compromiso.
 				</p>
 			</div>
 			<div class="cta-band__action">
