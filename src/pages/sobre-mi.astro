@@ -1,12 +1,50 @@
 ---
-import { getSiteSettings } from "emdash";
+import { getEmDashCollection, getSiteSettings } from "emdash";
+import { Image } from "emdash/ui";
 import Base from "../layouts/Base.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { getReadingTime } from "../utils/reading-time";
 
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const { siteTitle, siteTagline } = resolveBlogSiteIdentity(await getSiteSettings());
 const seoTitle = `Sobre mí | ${siteTitle}`;
 const seoDescription =
 	"Joaquín, desarrollador web especializado en React, Astro, Node.js y WordPress avanzado.";
+
+const { entries: posts, cacheHint } = await getEmDashCollection("posts");
+Astro.cache.set(cacheHint);
+
+const techStack = [
+	{ name: "Astro", mark: "AS", role: "Framework web", key: "astro" },
+	{ name: "Next.js", mark: "NX", role: "Framework React", key: "nextjs" },
+	{ name: "React", mark: "RE", role: "Interfaces", key: "react" },
+	{ name: "TypeScript", mark: "TS", role: "Tipado", key: "typescript" },
+	{ name: "WordPress", mark: "WP", role: "CMS", key: "wordpress" },
+	{ name: "Node.js", mark: "ND", role: "Backend", key: "nodejs" },
+	{ name: "PHP", mark: "PHP", role: "Servidor", key: "php" },
+	{ name: "Cloudflare", mark: "CF", role: "Edge y deploy", key: "cloudflare" },
+];
+
+const latestPosts = posts
+	.toSorted(
+		(a, b) =>
+			(b.data.publishedAt?.getTime() ?? 0) - (a.data.publishedAt?.getTime() ?? 0),
+	)
+	.slice(0, 3)
+	.map((post) => ({
+		id: post.id,
+		title: post.data.title,
+		excerpt: post.data.excerpt,
+		image: post.data.featured_image,
+		publishedAt: post.data.publishedAt,
+		readingTime: getReadingTime(post.data.content),
+	}));
+
+const formatDate = (date: Date) =>
+	date.toLocaleDateString("es-ES", {
+		year: "numeric",
+		month: "short",
+		day: "numeric",
+	});
 ---
 
 <Base title={seoTitle} description={seoDescription}>
@@ -23,6 +61,14 @@ const seoDescription =
 					productos digitales de alto rendimiento, priorizando siempre la
 					experiencia de usuario y la calidad del código.
 				</p>
+				<div class="hero-actions">
+					<a href="/contacto" class="btn btn--lg btn--primary">
+						Trabajemos juntos
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</a>
+					<a href="/servicios" class="btn btn--lg btn--outline">Ver servicios</a>
+				</div>
+				<p class="hero-meta">Astro · Next.js · React · Node.js · WordPress</p>
 			</div>
 
 			<aside class="profile" data-hero-in data-delay="1" aria-label="Perfil técnico">
@@ -63,116 +109,169 @@ const seoDescription =
 						</div>
 					</div>
 				</div>
+				<p class="hero-note">
+					<span class="hero-note-dot" aria-hidden="true"></span>
+					{siteTagline}
+				</p>
 			</aside>
-		</div>
-
-		<div class="container">
-			<p class="hero-body">
-				Me especializo en dos mundos: el desarrollo a medida con JavaScript
-				(React, Astro, Node.js) y WordPress avanzado. Esta combinación me
-				permite elegir la herramienta perfecta para cada problema.
-			</p>
 		</div>
 	</section>
 
-	<section class="section stack">
+	<section class="section focus">
+		<div class="container focus-grid">
+			<header class="focus-head" data-reveal>
+				<span class="eyebrow"><span class="dot"></span> Enfoque</span>
+				<h2 class="t-h2">Dos mundos, una misma forma de trabajar.</h2>
+			</header>
+
+			<div class="focus-body" data-reveal>
+				<p class="t-lead">
+					Me especializo en dos mundos: el desarrollo a medida con JavaScript
+					(React, Astro, Node.js) y WordPress avanzado. Esta combinación me
+					permite elegir la herramienta perfecta para cada problema.
+				</p>
+				<ul class="checklist">
+					<li>
+						<div>
+							<strong>Desarrollo a medida.</strong> Sitios y aplicaciones con
+							tecnologías modernas, pensados para crecer sin deuda técnica.
+						</div>
+					</li>
+					<li>
+						<div>
+							<strong>WordPress avanzado.</strong> Temas y plugins a medida,
+							rendimiento y seguridad sin sacrificar la experiencia de edición.
+						</div>
+					</li>
+					<li>
+						<div>
+							<strong>Rendimiento y SEO técnico.</strong> Core Web Vitals
+							cuidados desde la primera línea de código hasta el deploy.
+						</div>
+					</li>
+				</ul>
+				<a href="/servicios" class="link-arrow">
+					Ver servicios
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
 		<div class="container">
 			<header class="section-head" data-reveal>
 				<div>
 					<span class="eyebrow"><span class="dot"></span> Herramientas</span>
 					<h2 class="t-h2">Stack tecnológico</h2>
 				</div>
+				<p class="section-side">
+					Las herramientas que uso a diario para diseñar, construir y desplegar.
+				</p>
 			</header>
 
-			<ul class="tiles" data-stagger>
-				<li class="tile">
-					<div class="tech-icon astro" aria-label="Astro">
-						<span class="tile-mark" aria-hidden="true">AS</span>
-					</div>
-					<span class="tile-label">Astro</span>
-				</li>
-				<li class="tile">
-					<div class="tech-icon nextjs" aria-label="Next.js">
-						<span class="tile-mark" aria-hidden="true">NX</span>
-					</div>
-					<span class="tile-label">Next.js</span>
-				</li>
-				<li class="tile">
-					<div class="tech-icon react" aria-label="React">
-						<span class="tile-mark" aria-hidden="true">RE</span>
-					</div>
-					<span class="tile-label">React</span>
-				</li>
-				<li class="tile">
-					<div class="tech-icon typescript" aria-label="TypeScript">
-						<span class="tile-mark" aria-hidden="true">TS</span>
-					</div>
-					<span class="tile-label">TypeScript</span>
-				</li>
-				<li class="tile">
-					<div class="tech-icon wordpress" aria-label="WordPress">
-						<span class="tile-mark" aria-hidden="true">WP</span>
-					</div>
-					<span class="tile-label">WordPress</span>
-				</li>
-				<li class="tile">
-					<div class="tech-icon nodejs" aria-label="Node.js">
-						<span class="tile-mark" aria-hidden="true">ND</span>
-					</div>
-					<span class="tile-label">Node.js</span>
-				</li>
-				<li class="tile">
-					<div class="tech-icon php" aria-label="PHP">
-						<span class="tile-mark" aria-hidden="true">PHP</span>
-					</div>
-					<span class="tile-label">PHP</span>
-				</li>
-				<li class="tile">
-					<div class="tech-icon cloudflare" aria-label="Cloudflare">
-						<span class="tile-mark" aria-hidden="true">CF</span>
-					</div>
-					<span class="tile-label">Cloudflare</span>
-				</li>
+			<ul class="stack-grid" data-stagger>
+				{
+					techStack.map((tech) => (
+						<li class="card card--hover stack-card">
+							<div class={`tech-icon ${tech.key}`} aria-hidden="true">
+								<span class="tile-mark">{tech.mark}</span>
+							</div>
+							<div class="stack-copy">
+								<span class="stack-name">{tech.name}</span>
+								<span class="stack-role">{tech.role}</span>
+							</div>
+						</li>
+					))
+				}
 			</ul>
 		</div>
 	</section>
 
-	<section class="section values">
+	<section class="band-dark band">
 		<div class="container">
 			<header class="section-head" data-reveal>
 				<div>
-					<span class="eyebrow"><span class="dot"></span> Principios</span>
+					<span class="eyebrow eyebrow--light"><span class="dot"></span> Principios</span>
 					<h2 class="t-h2">Mi filosofía de trabajo</h2>
 				</div>
 			</header>
 
-			<div class="values-grid" data-stagger>
-				<article class="card card--hover value-card">
-					<span class="card__eyebrow">/código</span>
-					<h3 class="card__title">Código limpio</h3>
-					<p class="card__body">
+			<ol class="principles" data-stagger>
+				<li>
+					<span class="principle-num" aria-hidden="true">01</span>
+					<h3>Código limpio</h3>
+					<p>
 						Escribo código mantenible y escalable, pensando siempre en el futuro
 						del proyecto.
 					</p>
-				</article>
-				<article class="card card--hover value-card">
-					<span class="card__eyebrow">/perf</span>
-					<h3 class="card__title">Rendimiento</h3>
-					<p class="card__body">
+				</li>
+				<li>
+					<span class="principle-num" aria-hidden="true">02</span>
+					<h3>Rendimiento</h3>
+					<p>
 						La velocidad no es negociable. Cada milisegundo cuenta para la
 						experiencia de usuario.
 					</p>
-				</article>
-				<article class="card card--hover value-card">
-					<span class="card__eyebrow">/proceso</span>
-					<h3 class="card__title">Transparencia</h3>
-					<p class="card__body">
+				</li>
+				<li>
+					<span class="principle-num" aria-hidden="true">03</span>
+					<h3>Transparencia</h3>
+					<p>
 						Comunicación clara y honesta durante todo el proceso de desarrollo.
 					</p>
-				</article>
-			</div>
+				</li>
+			</ol>
 		</div>
 	</section>
+
+	{
+		latestPosts.length > 0 && (
+			<section class="section">
+				<div class="container">
+					<header class="section-head" data-reveal>
+						<div>
+							<span class="eyebrow"><span class="dot"></span> Blog</span>
+							<h2 class="t-h2">Lo que escribo últimamente</h2>
+						</div>
+						<a href="/posts" class="link-arrow">
+							Ver todos los artículos
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+						</a>
+					</header>
+
+					<div class="post-grid" data-stagger>
+						{latestPosts.map((post) => (
+							<a href={`/posts/${post.id}`} class="card card--interactive post-card">
+								{post.image && (
+									<div class="post-media">
+										<Image image={post.image} />
+									</div>
+								)}
+								<div class="post-copy">
+									<div class="post-meta">
+										{post.publishedAt && (
+											<time datetime={post.publishedAt.toISOString()}>
+												{formatDate(post.publishedAt)}
+											</time>
+										)}
+										{post.publishedAt && <span class="meta-dot" aria-hidden="true" />}
+										<span>{post.readingTime} min</span>
+									</div>
+									<h3 class="card__title">{post.title}</h3>
+									{post.excerpt && <p class="card__body">{post.excerpt}</p>}
+									<span class="card__footer card-link">
+										Leer artículo
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+									</span>
+								</div>
+							</a>
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
 
 	<section class="cta-wrap" data-reveal>
 		<div class="cta-band">
@@ -192,72 +291,182 @@ const seoDescription =
 </Base>
 
 <style>
+	/* Hero con la retícula técnica del resto del sitio */
 	.about-hero {
-		display: grid;
-		gap: var(--spacing-12);
+		position: relative;
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
+	.about-hero::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+		background-size: 64px 64px;
+		-webkit-mask-image: radial-gradient(900px 520px at 72% 18%, #000, transparent 78%);
+		mask-image: radial-gradient(900px 520px at 72% 18%, #000, transparent 78%);
+		pointer-events: none;
+	}
+
+	.hero-grid {
+		position: relative;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.hero-meta {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-muted);
 	}
 
 	.profile {
-		max-width: 380px;
-	}
-
-	.stack {
 		display: grid;
-		gap: clamp(3rem, 6vw, 6rem);
+		gap: 14px;
+		width: 100%;
+		max-width: 420px;
+		min-width: 0;
+		justify-self: end;
 	}
 
-	.stack > * + * {
-		margin-top: clamp(3rem, 6vw, 6rem);
-	}
-
-	.tile {
+	.hero-note {
 		display: flex;
-		flex-direction: column;
-		gap: var(--spacing-3);
 		align-items: center;
+		gap: 8px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.hero-note-dot {
+		width: 6px;
+		height: 6px;
+		flex: none;
+		border-radius: 50%;
+		background: var(--color-accent-warm);
+	}
+
+	/* Enfoque */
+	.focus-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: clamp(32px, 5vw, 72px);
+		align-items: start;
+	}
+
+	.focus-head {
+		display: grid;
+		gap: var(--spacing-4);
+		justify-items: start;
+	}
+
+	.focus-head .t-h2 {
+		max-width: 16ch;
+	}
+
+	.focus-body {
+		display: grid;
+		gap: var(--spacing-6);
+		justify-items: start;
+		min-width: 0;
+	}
+
+	.focus-body .checklist {
+		width: 100%;
+		max-width: 56ch;
+	}
+
+	.focus-body .checklist strong {
+		font-weight: 600;
+		color: var(--color-text);
+	}
+
+	/* Stack */
+	.section-side {
+		max-width: 30ch;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		line-height: 1.6;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.stack-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.stack-card {
+		flex-direction: row;
+		align-items: center;
+		gap: 14px;
+		padding: var(--spacing-4) var(--spacing-5);
 	}
 
 	.tech-icon {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 56px;
-		height: 56px;
-		border: 1px solid var(--color-border);
+		display: grid;
+		place-items: center;
+		width: 46px;
+		height: 46px;
+		flex: none;
+		border: 1px solid var(--color-line);
 		border-radius: var(--radius-md);
 		background: var(--color-bg);
 		color: var(--color-text);
 		transition:
 			border-color var(--motion-fast) ease,
-			color var(--motion-fast) ease,
-			background var(--motion-fast) ease,
+			background-color var(--motion-fast) ease,
 			transform var(--motion-base) var(--motion-ease-out);
-		cursor: default;
 	}
 
-	.tech-icon:hover {
+	.stack-card:hover .tech-icon {
 		border-color: var(--tech);
-		color: var(--tech);
-		background: color-mix(in srgb, var(--tech) 8%, var(--color-bg));
+		background: color-mix(in srgb, var(--tech) 10%, var(--color-bg));
 		transform: translateY(-2px);
 	}
 
 	.tile-mark {
 		font-family: var(--font-mono);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 		font-weight: 700;
 		letter-spacing: var(--tracking-label);
-		color: var(--color-muted);
 	}
 
-	.tile-label {
-		display: block;
-		text-align: center;
+	.stack-copy {
+		display: grid;
+		gap: 2px;
+		min-width: 0;
+	}
+
+	.stack-name {
+		font-size: 0.9375rem;
+		font-weight: 500;
+		line-height: 1.2;
+		color: var(--color-text);
+	}
+
+	.stack-role {
 		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		letter-spacing: var(--tracking-label);
-		color: var(--color-text-secondary);
+		font-size: 10.5px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-muted);
 	}
 
 	.tech-icon.astro {
@@ -265,7 +474,7 @@ const seoDescription =
 	}
 
 	.tech-icon.nextjs {
-		--tech: #000000;
+		--tech: #6e6e6e;
 	}
 
 	.tech-icon.react {
@@ -292,29 +501,218 @@ const seoDescription =
 		--tech: #f38020;
 	}
 
-	.values {
+	/* Banda de principios */
+	.band {
+		padding-block: clamp(56px, 8vw, 112px);
+	}
+
+	.band .section-head {
+		margin-bottom: clamp(32px, 5vw, 56px);
+	}
+
+	.principles {
 		display: grid;
-		gap: var(--spacing-10);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		list-style: none;
+		margin: 0;
+		padding: 0;
 	}
 
-	.value-card {
+	.principles li {
+		padding: 0 24px;
+		border-left: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
+	}
+
+	.principles li:first-child {
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.principles li:last-child {
+		padding-right: 0;
+	}
+
+	.principle-num {
 		display: block;
+		margin-bottom: var(--spacing-6);
+		font-family: var(--font-display);
+		font-size: clamp(3rem, 5vw, 4.5rem);
+		font-weight: 300;
+		line-height: 1;
+		letter-spacing: -0.05em;
+		color: var(--bd-ink, #fffdfa);
+		font-variant-numeric: tabular-nums;
 	}
 
-	.cta-wrap {
-		padding-block: var(--spacing-16);
+	.principles h3 {
+		margin-bottom: var(--spacing-2);
+		font-size: 1.25rem;
+		font-weight: 400;
+	}
+
+	.principles p {
+		font-size: 0.9375rem;
+		line-height: 1.6;
+	}
+
+	/* Últimos artículos */
+	.post-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.post-card {
+		padding: 0;
+		overflow: hidden;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.post-card:hover {
+		color: var(--color-text);
+	}
+
+	.post-media {
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-line);
 		background: var(--color-bg-subtle);
-		border-radius: var(--radius-band);
+	}
+
+	.post-media :global(img) {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		transition: transform var(--motion-base) var(--motion-ease-out);
+	}
+
+	.post-card:hover .post-media :global(img) {
+		transform: scale(1.03);
+	}
+
+	.post-copy {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		padding: var(--spacing-6);
+	}
+
+	.post-meta {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.meta-dot {
+		width: 3px;
+		height: 3px;
+		flex: none;
+		border-radius: 50%;
+		background: var(--color-muted);
+	}
+
+	.post-copy .card__title {
+		margin-top: var(--spacing-3);
+	}
+
+	.post-copy .card__body {
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.card-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+	}
+
+	.card-link svg {
+		width: 13px;
+		height: 13px;
+		transition: transform var(--motion-fast) var(--motion-ease-out);
+	}
+
+	.card--interactive:hover .card-link svg {
+		transform: translateX(3px);
+	}
+
+	/* CTA */
+	.cta-wrap {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+		padding: 0 var(--spacing-4) clamp(48px, 6vw, 72px);
 	}
 
 	@media (max-width: 960px) {
 		.hero-grid {
 			grid-template-columns: 1fr;
 		}
+
+		.profile {
+			justify-self: start;
+			max-width: 520px;
+		}
+
+		.focus-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.stack-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.post-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.principles {
+			grid-template-columns: 1fr;
+		}
+
+		.principles li {
+			padding: 24px 0;
+			border-left: 0;
+			border-top: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
+		}
+
+		.principles li:first-child {
+			padding-top: 0;
+			border-top: 0;
+		}
+
+		.principles li:last-child {
+			padding-bottom: 0;
+		}
 	}
 
-	.hero-body {
-		max-width: 48ch;
-		margin-inline: auto;
+	@media (max-width: 640px) {
+		.stack-grid,
+		.post-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.profile {
+			max-width: 100%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.stack-card:hover .tech-icon,
+		.post-card:hover .post-media :global(img),
+		.card--interactive:hover .card-link svg {
+			transform: none;
+		}
 	}
 </style>
