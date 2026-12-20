@@ -157,6 +157,7 @@
 				{ "type": "custom", "label": "Servicios", "url": "/#servicios" },
 				{ "type": "custom", "label": "Proceso", "url": "/#proceso" },
 				{ "type": "custom", "label": "Proyectos", "url": "/#proyectos" },
+				{ "type": "custom", "label": "Preguntas", "url": "/#preguntas" },
 				{ "type": "custom", "label": "Blog", "url": "/posts" }
 			]
 		}

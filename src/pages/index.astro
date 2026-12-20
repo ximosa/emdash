@@ -19,6 +19,54 @@ const featuredProjects = posts
 		return dateB - dateA;
 	})
 	.slice(0, 3);
+
+const faqs = [
+	{
+		question: "No sé bien qué necesito. ¿Puedo escribir igual?",
+		answer:
+			"Claro que sí. Cuéntanos cómo trabajas y qué te gustaría conseguir, y te ayudamos a ver qué web tiene sentido para ti. Primero escuchamos, después proponemos: sin compromiso y sin letra pequeña.",
+	},
+	{
+		question: "¿Cuánto cuesta una web?",
+		answer:
+			"Depende de si necesitas una web sencilla, una tienda online o algo hecho a medida. Después de una primera charla te damos un precio cerrado, con todo incluido y sin sorpresas.",
+	},
+	{
+		question: "¿Cuánto se tarda en tener la web lista?",
+		answer:
+			"Lo habitual son entre dos y cuatro semanas desde que tenemos los textos y las fotos. Si tienes una fecha límite, dínosla y te diremos con sinceridad si llegamos.",
+	},
+	{
+		question: "Ya tengo una web. ¿Podéis mejorarla?",
+		answer:
+			"Claro. Le echamos un vistazo, te contamos con franqueza qué le está costando clientes y te proponemos si conviene renovarla o empezar de cero. Tú decides.",
+	},
+	{
+		question: "¿Podré cambiar cosas yo mismo más adelante?",
+		answer:
+			"Sí. Te entregamos la web con un panel muy fácil de usar: cambias textos, fotos o precios cuando quieras, sin depender de nadie. Y te enseñamos a manejarlo con calma.",
+	},
+	{
+		question: "¿Trabajáis con negocios de cualquier sitio?",
+		answer:
+			"Sí. Trabajamos en remoto con negocios de cualquier lugar, y todo el proceso se lleva cómodamente por email, teléfono o videollamada.",
+	},
+	{
+		question: "¿Qué pasa cuando la web ya está publicada?",
+		answer:
+			"No desaparecemos. Seguimos a tu lado para dudas, cambios y mejoras, y si quieres puedes contar con un plan de mantenimiento para que tu web siga rápida, segura y al día sin que te preocupes por nada.",
+	},
+];
+
+const faqJsonLd = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: faqs.map((faq) => ({
+		"@type": "Question",
+		name: faq.question,
+		acceptedAnswer: { "@type": "Answer", text: faq.answer },
+	})),
+};
 ---
 
 <Base title={seoTitle} description={seoDescription}>
@@ -223,6 +271,38 @@ const featuredProjects = posts
 					</div>
 				)
 			}
+		</div>
+	</section>
+
+	<section class="section faq" id="preguntas">
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+		<div class="container faq-grid">
+			<header class="faq-head" data-reveal>
+				<span class="eyebrow"><span class="dot"></span> Preguntas frecuentes</span>
+				<h2 class="t-h2">Resolvemos tus dudas antes de empezar.</h2>
+				<p class="t-body faq-lead">
+					Y si te queda alguna, escríbenos y te la contestamos sin compromiso.
+				</p>
+				<a href="/contacto" class="link-arrow">
+					Hacer mi consulta
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+				</a>
+			</header>
+
+			<div class="faq-list" data-stagger>
+				{faqs.map((faq, index) => (
+					<details class="faq-item" name="faq">
+						<summary class="faq-q">
+							<span class="faq-num" aria-hidden="true">{`/${String(index + 1).padStart(2, "0")}`}</span>
+							<span class="faq-q-text">{faq.question}</span>
+							<span class="faq-icon" aria-hidden="true"></span>
+						</summary>
+						<div class="faq-a">
+							<p>{faq.answer}</p>
+						</div>
+					</details>
+				))}
+			</div>
 		</div>
 	</section>
 
@@ -490,6 +570,145 @@ const featuredProjects = posts
 		flex: none;
 	}
 
+	/* Preguntas frecuentes */
+	.faq-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: clamp(32px, 5vw, 80px);
+		align-items: start;
+	}
+
+	.faq-head {
+		display: grid;
+		gap: var(--spacing-4);
+		justify-items: start;
+	}
+
+	.faq-head .t-h2 {
+		max-width: 18ch;
+	}
+
+	.faq-lead {
+		max-width: 34ch;
+	}
+
+	.faq-list {
+		border-top: 1px solid var(--color-line);
+	}
+
+	.faq-item {
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.faq-q {
+		display: grid;
+		grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+		gap: var(--spacing-4);
+		align-items: start;
+		padding: 22px 0;
+		list-style: none;
+		cursor: pointer;
+	}
+
+	.faq-q::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-q:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 4px;
+		border-radius: var(--radius-sm);
+	}
+
+	.faq-num {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 2.1;
+		letter-spacing: var(--tracking-label);
+		color: var(--color-muted);
+	}
+
+	.faq-q-text {
+		font-family: var(--font-display);
+		font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+		font-weight: 400;
+		line-height: 1.3;
+		letter-spacing: -0.015em;
+		color: var(--color-text);
+		text-wrap: pretty;
+	}
+
+	.faq-icon {
+		position: relative;
+		flex: none;
+		width: 26px;
+		height: 26px;
+		margin-top: 1px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-pill);
+		color: var(--color-accent);
+		transition: border-color 0.2s ease;
+	}
+
+	.faq-icon::before,
+	.faq-icon::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 11px;
+		height: 1.5px;
+		border-radius: var(--radius-pill);
+		background: currentColor;
+		transform: translate(-50%, -50%);
+		transition:
+			transform 0.2s var(--motion-ease-out),
+			opacity 0.2s ease;
+	}
+
+	.faq-icon::after {
+		transform: translate(-50%, -50%) rotate(90deg);
+	}
+
+	.faq-item:hover .faq-icon,
+	.faq-q:focus-visible .faq-icon {
+		border-color: var(--color-line-strong);
+	}
+
+	.faq-item[open] .faq-icon {
+		border-color: var(--color-accent);
+	}
+
+	.faq-item[open] .faq-icon::after {
+		transform: translate(-50%, -50%) rotate(0deg);
+		opacity: 0;
+	}
+
+	.faq-a {
+		max-width: 60ch;
+		padding: 0 40px 24px calc(2.25rem + var(--spacing-4));
+		font-size: 0.9375rem;
+		line-height: 1.65;
+		color: var(--color-text-secondary);
+	}
+
+	.faq-a p {
+		margin: 0;
+		color: inherit;
+	}
+
+	/* La barra del header es sticky (68px): dejamos aire al saltar al ancla */
+	.faq {
+		scroll-margin-top: 88px;
+	}
+
+	@media (min-width: 961px) {
+		.faq-head {
+			position: sticky;
+			top: 96px;
+		}
+	}
+
 	/* CTA azul */
 	.cta-wrap {
 		max-width: var(--wide-width);
@@ -531,6 +750,10 @@ const featuredProjects = posts
 		.steps li:nth-child(-n + 2) {
 			padding-top: 0;
 			border-top: 0;
+		}
+
+		.faq-grid {
+			grid-template-columns: 1fr;
 		}
 	}
 
@@ -576,12 +799,27 @@ const featuredProjects = posts
 			padding-left: 0;
 			padding-right: 0;
 		}
+
+		.faq-q {
+			grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+			gap: var(--spacing-3);
+			padding: 18px 0;
+		}
+
+		.faq-a {
+			padding: 0 0 20px calc(1.75rem + var(--spacing-3));
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.project-card:hover .project-media :global(img),
 		.card--interactive:hover .card-link svg {
 			transform: none;
+		}
+
+		.faq-icon::before,
+		.faq-icon::after {
+			transition: none;
 		}
 	}
 </style>
