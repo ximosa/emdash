@@ -620,6 +620,20 @@ const contactLabel = contactItem?.label ?? "Contacto";
 				z-index: 100;
 				padding: 12px var(--spacing-4) 0;
 				pointer-events: none;
+				transform: translateY(0);
+				transition: transform 0.32s var(--motion-ease-out);
+			}
+
+			.site-header.is-hidden {
+				transform: translateY(calc(-100% - 12px));
+			}
+
+			@media (prefers-reduced-motion: reduce) {
+				.site-header,
+				.site-header.is-hidden {
+					transform: none;
+					transition: none;
+				}
 			}
 
 			.nav-bar {
@@ -1246,6 +1260,53 @@ const contactLabel = contactItem?.label ?? "Contacto";
 			const header = document.querySelector<HTMLElement>("[data-header]");
 			const navBar = document.querySelector<HTMLElement>("[data-nav]");
 			const navToggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
+
+			// Hide on scroll: se oculta al bajar y reaparece al subir o cerca del inicio.
+			const headerReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+			const HEADER_HIDE_AFTER = 120; // px desde arriba: siempre visible por debajo
+			const HEADER_DIRECTION_THRESHOLD = 10; // px acumulados para cambiar de dirección
+			let headerLastY = Math.max(window.scrollY, 0);
+			let headerFrame: number | null = null;
+
+			const showHeader = () => {
+				header?.classList.remove("is-hidden");
+			};
+
+			const updateHeader = () => {
+				headerFrame = null;
+				if (!header) return;
+
+				const y = Math.max(window.scrollY, 0);
+				header.classList.toggle("is-scrolled", y > 8);
+				const active = document.activeElement;
+				const headerHasKeyboardFocus =
+					active instanceof HTMLElement &&
+					header.contains(active) &&
+					active.matches(":focus-visible");
+
+				if (
+					y <= HEADER_HIDE_AFTER ||
+					headerReducedMotion.matches ||
+					navBar?.hasAttribute("data-open") ||
+					headerHasKeyboardFocus
+				) {
+					showHeader();
+					headerLastY = y;
+					return;
+				}
+
+				const delta = y - headerLastY;
+				if (Math.abs(delta) < HEADER_DIRECTION_THRESHOLD) return;
+
+				header.classList.toggle("is-hidden", delta > 0);
+				headerLastY = y;
+			};
+
+			const requestHeaderUpdate = () => {
+				if (headerFrame !== null) return;
+				headerFrame = window.requestAnimationFrame(updateHeader);
+			};
+
 			navToggle?.addEventListener("click", () => {
 				if (!navBar) return;
 				const open = navBar.hasAttribute("data-open");
@@ -1256,12 +1317,20 @@ const contactLabel = contactItem?.label ?? "Contacto";
 				}
 				navToggle.setAttribute("aria-expanded", String(!open));
 				navToggle.setAttribute("aria-label", open ? "Abrir menú" : "Cerrar menú");
+				// El menú vive dentro del header: asegurarse de que está visible.
+				showHeader();
+				headerLastY = Math.max(window.scrollY, 0);
 			});
-			const updateHeader = () => {
-				header?.classList.toggle("is-scrolled", window.scrollY > 8);
-			};
+
+			// Si el foco llega al header (por ejemplo con Tab), mostrarlo de inmediato.
+			header?.addEventListener("focusin", () => {
+				showHeader();
+				headerLastY = Math.max(window.scrollY, 0);
+			});
+
+			headerReducedMotion.addEventListener?.("change", requestHeaderUpdate);
 			updateHeader();
-			window.addEventListener("scroll", updateHeader, { passive: true });
+			window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
 
 			// Reveal al hacer scroll (IntersectionObserver añade .in), como el ds.js de Docker
 			const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
