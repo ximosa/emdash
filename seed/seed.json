@@ -59,8 +59,214 @@
 					"searchable": true
 				},
 				{
+					"slug": "hero_eyebrow",
+					"label": "Hero · Etiqueta",
+					"type": "string"
+				},
+				{
+					"slug": "hero_title",
+					"label": "Hero · Titular",
+					"type": "string",
+					"searchable": true
+				},
+				{
+					"slug": "hero_title_mark",
+					"label": "Hero · Palabra destacada (en azul)",
+					"type": "string"
+				},
+				{
+					"slug": "hero_lead",
+					"label": "Hero · Subtitulo",
+					"type": "text",
+					"searchable": true
+				},
+				{
+					"slug": "hero_cta_label",
+					"label": "Hero · Texto del boton principal",
+					"type": "string"
+				},
+				{
+					"slug": "hero_cta_url",
+					"label": "Hero · Enlace del boton principal",
+					"type": "url"
+				},
+				{
+					"slug": "hero_secondary_label",
+					"label": "Hero · Texto del enlace secundario",
+					"type": "string"
+				},
+				{
+					"slug": "hero_secondary_url",
+					"label": "Hero · Enlace secundario",
+					"type": "url"
+				},
+				{
+					"slug": "hero_meta",
+					"label": "Hero · Etiquetas cortas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{ "slug": "label", "label": "Texto", "type": "string" }
+						]
+					}
+				},
+				{
+					"slug": "index_label",
+					"label": "Panel indice · Titulo",
+					"type": "string"
+				},
+				{
+					"slug": "index_foot",
+					"label": "Panel indice · Pie",
+					"type": "text"
+				},
+				{
+					"slug": "index_items",
+					"label": "Panel indice · Elementos",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{ "slug": "kicker", "label": "Etiqueta", "type": "string" },
+							{ "slug": "title", "label": "Titulo", "type": "string" },
+							{ "slug": "url", "label": "Enlace (opcional)", "type": "url" }
+						]
+					}
+				},
+				{
+					"slug": "section_eyebrow",
+					"label": "Seccion tarjetas · Etiqueta",
+					"type": "string"
+				},
+				{
+					"slug": "section_title",
+					"label": "Seccion tarjetas · Titulo",
+					"type": "string"
+				},
+				{
+					"slug": "section_note",
+					"label": "Seccion tarjetas · Nota",
+					"type": "text"
+				},
+				{
+					"slug": "cards",
+					"label": "Tarjetas (añade tantas como quieras)",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{ "slug": "title", "label": "Titulo", "type": "string", "required": true },
+							{ "slug": "description", "label": "Descripcion", "type": "text" },
+							{ "slug": "tag", "label": "Etiqueta inferior", "type": "string" },
+							{
+								"slug": "icon",
+								"label": "Icono",
+								"type": "select",
+								"options": ["heart", "bolt", "code", "check", "star", "globe"]
+							},
+							{ "slug": "anchor", "label": "Ancla (opcional)", "type": "string" }
+						]
+					}
+				},
+				{
+					"slug": "dark_eyebrow",
+					"label": "Banda oscura · Etiqueta",
+					"type": "string"
+				},
+				{
+					"slug": "dark_title",
+					"label": "Banda oscura · Titulo",
+					"type": "string"
+				},
+				{
+					"slug": "dark_title_accent",
+					"label": "Banda oscura · Palabra destacada",
+					"type": "string"
+				},
+				{
+					"slug": "dark_lead",
+					"label": "Banda oscura · Texto",
+					"type": "text"
+				},
+				{
+					"slug": "benefits",
+					"label": "Banda oscura · Ventajas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{ "slug": "title", "label": "Titulo", "type": "string" },
+							{ "slug": "description", "label": "Descripcion", "type": "text" }
+						]
+					}
+				},
+				{
+					"slug": "terminal_title",
+					"label": "Terminal · Titulo de ventana",
+					"type": "string"
+				},
+				{
+					"slug": "terminal_command",
+					"label": "Terminal · Comando",
+					"type": "string"
+				},
+				{
+					"slug": "terminal_rows",
+					"label": "Terminal · Lineas",
+					"type": "repeater",
+					"validation": {
+						"subFields": [
+							{ "slug": "key", "label": "Clave", "type": "string" },
+							{ "slug": "value", "label": "Valor", "type": "string" },
+							{ "slug": "accent", "label": "Destacar en azul", "type": "boolean" }
+						]
+					}
+				},
+				{
+					"slug": "terminal_status_key",
+					"label": "Terminal · Clave de estado",
+					"type": "string"
+				},
+				{
+					"slug": "terminal_status_value",
+					"label": "Terminal · Valor de estado",
+					"type": "string"
+				},
+				{
+					"slug": "cta_eyebrow",
+					"label": "CTA · Etiqueta",
+					"type": "string"
+				},
+				{
+					"slug": "cta_title",
+					"label": "CTA · Titulo",
+					"type": "string"
+				},
+				{
+					"slug": "cta_text",
+					"label": "CTA · Texto",
+					"type": "text"
+				},
+				{
+					"slug": "cta_label",
+					"label": "CTA · Texto del boton",
+					"type": "string"
+				},
+				{
+					"slug": "cta_url",
+					"label": "CTA · Enlace del boton",
+					"type": "url"
+				},
+				{
+					"slug": "subtitle",
+					"label": "Subtitulo",
+					"type": "text"
+				},
+				{
+					"slug": "featured_image",
+					"label": "Imagen destacada",
+					"type": "image"
+				},
+				{
 					"slug": "content",
-					"label": "Contenido",
+					"label": "Contenido extra (opcional)",
 					"type": "portableText",
 					"searchable": true
 				}

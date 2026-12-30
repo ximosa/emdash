@@ -1,0 +1,453 @@
+{
+  "collections": [
+    {
+      "slug": "pages",
+      "label": "Paginas",
+      "labelSingular": "Pagina",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search",
+        "seo"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Titulo",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "subtitle",
+          "label": "Subtitulo",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "content",
+          "label": "Contenido",
+          "type": "portableText",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "featured_image",
+          "label": "Imagen destacada",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_eyebrow",
+          "label": "Hero · Etiqueta",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_title",
+          "label": "Hero · Titular",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_title_mark",
+          "label": "Hero · Palabra destacada (en azul)",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_lead",
+          "label": "Hero · Subtitulo",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_cta_label",
+          "label": "Hero · Texto del boton principal",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_cta_url",
+          "label": "Hero · Enlace del boton principal",
+          "type": "url",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_secondary_label",
+          "label": "Hero · Texto del enlace secundario",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_secondary_url",
+          "label": "Hero · Enlace secundario",
+          "type": "url",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "hero_meta",
+          "label": "Hero · Etiquetas cortas",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "type": "string",
+                "label": "Texto"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "index_label",
+          "label": "Panel indice · Titulo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "index_foot",
+          "label": "Panel indice · Pie",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "index_items",
+          "label": "Panel indice · Elementos",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "kicker",
+                "type": "string",
+                "label": "Etiqueta"
+              },
+              {
+                "slug": "title",
+                "type": "string",
+                "label": "Titulo"
+              },
+              {
+                "slug": "url",
+                "type": "url",
+                "label": "Enlace (opcional)"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "section_eyebrow",
+          "label": "Seccion tarjetas · Etiqueta",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "section_title",
+          "label": "Seccion tarjetas · Titulo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "section_note",
+          "label": "Seccion tarjetas · Nota",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cards",
+          "label": "Tarjetas (añade tantas como quieras)",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "type": "string",
+                "label": "Titulo",
+                "required": true
+              },
+              {
+                "slug": "description",
+                "type": "text",
+                "label": "Descripcion"
+              },
+              {
+                "slug": "tag",
+                "type": "string",
+                "label": "Etiqueta inferior"
+              },
+              {
+                "slug": "icon",
+                "type": "select",
+                "label": "Icono",
+                "options": [
+                  "heart",
+                  "bolt",
+                  "code",
+                  "check",
+                  "star",
+                  "globe"
+                ]
+              },
+              {
+                "slug": "anchor",
+                "type": "string",
+                "label": "Ancla (opcional)"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "dark_eyebrow",
+          "label": "Banda oscura · Etiqueta",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "dark_title",
+          "label": "Banda oscura · Titulo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "dark_title_accent",
+          "label": "Banda oscura · Palabra destacada",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "dark_lead",
+          "label": "Banda oscura · Texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "benefits",
+          "label": "Banda oscura · Ventajas",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "type": "string",
+                "label": "Titulo"
+              },
+              {
+                "slug": "description",
+                "type": "text",
+                "label": "Descripcion"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "terminal_title",
+          "label": "Terminal · Titulo de ventana",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "terminal_command",
+          "label": "Terminal · Comando",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "terminal_rows",
+          "label": "Terminal · Lineas",
+          "type": "repeater",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "subFields": [
+              {
+                "slug": "key",
+                "type": "string",
+                "label": "Clave"
+              },
+              {
+                "slug": "value",
+                "type": "string",
+                "label": "Valor"
+              },
+              {
+                "slug": "accent",
+                "type": "boolean",
+                "label": "Destacar en azul"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "terminal_status_key",
+          "label": "Terminal · Clave de estado",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "terminal_status_value",
+          "label": "Terminal · Valor de estado",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_eyebrow",
+          "label": "CTA · Etiqueta",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_title",
+          "label": "CTA · Titulo",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_text",
+          "label": "CTA · Texto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_label",
+          "label": "CTA · Texto del boton",
+          "type": "string",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "cta_url",
+          "label": "CTA · Enlace del boton",
+          "type": "url",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "Articulos",
+      "labelSingular": "Articulo",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search",
+        "seo"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Titulo",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "featured_image",
+          "label": "Imagen destacada",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "content",
+          "label": "Contenido",
+          "type": "portableText",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "excerpt",
+          "label": "Extracto",
+          "type": "text",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
+      "slug": "products",
+      "label": "Productos",
+      "labelSingular": "Producto",
+      "supports": [
+        "drafts",
+        "search",
+        "seo"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Nombre",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "price",
+          "label": "Precio",
+          "type": "number",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "featured_image",
+          "label": "Imagen",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "description",
+          "label": "Descripcion",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "available",
+          "label": "Disponible",
+          "type": "boolean",
+          "required": false,
+          "unique": false
+        }
+      ]
+    }
+  ],
+  "version": "bfa4abe6d9e4fd38"
+}

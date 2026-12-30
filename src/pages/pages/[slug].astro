@@ -1,7 +1,7 @@
 ---
 import { getEmDashEntry, decodeSlug } from "emdash";
-import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import LandingPage from "../../components/LandingPage.astro";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -16,93 +16,53 @@ if (!page) {
 }
 
 Astro.cache.set(cacheHint);
+
+const data = page.data as unknown as Record<string, unknown>;
+const s = (key: string): string | undefined =>
+	typeof data[key] === "string" && (data[key] as string).trim().length > 0
+		? (data[key] as string)
+		: undefined;
+const arr = (key: string): unknown => (Array.isArray(data[key]) ? data[key] : undefined);
 ---
 
 <Base
-	title={page.data.title}
+	title={s("seo_title") || page.data.title}
+	description={s("seo_description") || s("hero_lead") || s("subtitle")}
 	content={{ collection: "pages", id: page.data.id, slug }}
 >
-	<article class="page-article">
-		<header class="page-header">
-			<h1 class="page-title" {...page.edit.title}>{page.data.title}</h1>
-		</header>
-
-		<div class="page-content">
-			<PortableText value={page.data.content} />
-		</div>
-	</article>
+	<LandingPage
+		title={s("hero_title") || page.data.title}
+		titleEditAttrs={page.edit?.title}
+		eyebrow={s("hero_eyebrow")}
+		titleMark={s("hero_title_mark")}
+		lead={s("hero_lead") || s("subtitle")}
+		primaryLabel={s("hero_cta_label")}
+		primaryUrl={s("hero_cta_url")}
+		secondaryLabel={s("hero_secondary_label")}
+		secondaryUrl={s("hero_secondary_url")}
+		heroMeta={arr("hero_meta")}
+		indexLabel={s("index_label")}
+		indexFoot={s("index_foot")}
+		indexItems={arr("index_items")}
+		sectionEyebrow={s("section_eyebrow")}
+		sectionTitle={s("section_title")}
+		sectionNote={s("section_note")}
+		cards={arr("cards")}
+		darkEyebrow={s("dark_eyebrow")}
+		darkTitle={s("dark_title")}
+		darkTitleAccent={s("dark_title_accent")}
+		darkLead={s("dark_lead")}
+		benefits={arr("benefits")}
+		terminalTitle={s("terminal_title")}
+		terminalCommand={s("terminal_command")}
+		terminalRows={arr("terminal_rows")}
+		terminalStatusKey={s("terminal_status_key")}
+		terminalStatusValue={s("terminal_status_value")}
+		ctaEyebrow={s("cta_eyebrow")}
+		ctaTitle={s("cta_title")}
+		ctaText={s("cta_text")}
+		ctaLabel={s("cta_label")}
+		ctaUrl={s("cta_url")}
+		content={arr("content")}
+	/>
 </Base>
-
-<style>
-	.page-article {
-		max-width: var(--max-width);
-		margin: 0 auto;
-		padding: var(--spacing-16) var(--spacing-6) var(--spacing-16);
-	}
-
-	.page-header {
-		margin-bottom: var(--spacing-8);
-	}
-
-	.page-title {
-		font-size: clamp(var(--font-size-2xl), 4vw, var(--font-size-4xl));
-		font-weight: 700;
-		line-height: var(--leading-tight);
-	}
-
-	.page-content :global(p) {
-		margin-bottom: 1.5em;
-	}
-
-	.page-content :global(h2) {
-		font-size: var(--font-size-2xl);
-		margin-top: 2em;
-		margin-bottom: 0.75em;
-	}
-
-	.page-content :global(h3) {
-		font-size: var(--font-size-xl);
-		margin-top: 1.75em;
-		margin-bottom: 0.5em;
-	}
-
-	.page-content :global(blockquote) {
-		margin: 1.5em 0;
-		padding-left: var(--spacing-6);
-		border-left: 3px solid var(--color-border);
-		color: var(--color-muted);
-	}
-
-	.page-content :global(pre) {
-		margin: 1.5em 0;
-		padding: var(--spacing-4);
-		background: var(--color-surface);
-		border-radius: var(--radius);
-		overflow-x: auto;
-		font-family: var(--font-mono);
-		font-size: var(--font-size-sm);
-	}
-
-	.page-content :global(code) {
-		font-family: var(--font-mono);
-		font-size: 0.9em;
-		background: var(--color-surface);
-		padding: 0.15em 0.3em;
-		border-radius: var(--radius);
-	}
-
-	.page-content :global(pre code) {
-		background: none;
-		padding: 0;
-	}
-
-	.page-content :global(ul),
-	.page-content :global(ol) {
-		margin-bottom: 1.5em;
-		padding-left: var(--spacing-5);
-	}
-
-	.page-content :global(li) {
-		margin-bottom: 0.5em;
-	}
-</style>
