@@ -1,5 +1,4 @@
 import type { APIRoute } from "astro";
-import { env } from "cloudflare:workers";
 
 export const prerender = false;
 
@@ -89,14 +88,14 @@ export const POST: APIRoute = async ({ request }) => {
 		);
 	}
 
-	const apiKey = env.RESEND_API_KEY;
+	const apiKey = process.env.RESEND_API_KEY;
 	if (!apiKey) {
-		console.error("[contacto] RESEND_API_KEY no está configurada en el Worker.");
+		console.error("[contacto] RESEND_API_KEY no está configurada en el servidor.");
 		return jsonResponse({ ok: false, error: "El servicio de correo no está configurado." }, 500);
 	}
 
-	const from = env.CONTACT_FROM ?? DEFAULT_FROM;
-	const to = env.CONTACT_TO ?? DEFAULT_TO;
+	const from = process.env.CONTACT_FROM ?? DEFAULT_FROM;
+	const to = process.env.CONTACT_TO ?? DEFAULT_TO;
 	const nombreLimpio = cleanInline(nombre);
 	const emailLimpio = email.trim();
 	const empresaLimpia = typeof empresa === "string" ? cleanInline(empresa) : "";

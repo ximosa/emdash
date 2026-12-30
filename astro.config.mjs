@@ -1,12 +1,16 @@
-import cloudflare from "@astrojs/cloudflare";
+import node from "@astrojs/node";
 import react from "@astrojs/react";
-import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
-import emdash from "emdash/astro";
+import emdash, { local } from "emdash/astro";
+import { sqlite } from "emdash/db";
 
 export default defineConfig({
 	output: "server",
-	adapter: cloudflare(),
+	adapter: node({ mode: "standalone" }),
+	server: {
+		host: "0.0.0.0",
+		port: 3000,
+	},
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
@@ -14,8 +18,11 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
-			database: d1({ binding: "DB", session: "auto" }),
-			storage: r2({ binding: "MEDIA" }),
+			database: sqlite({ url: "file:./data.db" }),
+			storage: local({
+				directory: "./uploads",
+				baseUrl: "/_emdash/api/media/file",
+			}),
 		}),
 	],
 	fonts: [

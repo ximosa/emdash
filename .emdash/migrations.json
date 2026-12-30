@@ -110,9 +110,9 @@
 	"i18n": null,
 	"database": {
 		"type": "sqlite",
-		"executorEntrypoint": "@emdash-cms/cloudflare/internal/db/d1-migrations",
+		"executorEntrypoint": "emdash/internal/db/sqlite-migrations",
 		"executorConfig": {
-			"binding": "DB"
+			"url": "file:./data.db"
 		}
 	}
 }
