@@ -13,16 +13,19 @@
     "seed": "emdash seed"
   },
   "dependencies": {
-    "@astrojs/node": "^10.1.4",
-    "@astrojs/react": "^5.0.0",
+    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/react": "^7.1.11",
+    "@emdash-cms/cloudflare": "1.8.0",
     "@emdash-cms/plugin-webhook-notifier": "0.2.4",
-    "astro": "^6.3.0",
+    "astro": "^7.5.0",
     "emdash": "1.8.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.7"
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^4.20260305.1",
+    "wrangler": "^4.177.0"
   },
   "emdash": {
     "label": "Blog",
