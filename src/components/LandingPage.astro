@@ -154,7 +154,8 @@ const cardItems = rows<LandingCard>(cards);
 const benefitItems = rows<LandingBenefit>(benefits);
 const termItems = rows<LandingTerminalRow>(terminalRows);
 const extraContent = Array.isArray(content) ? content : [];
-const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTitleAccent));
+const markIndex = titleMark ? title.indexOf(titleMark) : -1;
+const darkAccentIndex = darkTitleAccent ? darkTitle.indexOf(darkTitleAccent) : -1;
 ---
 
 <div class="services-page">
@@ -164,12 +165,19 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 			<div class="hero-copy" data-hero-in>
 				<span class="eyebrow"><span class="dot"></span> {eyebrow}</span>
 				<h1 class="t-display hero-title" id="landing-title" {...titleEditAttrs}>
-					{titleMark && title.includes(titleMark) ? (
-						<>
-							{title.slice(0, title.indexOf(titleMark))}
-							<span class="title-mark">{titleMark}</span>
-							{title.slice(title.indexOf(titleMark) + titleMark.length)}
-						</>
+					{titleMark ? (
+						markIndex >= 0 ? (
+							<>
+								{title.slice(0, markIndex)}
+								<span class="title-mark">{titleMark}</span>
+								{title.slice(markIndex + titleMark.length)}
+							</>
+						) : (
+							<>
+								{title}{title ? " " : ""}
+								<span class="title-mark">{titleMark}</span>
+							</>
+						)
 					) : (
 						title
 					)}
@@ -302,14 +310,21 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 						{darkEyebrow && (
 							<span class="eyebrow eyebrow--light"><span class="dot"></span> {darkEyebrow}</span>
 						)}
-						{darkTitle && (
+						{(darkTitle || darkTitleAccent) && (
 							<h2 class="t-h2 why-title" id="landing-why-title">
-								{hasDarkTitleAccent && darkTitleAccent ? (
-									<>
-										{darkTitle.slice(0, darkTitle.indexOf(darkTitleAccent))}
-										<span class="why-accent">{darkTitleAccent}</span>
-										{darkTitle.slice(darkTitle.indexOf(darkTitleAccent) + darkTitleAccent.length)}
-									</>
+								{darkTitleAccent ? (
+									darkAccentIndex >= 0 ? (
+										<>
+											{darkTitle.slice(0, darkAccentIndex)}
+											<span class="why-accent">{darkTitleAccent}</span>
+											{darkTitle.slice(darkAccentIndex + darkTitleAccent.length)}
+										</>
+									) : (
+										<>
+											{darkTitle}{darkTitle ? " " : ""}
+											<span class="why-accent">{darkTitleAccent}</span>
+										</>
+									)
 								) : (
 									darkTitle
 								)}

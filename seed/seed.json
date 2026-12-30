@@ -71,7 +71,7 @@
 				},
 				{
 					"slug": "hero_title_mark",
-					"label": "Hero · Palabra destacada (en azul)",
+					"label": "Hero · Texto en azul (se resalta sobre el titular)",
 					"type": "string"
 				},
 				{
@@ -178,7 +178,7 @@
 				},
 				{
 					"slug": "dark_title_accent",
-					"label": "Banda oscura · Palabra destacada",
+					"label": "Banda oscura · Texto destacado en azul (se resalta sobre el titular)",
 					"type": "string"
 				},
 				{
