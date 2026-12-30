@@ -14,6 +14,8 @@ export interface LandingCard {
 	description?: string | null;
 	tag?: string | null;
 	icon?: string | null;
+	id?: string | null;
+	/** Enlace opcional de la tarjeta: #ancla, /ruta o https://... */
 	anchor?: string | null;
 }
 
@@ -105,8 +107,13 @@ function rows<T>(value: unknown): T[] {
 function str(value: unknown, fallback = ""): string {
 	return typeof value === "string" && value.trim().length > 0 ? value : fallback;
 }
-function anchor(num: string, custom?: string | null): string {
+function cardId(num: string, custom?: string | null): string {
 	return custom && custom.trim() ? custom.trim() : `item-${num}`;
+}
+function safeHref(value?: string | null): string | undefined {
+	const href = value?.trim();
+	if (!href) return undefined;
+	return /^(https?:\/\/|\/|#|mailto:|tel:)/i.test(href) ? href : undefined;
 }
 function pad(n: number): string {
 	return String(n).padStart(2, "0");
@@ -226,7 +233,7 @@ const darkAccentIndex = darkTitleAccent ? darkTitle.indexOf(darkTitleAccent) : -
 							<li>
 								<a
 									class="hero-index__item"
-									href={item.url || anchor(pad(i + 1), cardItems[i]?.anchor)}
+									href={item.url || `#${cardId(pad(i + 1), cardItems[i]?.id)}`}
 								>
 									<span class="hero-index__num" aria-hidden="true">{pad(i + 1)}</span>
 									<span class="hero-index__body">
@@ -278,8 +285,14 @@ const darkAccentIndex = darkTitleAccent ? darkTitle.indexOf(darkTitleAccent) : -
 						{cardItems.map((card, i) => {
 							const num = pad(i + 1);
 							const iconName = card.icon && ICONS[card.icon] ? card.icon : ICON_ORDER[i % ICON_ORDER.length];
+							const href = safeHref(card.anchor);
+							const CardTag = href ? "a" : "article";
 							return (
-								<article class="service-card" id={anchor(num, card.anchor)}>
+								<CardTag
+									class="service-card"
+									id={cardId(num, card.id)}
+									{...(href ? { href } : {})}
+								>
 									<div class="service-card__top">
 										<span class="tile-mark" aria-hidden="true" set:html={ICONS[iconName]} />
 										<span class="service-num" aria-hidden="true">{num}</span>
@@ -292,7 +305,7 @@ const darkAccentIndex = darkTitleAccent ? darkTitle.indexOf(darkTitleAccent) : -
 										<span class="service-tag">{card.tag || `/${num} · detalle`}</span>
 										<Fragment set:html={ARROW_DIAG} />
 									</div>
-								</article>
+								</CardTag>
 							);
 						})}
 					</div>
@@ -871,6 +884,8 @@ const darkAccentIndex = darkTitleAccent ? darkTitle.indexOf(darkTitleAccent) : -
 		position: relative;
 		display: flex;
 		flex-direction: column;
+		text-decoration: none;
+		color: var(--color-text);
 		min-width: 0;
 		min-height: clamp(380px, 34vw, 440px);
 		padding: clamp(24px, 2.4vw, 32px);

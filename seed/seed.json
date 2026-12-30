@@ -162,7 +162,7 @@
 								"type": "select",
 								"options": ["heart", "bolt", "code", "check", "star", "globe"]
 							},
-							{ "slug": "anchor", "label": "Ancla (opcional)", "type": "string" }
+							{ "slug": "anchor", "label": "Enlace de la tarjeta (opcional: #seccion, /ruta o https://...)", "type": "url" }
 						]
 					}
 				},

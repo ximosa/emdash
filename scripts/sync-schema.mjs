@@ -35,6 +35,7 @@ const url = arg("url", "https://my-emdash-site.ximosa.workers.dev").replace(/\/+
 const BASE = `${url}/_emdash/api`;
 const TOKEN = arg("token", process.env.EMDASH_TOKEN) || storedToken(url);
 const COLLECTION = arg("collection", "pages");
+const UPDATE_EXISTING = process.argv.includes("--update-existing");
 
 if (!TOKEN) {
 	console.error(
@@ -63,12 +64,13 @@ if (!listRes.ok) {
 	process.exit(1);
 }
 const listJson = await listRes.json();
-const existing = new Set((listJson.data?.items ?? listJson.data?.fields ?? []).map((f) => f.slug));
-console.log(`Campos existentes en "${COLLECTION}": ${[...existing].join(", ")}`);
+const existingFields = listJson.data?.items ?? listJson.data?.fields ?? [];
+const existing = new Map(existingFields.map((f) => [f.slug, f]));
+console.log(`Campos existentes en "${COLLECTION}": ${[...existing.keys()].join(", ")}`);
 
 let created = 0;
+let updated = 0;
 for (const field of collection.fields) {
-	if (existing.has(field.slug)) continue;
 	const body = {
 		slug: field.slug,
 		label: field.label,
@@ -78,6 +80,28 @@ for (const field of collection.fields) {
 	};
 	if (field.validation) body.validation = field.validation;
 	if (field.options) body.options = field.options;
+
+	if (existing.has(field.slug)) {
+		if (!UPDATE_EXISTING) continue;
+		const current = existing.get(field.slug);
+		const same =
+			current.label === body.label &&
+			current.type === body.type &&
+			JSON.stringify(current.validation ?? null) === JSON.stringify(body.validation ?? null);
+		if (same) continue;
+		const res = await fetch(
+			`${BASE}/schema/collections/${COLLECTION}/fields/${field.slug}`,
+			{ method: "PUT", headers, body: JSON.stringify(body) },
+		);
+		if (!res.ok) {
+			console.error(`ERROR actualizando ${field.slug} (${res.status}): ${await res.text()}`);
+			process.exitCode = 1;
+			continue;
+		}
+		updated++;
+		console.log(`Actualizado: ${field.slug} (${field.type})`);
+		continue;
+	}
 
 	const res = await fetch(`${BASE}/schema/collections/${COLLECTION}/fields`, {
 		method: "POST",
@@ -92,4 +116,4 @@ for (const field of collection.fields) {
 	created++;
 	console.log(`Creado: ${field.slug} (${field.type})`);
 }
-console.log(`Listo. ${created} campos nuevos añadidos a ${BASE}`);
+console.log(`Listo. ${created} creados, ${updated} actualizados en ${BASE}`);
