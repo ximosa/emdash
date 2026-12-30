@@ -81,23 +81,23 @@ const ICONS: Record<string, string> = {
 const ICON_ORDER = ["heart", "bolt", "code", "check", "star", "globe"];
 
 const BENEFIT_ICONS = [
-	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.8 13.5h6.1L10 21.5l8.2-11h-6.1L13 2.5Z"></path></svg>',
-	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.2c0 4.3 2.9 7.7 7 9.8 4.1-2.1 7-5.5 7-9.8V6l-7-3Z"></path><path d="m8.8 11.8 2.2 2.2 4.2-4.4"></path></svg>',
-	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"></path><circle cx="14" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>',
-	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.9-4.9"></path></svg>',
+	'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.8 13.5h6.1L10 21.5l8.2-11h-6.1L13 2.5Z"></path></svg>',
+	'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.2c0 4.3 2.9 7.7 7 9.8 4.1-2.1 7-5.5 7-9.8V6l-7-3Z"></path><path d="m8.8 11.8 2.2 2.2 4.2-4.4"></path></svg>',
+	'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"></path><circle cx="14" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>',
+	'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.9-4.9"></path></svg>',
 ];
 
 const CHECK_SVG =
-	'<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1"></circle><path d="m4.8 8.2 2.1 2.1 4.3-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+	'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1"></circle><path d="m4.8 8.2 2.1 2.1 4.3-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 
 const ARROW_RIGHT =
-	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>';
+	'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>';
 const ARROW_DOWN =
-	'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>';
+	'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>';
 const ARROW_DIAG =
-	'<svg class="service-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg>';
+	'<svg class="service-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg>';
 const SPARK =
-	'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"></path></svg>';
+	'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"></path></svg>';
 
 function rows<T>(value: unknown): T[] {
 	return Array.isArray(value) ? (value as T[]).filter((row) => row && typeof row === "object") : [];
@@ -548,7 +548,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 			box-shadow 0.25s var(--svc-ease);
 	}
 
-	.hero-btn svg {
+	.hero-btn :global(svg) {
 		width: 15px;
 		height: 15px;
 		transition: transform 0.25s var(--svc-ease);
@@ -559,7 +559,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		box-shadow: 0 20px 32px -16px color-mix(in srgb, var(--color-accent) 95%, transparent);
 	}
 
-	.hero-btn:hover svg {
+	.hero-btn:hover :global(svg) {
 		transform: translateX(4px);
 	}
 
@@ -579,7 +579,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 			border-color var(--motion-fast) ease;
 	}
 
-	.hero-link svg {
+	.hero-link :global(svg) {
 		width: 14px;
 		height: 14px;
 		transition: transform 0.25s var(--svc-ease);
@@ -590,7 +590,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		border-color: var(--color-accent);
 	}
 
-	.hero-link:hover svg {
+	.hero-link:hover :global(svg) {
 		transform: translateY(3px);
 	}
 
@@ -619,7 +619,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		white-space: nowrap;
 	}
 
-	.hero-meta svg {
+	.hero-meta :global(svg) {
 		width: 14px;
 		height: 14px;
 		flex: none;
@@ -747,7 +747,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 			transform 0.25s var(--svc-ease);
 	}
 
-	.hero-index__arrow svg {
+	.hero-index__arrow :global(svg) {
 		width: 14px;
 		height: 14px;
 	}
@@ -771,7 +771,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		color: var(--color-text-secondary);
 	}
 
-	.hero-panel__foot svg {
+	.hero-panel__foot :global(svg) {
 		width: 15px;
 		height: 15px;
 		flex: none;
@@ -944,7 +944,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		transition: transform var(--motion-base) var(--motion-ease-out);
 	}
 
-	.tile-mark svg {
+	.tile-mark :global(svg) {
 		width: 24px;
 		height: 24px;
 	}
@@ -1017,7 +1017,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		color: var(--color-muted);
 	}
 
-	.service-arrow {
+	.service-card :global(.service-arrow) {
 		flex: none;
 		width: 18px;
 		height: 18px;
@@ -1025,7 +1025,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		transition: transform var(--motion-base) var(--motion-ease-out);
 	}
 
-	.service-card:hover .service-arrow {
+	.service-card:hover :global(.service-arrow) {
 		transform: translate(3px, -3px);
 	}
 
@@ -1155,7 +1155,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		color: #c2c9ff;
 	}
 
-	.benefit__icon svg {
+	.benefit__icon :global(svg) {
 		width: 20px;
 		height: 20px;
 	}
@@ -1373,7 +1373,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 			border-color var(--motion-fast) ease;
 	}
 
-	.cta-btn svg {
+	.cta-btn :global(svg) {
 		width: 16px;
 		height: 16px;
 		transition: transform 0.25s var(--svc-ease);
@@ -1384,7 +1384,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		box-shadow: 0 22px 36px -18px rgba(16, 16, 16, 0.55);
 	}
 
-	.cta-btn:hover svg {
+	.cta-btn:hover :global(svg) {
 		transform: translateX(4px);
 	}
 
@@ -1510,7 +1510,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 			padding: 6px 9px 6px 8px;
 		}
 
-		.hero-meta svg {
+		.hero-meta :global(svg) {
 			width: 13px;
 			height: 13px;
 		}
@@ -1615,7 +1615,7 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 			border-radius: 10px;
 		}
 
-		.benefit__icon svg {
+		.benefit__icon :global(svg) {
 			width: 18px;
 			height: 18px;
 		}
@@ -1682,9 +1682,9 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 
 	@media (prefers-reduced-motion: reduce) {
 		.hero-btn,
-		.hero-btn svg,
+		.hero-btn :global(svg),
 		.hero-link,
-		.hero-link svg,
+		.hero-link :global(svg),
 		.hero-index__item,
 		.hero-index__arrow,
 		.service-card,
@@ -1692,10 +1692,10 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		.service-card::after,
 		.tile-mark,
 		.service-num,
-		.service-arrow,
+		.service-card :global(.service-arrow),
 		.benefit,
 		.cta-btn,
-		.cta-btn svg {
+		.cta-btn :global(svg) {
 			transition: none;
 		}
 
@@ -1704,11 +1704,11 @@ const hasDarkTitleAccent = Boolean(darkTitleAccent && darkTitle.includes(darkTit
 		.benefit:hover,
 		.service-card:hover,
 		.service-card:hover .tile-mark,
-		.service-card:hover .service-arrow,
-		.hero-btn:hover svg,
-		.hero-link:hover svg,
+		.service-card:hover :global(.service-arrow),
+		.hero-btn:hover :global(svg),
+		.hero-link:hover :global(svg),
 		.hero-index__item:hover .hero-index__arrow,
-		.cta-btn:hover svg {
+		.cta-btn:hover :global(svg) {
 			transform: none;
 		}
 
