@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev --host 0.0.0.0 --port 3000",
+    "dev": "EMDASH_LOCAL_NODE=1 astro dev --host 0.0.0.0 --port 3000",
     "build": "astro build",
     "start": "HOST=0.0.0.0 PORT=3000 node ./dist/server/entry.mjs",
     "preview": "HOST=0.0.0.0 PORT=3000 node ./dist/server/entry.mjs",
@@ -24,6 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/node": "^11.2.3",
     "@cloudflare/workers-types": "^4.20260305.1",
     "wrangler": "^4.177.0"
   },
