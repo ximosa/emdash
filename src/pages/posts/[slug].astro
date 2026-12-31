@@ -423,7 +423,7 @@ const publishDate =
 			200px minmax(0, 70ch) 248px;
 		gap: var(--spacing-10);
 		justify-content: center;
-		align-items: start;
+		align-items: stretch;
 		padding: 0 var(--spacing-6);
 		margin: var(--spacing-12) 0 var(--spacing-16);
 	}
@@ -722,6 +722,24 @@ const publishDate =
 		display: flex;
 		flex-direction: column;
 		gap: var(--spacing-5);
+		max-height: calc(100vh - var(--nav-height) - var(--spacing-12));
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-border) transparent;
+	}
+
+	.sidebar-sticky::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	.sidebar-sticky::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	.sidebar-sticky::-webkit-scrollbar-thumb {
+		background: var(--color-border);
+		border-radius: 999px;
 	}
 
 	.sidebar-panel,
@@ -734,6 +752,7 @@ const publishDate =
 
 	.toc {
 		margin-bottom: 0;
+		flex-shrink: 0;
 	}
 
 	.toc-title {
@@ -1082,6 +1101,8 @@ const publishDate =
 
 		.sidebar-sticky {
 			position: static;
+			max-height: none;
+			overflow-y: visible;
 		}
 
 		.toc {
