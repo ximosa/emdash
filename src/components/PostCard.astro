@@ -9,8 +9,10 @@ interface Props {
 	href: string;
 	date?: Date;
 	readingTime?: number;
+	category?: { slug: string; label: string };
 	tags?: Array<{ slug: string; label: string }>;
 	bylines?: ContentBylineCredit[];
+	headingLevel?: "h2" | "h3";
 }
 
 const {
@@ -20,8 +22,10 @@ const {
 	href,
 	date,
 	readingTime,
+	category,
 	tags,
 	bylines,
+	headingLevel = "h2",
 } = Astro.props;
 
 const formattedDate = date
@@ -31,136 +35,192 @@ const formattedDate = date
 			day: "numeric",
 		})
 	: null;
+
+const badgeLabel = category?.label ?? tags?.[0]?.label ?? null;
+const Heading = headingLevel;
 ---
 
 <article class="post-card">
 	<a href={href} class="card-link">
-		{
-			featuredImage ? (
-				<div class="card-image">
+		<div class="card-media">
+			{
+				featuredImage ? (
 					<Image image={featuredImage} />
-				</div>
-			) : (
-				<div class="card-placeholder" />
-			)
-		}
+				) : (
+					<div class="card-placeholder" aria-hidden="true">
+						<span class="placeholder-dot"></span>
+					</div>
+				)
+			}
+		</div>
+
 		<div class="card-body">
 			<div class="card-meta">
+				{badgeLabel && <span class="card-badge">{badgeLabel}</span>}
+				<div class="card-meta-info">
+					{formattedDate && <time datetime={date?.toISOString()}>{formattedDate}</time>}
+					{formattedDate && readingTime && <span class="meta-dot" aria-hidden="true" />}
+					{readingTime && <span>{readingTime} min</span>}
+				</div>
+			</div>
+
+			<Heading class="card-title">{title}</Heading>
+			{excerpt && <p class="card-excerpt">{excerpt}</p>}
+
+			<div class="card-footer">
 				{
-					bylines && bylines.length > 0 && (
-						<>
-							<div class="card-bylines">
-								{bylines.slice(0, 1).map((credit) => (
-									<span class="card-byline">
-										{credit.byline.avatarMediaId && (
-											<img
-												src={`/_emdash/api/media/file/${credit.byline.avatarMediaId}`}
-												alt={credit.byline.displayName}
-												class="card-byline-avatar"
-											/>
-										)}
-										<span class="card-byline-name">
-											{credit.byline.displayName}
-										</span>
-									</span>
-								))}
-								{bylines.length > 1 && (
-									<span
-										class="byline-more"
-										data-tooltip={bylines
-											.slice(1)
-											.map((c) => c.byline.displayName)
-											.join(", ")}
-										title={bylines
-											.slice(1)
-											.map((c) => c.byline.displayName)
-											.join(", ")}
-										tabindex="0"
-									>
-										+{bylines.length - 1}
-									</span>
-								)}
-							</div>
-							{(formattedDate || readingTime) && <span class="meta-dot" />}
-						</>
+					bylines && bylines.length > 0 ? (
+						<span class="card-byline">
+							{bylines[0].byline.avatarMediaId && (
+								<img
+									src={`/_emdash/api/media/file/${bylines[0].byline.avatarMediaId}`}
+									alt={bylines[0].byline.displayName}
+									class="card-byline-avatar"
+									loading="lazy"
+								/>
+							)}
+							<span class="card-byline-name">
+								{bylines[0].byline.displayName}
+								{bylines.length > 1 ? ` +${bylines.length - 1}` : ""}
+							</span>
+						</span>
+					) : (
+						<span class="card-footer-spacer" aria-hidden="true" />
 					)
 				}
-				{formattedDate && <time>{formattedDate}</time>}
-				{formattedDate && readingTime && <span class="meta-dot" />}
-				{readingTime && <span>{readingTime} min</span>}
+				<span class="card-more">
+					Leer más
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d="M5 12h13M13 6l6 6-6 6" />
+					</svg>
+				</span>
 			</div>
-			<h2 class="card-title">{title}</h2>
-			{excerpt && <p class="card-excerpt">{excerpt}</p>}
 		</div>
 	</a>
-	{
-		tags && tags.length > 0 && (
-			<div class="card-tags">
-				{tags.slice(0, 2).map((tag) => (
-					<a href={`/tag/${tag.slug}`} class="card-tag">
-						{tag.label}
-					</a>
-				))}
-			</div>
-		)
-	}
 </article>
 
 <style>
 	.post-card {
 		display: flex;
 		flex-direction: column;
+		height: 100%;
+		border: 1px solid var(--color-line-soft);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface-raised);
+		overflow: hidden;
+		transition:
+			transform var(--motion-fast) var(--motion-ease-out),
+			box-shadow var(--motion-fast) var(--motion-ease-out),
+			border-color var(--motion-fast) ease;
+	}
+
+	.post-card:hover,
+	.post-card:focus-within {
+		transform: translateY(-3px);
+		border-color: var(--color-line-strong);
+		box-shadow: var(--shadow-soft-hover);
 	}
 
 	.card-link {
-		display: block;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
 		text-decoration: none;
 		color: inherit;
 	}
 
-	.card-image {
-		aspect-ratio: 16 / 10;
-		overflow: hidden;
+	.card-link:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: -2px;
 		border-radius: var(--radius-lg);
-		background: var(--color-surface);
-		margin-bottom: var(--spacing-4);
 	}
 
-	.card-image img {
+	.card-media {
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		background: var(--color-surface);
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
+	.card-media :global(img) {
+		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 0.3s ease;
+		transition: transform var(--motion-base) var(--motion-ease-out);
 	}
 
-	.card-link:hover .card-image img {
-		transform: scale(1.03);
+	.post-card:hover .card-media :global(img) {
+		transform: scale(1.035);
 	}
 
 	.card-placeholder {
-		aspect-ratio: 16 / 10;
-		border-radius: var(--radius-lg);
-		background: var(--color-surface);
-		margin-bottom: var(--spacing-4);
+		width: 100%;
+		height: 100%;
+		display: grid;
+		place-items: center;
+		background-image:
+			linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+		background-size: 28px 28px;
+		background-color: var(--color-surface);
+	}
+
+	.placeholder-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+		background: var(--color-accent);
+		opacity: 0.75;
 	}
 
 	.card-body {
+		display: flex;
+		flex-direction: column;
 		flex: 1;
+		padding: var(--spacing-5) var(--spacing-6) var(--spacing-6);
+		gap: var(--spacing-3);
 	}
 
 	.card-meta {
 		display: flex;
 		align-items: center;
+		justify-content: space-between;
 		flex-wrap: wrap;
-		column-gap: var(--spacing-2);
-		row-gap: 0;
-		font-size: var(--font-size-sm);
+		gap: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.03em;
 		color: var(--color-muted);
-		margin-bottom: var(--spacing-2);
 	}
 
-	.card-meta time,
-	.card-meta span:not(.meta-dot) {
+	.card-badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 8px;
+		border-radius: var(--radius-sm);
+		background: var(--color-accent-soft);
+		border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
+		color: var(--color-accent);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-weight: 500;
+		line-height: 1.2;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.card-meta-info {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.card-meta-info time,
+	.card-meta-info span:not(.meta-dot) {
 		white-space: nowrap;
 	}
 
@@ -169,111 +229,109 @@ const formattedDate = date
 		height: 3px;
 		border-radius: 50%;
 		background: var(--color-muted);
+		flex: none;
 	}
 
 	.card-title {
-		font-size: var(--font-size-xl);
-		font-weight: 600;
-		line-height: var(--leading-snug);
-		letter-spacing: var(--tracking-snug);
-		margin-bottom: var(--spacing-2);
-		transition: color var(--transition-fast);
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.28;
+		letter-spacing: -0.02em;
+		color: var(--color-text);
+		transition: color var(--motion-fast) ease;
 	}
 
-	.card-link:hover .card-title {
+	.post-card:hover .card-title {
 		color: var(--color-accent);
 	}
 
 	.card-excerpt {
-		font-size: var(--font-size-base);
-		line-height: var(--leading-relaxed);
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.6;
 		color: var(--color-text-secondary);
 		display: -webkit-box;
-		-webkit-line-clamp: 2;
+		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
 
-	.card-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-2);
-		margin-top: var(--spacing-3);
-	}
-
-	.card-tag {
-		display: inline-block;
-		padding: var(--tag-padding-y) var(--spacing-2);
-		font-size: var(--font-size-xs);
-		color: var(--color-muted);
-		background: var(--color-surface);
-		border-radius: var(--radius);
-		text-decoration: none;
-		transition:
-			color var(--transition-fast),
-			background var(--transition-fast);
-	}
-
-	.card-tag:hover {
-		color: var(--color-text);
-		background: var(--color-border);
-	}
-
-	/* Byline styles */
-	.card-bylines {
+	.card-footer {
 		display: flex;
 		align-items: center;
-		gap: 2px;
-		white-space: nowrap;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		margin-top: auto;
+		padding-top: var(--spacing-4);
+		border-top: 1px solid var(--color-line-soft);
+	}
+
+	.card-footer-spacer {
+		flex: 1;
 	}
 
 	.card-byline {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--spacing-1);
+		gap: var(--spacing-2);
+		min-width: 0;
 	}
 
 	.card-byline-avatar {
-		width: var(--avatar-size-xs);
-		height: var(--avatar-size-xs);
+		width: var(--avatar-size-sm);
+		height: var(--avatar-size-sm);
 		border-radius: 50%;
 		object-fit: cover;
+		flex: none;
 	}
 
 	.card-byline-name {
+		font-size: var(--font-size-xs);
 		font-weight: 500;
 		color: var(--color-text-secondary);
-	}
-
-	.byline-more {
-		position: relative;
-		font-size: var(--font-size-xs);
-		color: var(--color-muted);
-		margin-left: 2px;
-		cursor: default;
-		border-radius: var(--radius);
-		outline-offset: 2px;
-	}
-
-	.byline-more:focus-visible {
-		outline: 2px solid var(--color-accent);
-	}
-
-	.byline-more[data-tooltip]:hover::after,
-	.byline-more[data-tooltip]:focus-visible::after {
-		content: attr(data-tooltip);
-		position: absolute;
-		bottom: calc(100% + 6px);
-		left: 50%;
-		transform: translateX(-50%);
 		white-space: nowrap;
-		background: var(--color-text);
-		color: var(--color-bg);
-		font-size: var(--font-size-xs);
-		font-weight: 400;
-		padding: var(--spacing-1) var(--spacing-2);
-		border-radius: var(--radius);
-		pointer-events: none;
-		z-index: 10;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.card-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 5px;
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+		white-space: nowrap;
+		flex: none;
+	}
+
+	.card-more svg {
+		width: 13px;
+		height: 13px;
+		transition: transform var(--motion-fast) var(--motion-ease-out);
+	}
+
+	.post-card:hover .card-more svg {
+		transform: translateX(3px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.post-card,
+		.card-media :global(img),
+		.card-title,
+		.card-more svg {
+			transition: none;
+		}
+
+		.post-card:hover,
+		.post-card:focus-within,
+		.post-card:hover .card-media :global(img),
+		.post-card:hover .card-more svg {
+			transform: none;
+		}
 	}
 </style>

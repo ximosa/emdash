@@ -1,5 +1,6 @@
 ---
-import { getSiteSettings } from "emdash";
+import { getEmDashCollection, getSiteSettings } from "emdash";
+import { Image } from "emdash/ui";
 import PortfolioSlider from "../components/PortfolioSlider.astro";
 import Base from "../layouts/Base.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
@@ -8,6 +9,17 @@ const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const seoTitle = `${siteTitle} | Webs claras y rápidas para vender más`;
 const seoDescription =
 	"webgae diseña y desarrolla webs claras, rápidas y pensadas para que tu negocio consiga más clientes.";
+
+const { entries: posts, cacheHint } = await getEmDashCollection("posts");
+Astro.cache.set(cacheHint);
+
+const latestPosts = posts
+	.toSorted((a, b) => {
+		const dateA = a.data.publishedAt?.getTime() ?? 0;
+		const dateB = b.data.publishedAt?.getTime() ?? 0;
+		return dateB - dateA;
+	})
+	.slice(0, 3);
 
 const faqs = [
 	{
@@ -231,6 +243,54 @@ const faqJsonLd = {
 			<div data-reveal>
 				<PortfolioSlider />
 			</div>
+		</div>
+	</section>
+
+	<section class="section latest-posts" id="articulos">
+		<div class="container">
+			<header class="section-head" data-reveal>
+				<div>
+					<span class="eyebrow"><span class="dot"></span> Últimos artículos</span>
+					<h2 class="t-h2">Casos reales y consejos, contados en claro.</h2>
+				</div>
+				<a href="/posts" class="link-arrow">
+					Ver el blog
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+				</a>
+			</header>
+
+			{
+				latestPosts.length === 0 ? (
+					<div class="empty-projects card" data-reveal>
+						<p>
+							Muy pronto publicaremos nuevos artículos. ¿Tienes una duda sobre tu
+							web? Escríbenos y te ayudamos.
+						</p>
+					</div>
+				) : (
+					<div class="project-grid" data-stagger>
+						{latestPosts.map((post) => (
+							<a href={`/posts/${post.id}`} class="card card--interactive project-card">
+								{post.data.featured_image && (
+									<div class="project-media">
+										<Image image={post.data.featured_image} />
+									</div>
+								)}
+								<div class="project-copy">
+									<h3 class="card__title">{post.data.title}</h3>
+									<p class="card__body">
+										{post.data.excerpt || "Leer artículo completo"}
+									</p>
+									<span class="card__footer card-link">
+										Leer artículo
+										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+									</span>
+								</div>
+							</a>
+						))}
+					</div>
+				)
+			}
 		</div>
 	</section>
 
@@ -469,8 +529,70 @@ const faqJsonLd = {
 	}
 
 	/* Proyectos (la barra sticky del header deja aire al saltar al ancla) */
-	#proyectos {
+	#proyectos,
+	#articulos {
 		scroll-margin-top: 88px;
+	}
+
+	/* Últimos artículos */
+	.latest-posts {
+		border-top: 1px solid var(--color-line-soft);
+	}
+
+	.project-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.project-card {
+		padding: 0;
+		overflow: hidden;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.project-card:hover {
+		color: var(--color-text);
+	}
+
+	.project-media {
+		overflow: hidden;
+		border-bottom: 1px solid var(--color-line);
+		background: var(--color-bg-subtle);
+	}
+
+	.project-media :global(img) {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		transition: transform var(--motion-base) var(--motion-ease-out);
+	}
+
+	.project-card:hover .project-media :global(img) {
+		transform: scale(1.03);
+	}
+
+	.project-copy {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		padding: var(--spacing-6);
+	}
+
+	.project-copy .card__title {
+		margin-top: 0;
+	}
+
+	.project-copy .card-link {
+		margin-top: auto;
+		padding-top: var(--spacing-6);
+	}
+
+	.empty-projects {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-4);
 	}
 
 	/* Preguntas frecuentes */
@@ -626,7 +748,8 @@ const faqJsonLd = {
 			padding-block: clamp(40px, 6vw, 72px);
 		}
 
-		.services-grid {
+		.services-grid,
+		.project-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
@@ -670,6 +793,7 @@ const faqJsonLd = {
 		}
 
 		.services-grid,
+		.project-grid,
 		.steps {
 			grid-template-columns: 1fr;
 		}
@@ -713,6 +837,7 @@ const faqJsonLd = {
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.project-card:hover .project-media :global(img),
 		.card--interactive:hover .card-link svg {
 			transform: none;
 		}

@@ -1,6 +1,7 @@
 ---
 import { getEmDashCollection, getEntryTerms } from "emdash";
 import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
 import { getReadingTime } from "../../utils/reading-time";
 
 const { entries: posts, cacheHint } = await getEmDashCollection("posts");
@@ -13,21 +14,17 @@ const sortedPosts = posts.toSorted((a, b) => {
 	return dateB - dateA;
 });
 
-// Fetch tags for each post (bylines are already hydrated by getEmDashCollection)
-const postsWithTags = await Promise.all(
+// Fetch category & tags for each post (bylines are already hydrated by getEmDashCollection)
+const postsWithMeta = await Promise.all(
 	sortedPosts.map(async (post) => {
-		const tags = await getEntryTerms("posts", post.data.id, "tag");
+		const [categories, tags] = await Promise.all([
+			getEntryTerms("posts", post.data.id, "category"),
+			getEntryTerms("posts", post.data.id, "tag"),
+		]);
 		const bylines = post.data.bylines ?? [];
-		return { post, tags, bylines };
+		return { post, category: categories[0], tags, bylines };
 	})
 );
-
-const formatDate = (date: Date) =>
-	date.toLocaleDateString("es-ES", {
-		year: "numeric",
-		month: "long",
-		day: "numeric",
-	});
 ---
 
 <Base title="Todos los artículos" description="Explora todos los artículos del blog">
@@ -37,7 +34,7 @@ const formatDate = (date: Date) =>
 			<h1 class="t-h1">Todos los artículos</h1>
 			<p class="page-description">
 				{posts.length}
-				{posts.length === 1 ? " artículo" : " artículos"}
+				{posts.length === 1 ? " artículo publicado" : " artículos publicados"}
 			</p>
 		</div>
 	</section>
@@ -55,65 +52,19 @@ const formatDate = (date: Date) =>
 					</div>
 				</div>
 			) : (
-				<div class="posts-list" data-stagger>
-					{postsWithTags.map(({ post, tags, bylines }) => (
-						<article class="card post-item">
-							<a href={`/posts/${post.id}`} class="post-link">
-								<div class="post-meta">
-									{bylines.length > 0 && (
-										<>
-											<div class="post-bylines">
-												{bylines.slice(0, 2).map((credit, index) => (
-													<>
-														{index > 0 && <span class="byline-sep">,</span>}
-														<span class="post-byline">
-															{credit.byline.avatarMediaId && (
-																<img
-																	src={`/_emdash/api/media/file/${credit.byline.avatarMediaId}`}
-																	alt={credit.byline.displayName}
-																	class="post-byline-avatar"
-																/>
-															)}
-															<span class="post-byline-name">
-																{credit.byline.displayName}
-															</span>
-														</span>
-													</>
-												))}
-												{bylines.length > 2 && (
-													<span class="byline-more">+{bylines.length - 2}</span>
-												)}
-											</div>
-											<span class="meta-dot" aria-hidden="true" />
-										</>
-									)}
-									{post.data.publishedAt && (
-										<time datetime={post.data.publishedAt.toISOString()}>
-											{formatDate(post.data.publishedAt)}
-										</time>
-									)}
-									{post.data.publishedAt && <span class="meta-dot" aria-hidden="true" />}
-									<span>{getReadingTime(post.data.content)} min de lectura</span>
-								</div>
-								<h2 class="post-title">{post.data.title}</h2>
-								{post.data.excerpt && (
-									<p class="post-excerpt">{post.data.excerpt}</p>
-								)}
-								<span class="post-more">
-									Leer artículo
-									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-								</span>
-							</a>
-							{tags.length > 0 && (
-								<div class="post-tags">
-									{tags.slice(0, 3).map((t) => (
-										<a href={`/tag/${t.slug}`} class="post-tag">
-											{t.label}
-										</a>
-									))}
-								</div>
-							)}
-						</article>
+				<div class="posts-grid" data-stagger>
+					{postsWithMeta.map(({ post, category, tags, bylines }) => (
+						<PostCard
+							title={post.data.title}
+							excerpt={post.data.excerpt}
+							featuredImage={post.data.featured_image}
+							href={`/posts/${post.id}`}
+							date={post.data.publishedAt ?? undefined}
+							readingTime={getReadingTime(post.data.content)}
+							category={category ? { slug: category.slug, label: category.label } : undefined}
+							tags={tags.map((t) => ({ slug: t.slug, label: t.label }))}
+							bylines={bylines}
+						/>
 					))}
 				</div>
 			)
@@ -143,7 +94,7 @@ const formatDate = (date: Date) =>
 
 	.posts-container {
 		width: 100%;
-		max-width: 840px;
+		max-width: var(--wide-width);
 		margin-inline: auto;
 		padding-inline: var(--spacing-6);
 	}
@@ -168,202 +119,30 @@ const formatDate = (date: Date) =>
 		padding-block: clamp(32px, 5vw, 56px) clamp(56px, 8vw, 96px);
 	}
 
-	.posts-list {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-	}
-
-	.post-item {
-		padding: 0;
-		background: var(--color-surface);
-		transition:
-			transform 0.2s var(--motion-ease-out),
-			box-shadow 0.2s var(--motion-ease-out),
-			border-color 0.2s ease,
-			background-color 0.25s ease;
-	}
-
-	/* Sombra dura azul al pasar el ratón, como las plan cards de Docker */
-	.post-item:hover,
-	.post-item:focus-within {
-		transform: translate(-4px, -6px);
-		box-shadow: var(--shadow-card-hard);
-		border-color: var(--color-line-strong);
-		background: var(--color-surface-raised);
-	}
-
-	.post-link {
-		display: block;
-		padding: var(--spacing-6) var(--spacing-6) var(--spacing-5);
-		text-decoration: none;
-		color: inherit;
-	}
-
-	.post-link:focus-visible {
-		outline: 2px solid var(--color-accent);
-		outline-offset: -2px;
-		border-radius: var(--radius-sm);
-	}
-
-	.post-meta {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--spacing-3);
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.02em;
-		color: var(--color-muted);
-		margin-bottom: var(--spacing-3);
-	}
-
-	.meta-dot {
-		width: 3px;
-		height: 3px;
-		border-radius: 50%;
-		background: var(--color-muted);
-	}
-
-	/* Post bylines */
-	.post-bylines {
-		display: flex;
-		align-items: center;
-		gap: 2px;
-	}
-
-	.post-byline {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--spacing-1);
-	}
-
-	.post-byline-avatar {
-		width: var(--avatar-size-sm);
-		height: var(--avatar-size-sm);
-		border-radius: 50%;
-		object-fit: cover;
-	}
-
-	.post-byline-name {
-		font-weight: 500;
-		color: var(--color-text-secondary);
-	}
-
-	.byline-sep {
-		color: var(--color-muted);
-		margin-right: 2px;
-	}
-
-	.byline-more {
-		font-size: 11px;
-		color: var(--color-muted);
-		margin-left: 2px;
-	}
-
-	.post-title {
-		font-family: var(--font-display);
-		font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-		font-weight: 400;
-		line-height: 1.2;
-		letter-spacing: -0.02em;
-		color: var(--color-text);
-		margin-bottom: var(--spacing-2);
-		transition: color var(--motion-fast) ease;
-	}
-
-	.post-link:hover .post-title {
-		color: var(--color-accent);
-	}
-
-	.post-excerpt {
-		font-size: 0.9375rem;
-		line-height: 1.65;
-		color: var(--color-text-secondary);
-		max-width: 68ch;
-	}
-
-	.post-more {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		margin-top: var(--spacing-4);
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-accent);
-	}
-
-	.post-more svg {
-		width: 13px;
-		height: 13px;
-		transition: transform var(--motion-fast) var(--motion-ease-out);
-	}
-
-	.post-link:hover .post-more svg {
-		transform: translateX(3px);
-	}
-
-	.post-tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--spacing-2);
-		padding: 0 var(--spacing-6) var(--spacing-6);
-	}
-
-	.post-tag {
-		display: inline-block;
-		padding: 3px 8px;
-		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.04em;
-		color: var(--color-text-secondary);
-		background: transparent;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-sm);
-		text-decoration: none;
-		transition:
-			color var(--motion-fast) ease,
-			background-color var(--motion-fast) ease,
-			border-color var(--motion-fast) ease;
-	}
-
-	.post-tag:hover {
-		color: var(--color-accent);
-		background: var(--color-accent-soft);
-		border-color: var(--color-accent-ring);
+	.posts-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--spacing-6);
+		align-items: stretch;
 	}
 
 	/* Estado vacío */
 	.empty {
+		max-width: 640px;
 		border-radius: var(--radius-md);
 	}
 
 	.empty-body {
-		display: flex;
-		align-items: center;
-		gap: var(--spacing-4);
 		padding: var(--spacing-8);
-	}
-
-	.empty-mark {
-		width: 34px;
-		flex: none;
 	}
 
 	.empty-body p {
 		color: var(--color-text-secondary);
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.post-item:hover,
-		.post-item:focus-within {
-			transform: none;
-		}
-
-		.post-link:hover .post-more svg {
-			transform: none;
+	@media (max-width: 960px) {
+		.posts-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
@@ -372,12 +151,9 @@ const formatDate = (date: Date) =>
 			padding-inline: var(--spacing-4);
 		}
 
-		.post-link {
-			padding: var(--spacing-5);
-		}
-
-		.post-tags {
-			padding: 0 var(--spacing-5) var(--spacing-5);
+		.posts-grid {
+			grid-template-columns: 1fr;
+			gap: var(--spacing-5);
 		}
 	}
 </style>
