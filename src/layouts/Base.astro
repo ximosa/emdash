@@ -174,9 +174,6 @@ const contactLabel = contactItem?.label ?? "Contacto";
 		</main>
 
 		<footer class="site-footer">
-			<div class="footer-mark" aria-hidden="true">
-				<span>{siteTitle}</span>
-			</div>
 			<div class="footer-panel">
 				<div class="footer-inner">
 					<div class="footer-grid">
@@ -936,7 +933,7 @@ const contactLabel = contactItem?.label ?? "Contacto";
 				min-height: calc(100vh - var(--nav-height) - 300px);
 			}
 
-			/* Footer: panel oscuro fijo con wordmark gigante (docker.com) */
+			/* Footer: panel oscuro fijo */
 			.site-footer {
 				--f-bg: #101010;
 				--f-ink: #fffdfa;
@@ -948,29 +945,6 @@ const contactLabel = contactItem?.label ?? "Contacto";
 				background: var(--f-bg);
 				color: var(--f-ink);
 				overflow: hidden;
-			}
-
-			.footer-mark {
-				display: flex;
-				align-items: flex-end;
-				justify-content: center;
-				height: clamp(88px, 14vw, 210px);
-				overflow: hidden;
-				pointer-events: none;
-				user-select: none;
-			}
-
-			.footer-mark span {
-				display: block;
-				font-family: var(--font-sans);
-				font-weight: 400;
-				font-size: clamp(96px, 26vw, 380px);
-				line-height: 0.74;
-				letter-spacing: -0.05em;
-				color: #1d1d1d;
-				white-space: nowrap;
-				transform: translateY(18%);
-				will-change: transform;
 			}
 
 			.footer-panel {
@@ -1350,30 +1324,6 @@ const contactLabel = contactItem?.label ?? "Contacto";
 					{ rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
 				);
 				revealEls.forEach((el) => io.observe(el));
-			}
-
-			// Wordmark gigante del footer: leve parallax de entrada (sin movimiento con reduced motion)
-			const footer = document.querySelector<HTMLElement>(".site-footer");
-			const footerMark = footer?.querySelector<HTMLElement>(".footer-mark span");
-			if (footer && footerMark && !reduceMotion) {
-				let ticking = false;
-				const updateFooter = () => {
-					ticking = false;
-					const rect = footer.getBoundingClientRect();
-					const p = Math.min(
-						1,
-						Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight * 0.9))
-					);
-					footerMark.style.transform = `translateY(${((1 - p) * 22 + 8).toFixed(2)}%)`;
-				};
-				const onFooterScroll = () => {
-					if (!ticking) {
-						ticking = true;
-						requestAnimationFrame(updateFooter);
-					}
-				};
-				window.addEventListener("scroll", onFooterScroll, { passive: true });
-				updateFooter();
 			}
 		</script>
 		<EmDashBodyEnd page={pageCtx} />
