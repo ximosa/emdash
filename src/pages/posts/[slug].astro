@@ -15,8 +15,11 @@ import {
 import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
+import VideoModal from "../../components/VideoModal.astro";
+import ArticleVideoGate from "../../components/ArticleVideoGate.astro";
 import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+import { findArticleVideo } from "../../utils/article-video";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -73,6 +76,9 @@ const bylines = post.data.bylines ?? [];
 
 // Get reading time
 const readingTime = getReadingTime(post.data.content);
+
+// Video summary: explicit field or first video block in the content.
+const articleVideo = findArticleVideo(post.data);
 
 // Get other posts for "More posts" section, with their tags
 // Fetch a few extra in case the current post is among them
@@ -222,8 +228,21 @@ const publishDate =
 					}
 				</header>
 
+				{articleVideo && (
+					<VideoModal videoUrl={articleVideo.src} title={post.data.title} />
+				)}
+
 				<div class="article-content">
-					<PortableText value={post.data.content} />
+					<PortableText
+						value={post.data.content}
+						components={{
+							type: {
+								embed: ArticleVideoGate,
+								iframe: ArticleVideoGate,
+								video: ArticleVideoGate,
+							},
+						}}
+					/>
 				</div>
 
 				<div class="article-comments">

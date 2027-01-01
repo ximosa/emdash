@@ -42,6 +42,11 @@
 					"slug": "excerpt",
 					"label": "Extracto",
 					"type": "text"
+				},
+				{
+					"slug": "video_url",
+					"label": "Video resumen (URL o ID de YouTube, Vimeo o archivo directo)",
+					"type": "string"
 				}
 			]
 		},

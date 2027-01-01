@@ -1,0 +1,25 @@
+---
+import { Embed, Iframe, Video } from "emdash/ui";
+import { getVideoFromBlock } from "../utils/article-video";
+
+interface Props {
+	node: Record<string, unknown>;
+}
+
+const { node } = Astro.props as Props;
+const type = typeof node?._type === "string" ? node._type : "";
+const isVideoEmbed = Boolean(getVideoFromBlock(node));
+// Suppress every media-library `<video>` block too: article videos are
+// rendered through VideoModal only when the visitor clicks the button.
+const suppress = isVideoEmbed || (type === "video" && Boolean(node.asset));
+---
+
+{
+	suppress ? null : type === "embed" ? (
+		<Embed node={node as any} />
+	) : type === "iframe" ? (
+		<Iframe node={node as any} />
+	) : type === "video" ? (
+		<Video node={node as any} />
+	) : null
+}

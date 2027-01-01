@@ -1,0 +1,490 @@
+---
+import { resolveVideoSource } from "../utils/article-video";
+
+export interface Props {
+	/** URL or ID of a YouTube/Vimeo video, or URL of a direct video file. */
+	videoUrl: string;
+	/** Accessible title used by the dialog and the player. */
+	title?: string;
+	/** Visible text for the trigger button. */
+	triggerLabel?: string;
+	/** Optional extra class for the trigger button. */
+	triggerClass?: string;
+}
+
+const {
+	videoUrl,
+	title = "Vídeo resumen del artículo",
+	triggerLabel = "Ver video resumen del artículo",
+	triggerClass,
+} = Astro.props;
+
+const video = resolveVideoSource(videoUrl);
+const instanceId = Math.random().toString(36).slice(2, 10);
+const modalId = `video-modal-${instanceId}`;
+const modalLabel = title ? `Vídeo: ${title}` : "Vídeo del artículo";
+---
+
+{
+	video && (
+		<div class="video-modal-root" data-video-modal-root>
+			<button
+				type="button"
+				class:list={["video-cta", triggerClass]}
+				aria-haspopup="dialog"
+				aria-controls={modalId}
+				aria-expanded="false"
+				data-video-trigger
+				data-video-provider={video.provider}
+				data-video-src={video.src}
+				data-video-title={title}
+			>
+				<svg
+					viewBox="0 0 24 24"
+					width="18"
+					height="18"
+					fill="currentColor"
+					aria-hidden="true"
+				>
+					<path d="M8 5v14l11-7z" />
+				</svg>
+				<span>{triggerLabel}</span>
+			</button>
+
+			<div
+				id={modalId}
+				class="video-modal"
+				aria-hidden="true"
+				role="dialog"
+				aria-modal="true"
+				aria-label={modalLabel}
+				data-video-modal
+			>
+				<div class="video-modal-overlay" data-video-overlay />
+
+				<div class="video-modal-controls">
+					<button
+						type="button"
+						class="video-control-btn minimize-btn"
+						title="Minimizar"
+						aria-label="Minimizar vídeo"
+					>
+						<svg
+							viewBox="0 0 24 24"
+							width="24"
+							height="24"
+							stroke="currentColor"
+							stroke-width="2"
+							fill="none"
+							aria-hidden="true"
+						>
+							<rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+							<rect x="13" y="13" width="7" height="7" />
+						</svg>
+					</button>
+					<button
+						type="button"
+						class="video-control-btn close-btn"
+						title="Cerrar vídeo"
+						aria-label="Cerrar vídeo"
+						data-video-close
+					>
+						<svg
+							viewBox="0 0 24 24"
+							width="28"
+							height="28"
+							stroke="currentColor"
+							stroke-width="2"
+							fill="none"
+							aria-hidden="true"
+						>
+							<line x1="18" y1="6" x2="6" y2="18" />
+							<line x1="6" y1="6" x2="18" y2="18" />
+						</svg>
+					</button>
+				</div>
+
+				<div class="video-modal-container">
+					<button
+						type="button"
+						class="expand-btn"
+						title="Expandir vídeo"
+						aria-label="Expandir vídeo"
+					>
+						<svg
+							viewBox="0 0 24 24"
+							width="24"
+							height="24"
+							stroke="currentColor"
+							stroke-width="2"
+							fill="none"
+							aria-hidden="true"
+						>
+							<polyline points="15 3 21 3 21 9" />
+							<polyline points="9 21 3 21 3 15" />
+							<line x1="21" y1="3" x2="14" y2="10" />
+							<line x1="3" y1="21" x2="10" y2="14" />
+						</svg>
+					</button>
+					<div class="video-wrapper">
+						<div class="video-placeholder" data-video-placeholder />
+					</div>
+				</div>
+			</div>
+		</div>
+	)
+}
+
+<style>
+	.video-modal-root {
+		display: block;
+		margin-bottom: var(--spacing-8);
+	}
+
+	.video-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
+		padding: var(--spacing-3) var(--spacing-5);
+		border: 1px solid var(--color-accent);
+		border-radius: var(--radius);
+		background: var(--color-accent);
+		color: var(--color-on-accent);
+		font-family: var(--font-sans);
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.video-cta:hover {
+		background: var(--color-accent-hover);
+		border-color: var(--color-accent-hover);
+	}
+
+	.video-cta:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 2px;
+	}
+
+	.video-cta svg {
+		flex: none;
+	}
+
+	.video-modal {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 9999;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;
+		visibility: hidden;
+		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	.video-modal.is-open {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	/* Estado Mini (PiP) */
+	.video-modal.is-mini {
+		pointer-events: none;
+	}
+
+	.video-modal.is-mini .video-modal-overlay {
+		opacity: 0;
+		visibility: hidden;
+	}
+
+	.video-modal-controls {
+		position: absolute;
+		top: 30px;
+		right: 30px;
+		display: flex;
+		gap: 12px;
+		z-index: 100;
+		transition: all 0.3s ease;
+	}
+
+	.video-modal.is-mini .video-modal-controls {
+		top: auto;
+		bottom: 240px; /* Ajustado al tamaño mini */
+		right: 20px;
+	}
+
+	.video-control-btn {
+		background: rgba(255, 255, 255, 0.1);
+		backdrop-filter: blur(8px);
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		color: white;
+		cursor: pointer;
+		padding: 10px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 50%;
+		transition: all 0.3s ease;
+		pointer-events: auto;
+	}
+
+	.video-control-btn:hover {
+		background: rgba(255, 255, 255, 0.2);
+		transform: scale(1.1);
+		border-color: rgba(255, 255, 255, 0.4);
+	}
+
+	.video-control-btn:focus-visible,
+	.expand-btn:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+
+	.video-modal.is-mini .minimize-btn {
+		display: none;
+	}
+
+	.video-modal-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.8);
+		backdrop-filter: blur(4px);
+		transition: all 0.3s ease;
+	}
+
+	.video-modal-container {
+		position: relative;
+		width: 90%;
+		max-width: 1000px;
+		background: #000;
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+		transform: scale(0.95);
+		transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+		pointer-events: auto;
+	}
+
+	.video-modal.is-open .video-modal-container {
+		transform: scale(1);
+	}
+
+	/* Transformación a Mini */
+	.video-modal.is-mini .video-modal-container {
+		position: fixed;
+		bottom: 20px;
+		right: 20px;
+		width: 320px;
+		max-width: 80vw;
+		box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+		z-index: 100;
+	}
+
+	.expand-btn {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.4);
+		border: none;
+		color: white;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;
+		cursor: pointer;
+		transition: opacity 0.3s;
+		z-index: 10;
+	}
+
+	.video-modal.is-mini .video-modal-container:hover .expand-btn {
+		opacity: 1;
+	}
+
+	.video-wrapper {
+		position: relative;
+		padding-bottom: 56.25%; /* 16:9 */
+		height: 0;
+	}
+
+	.video-placeholder {
+		position: absolute;
+		inset: 0;
+	}
+
+	@media (max-width: 768px) {
+		.video-modal-controls {
+			top: 20px;
+			right: 20px;
+		}
+
+		.video-modal.is-mini .video-modal-container {
+			width: 240px;
+			bottom: 15px;
+			right: 15px;
+		}
+
+		.video-modal.is-mini .video-modal-controls {
+			bottom: 160px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.video-modal,
+		.video-modal-container,
+		.video-modal-overlay,
+		.video-modal-controls,
+		.video-control-btn,
+		.expand-btn,
+		.video-cta {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	type VideoProvider = "youtube" | "vimeo" | "file";
+
+	function createPlayer(
+		provider: VideoProvider,
+		src: string,
+		title: string,
+	): HTMLElement {
+		if (provider === "file") {
+			const video = document.createElement("video");
+			video.src = src;
+			video.controls = true;
+			video.autoplay = true;
+			video.playsInline = true;
+			video.preload = "auto";
+			video.title = title;
+			video.style.cssText =
+				"position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:#000;";
+			return video;
+		}
+
+		const iframe = document.createElement("iframe");
+		iframe.src = src;
+		iframe.title = title;
+		iframe.allow =
+			provider === "youtube"
+				? "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+				: "autoplay; fullscreen; picture-in-picture";
+		iframe.allowFullscreen = true;
+		iframe.setAttribute("frameborder", "0");
+		iframe.style.cssText =
+			"position:absolute;top:0;left:0;width:100%;height:100%;border:0;";
+		return iframe;
+	}
+
+	function initVideoModals() {
+		document
+			.querySelectorAll<HTMLElement>("[data-video-modal-root]")
+			.forEach((root) => {
+				if (root.dataset.videoModalReady === "true") return;
+				root.dataset.videoModalReady = "true";
+
+				const trigger =
+					root.querySelector<HTMLButtonElement>("[data-video-trigger]");
+				const modal = root.querySelector<HTMLElement>("[data-video-modal]");
+				const placeholder = root.querySelector<HTMLElement>(
+					"[data-video-placeholder]",
+				);
+				const closeBtn =
+					root.querySelector<HTMLButtonElement>("[data-video-close]");
+				const minimizeBtn =
+					root.querySelector<HTMLButtonElement>(".minimize-btn");
+				const expandBtn = root.querySelector<HTMLButtonElement>(".expand-btn");
+				const overlay =
+					root.querySelector<HTMLElement>("[data-video-overlay]");
+
+				if (!trigger || !modal || !placeholder) return;
+
+				const triggerEl: HTMLButtonElement = trigger;
+				const modalEl: HTMLElement = modal;
+				const placeholderEl: HTMLElement = placeholder;
+
+				const provider = (triggerEl.dataset.videoProvider ||
+					"file") as VideoProvider;
+				const src = triggerEl.dataset.videoSrc || "";
+				const title = triggerEl.dataset.videoTitle || "Vídeo del artículo";
+
+				function openModal() {
+					if (!src) return;
+					if (!placeholderEl.children.length) {
+						placeholderEl.appendChild(createPlayer(provider, src, title));
+					}
+					modalEl.classList.remove("is-mini");
+					modalEl.classList.add("is-open");
+					modalEl.setAttribute("aria-hidden", "false");
+					triggerEl.setAttribute("aria-expanded", "true");
+					document.body.style.overflow = "hidden";
+					closeBtn?.focus();
+				}
+
+				function closeModal() {
+					const wasOpen =
+						modalEl.classList.contains("is-open") ||
+						modalEl.classList.contains("is-mini");
+					if (!wasOpen) return;
+					modalEl.classList.remove("is-open", "is-mini");
+					modalEl.setAttribute("aria-hidden", "true");
+					triggerEl.setAttribute("aria-expanded", "false");
+					document.body.style.overflow = "";
+					window.setTimeout(() => {
+						if (!modalEl.classList.contains("is-open")) {
+							placeholderEl.replaceChildren();
+						}
+					}, 350);
+					triggerEl.focus();
+				}
+
+				function minimizeModal() {
+					modalEl.classList.add("is-mini");
+					document.body.style.overflow = "";
+				}
+
+				function expandModal() {
+					modalEl.classList.remove("is-mini");
+					document.body.style.overflow = "hidden";
+				}
+
+				triggerEl.addEventListener("click", openModal);
+				closeBtn?.addEventListener("click", closeModal);
+				minimizeBtn?.addEventListener("click", minimizeModal);
+				expandBtn?.addEventListener("click", expandModal);
+				overlay?.addEventListener("click", closeModal);
+
+				document.addEventListener("keydown", (event) => {
+					if (
+						event.key === "Escape" &&
+						(modalEl.classList.contains("is-open") ||
+							modalEl.classList.contains("is-mini"))
+					) {
+						event.preventDefault();
+						closeModal();
+					}
+				});
+			});
+	}
+
+	document.addEventListener("astro:page-load", initVideoModals);
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", initVideoModals);
+	} else {
+		initVideoModals();
+	}
+</script>
