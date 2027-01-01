@@ -428,11 +428,20 @@ const publishDate =
 		overflow: hidden;
 	}
 
-	.article-hero img {
+	/* :global is required: the <Image> component renders the <img> outside
+	   this component's scope, so a plain `.article-hero img` never matches. */
+	.article-hero :global(img) {
+		display: block;
 		width: 100%;
+		max-width: 100%;
 		height: auto;
 		max-height: 500px;
 		object-fit: cover;
+	}
+
+	.article-hero :global(picture) {
+		display: block;
+		width: 100%;
 	}
 
 	/* Three-column grid */
@@ -728,6 +737,52 @@ const publishDate =
 
 	.article-content :global(a:hover) {
 		text-decoration-thickness: 2px;
+	}
+
+	/* Portable Text button blocks: align with the site CTA palette and undo
+	   the generic link color/underline rules above. */
+	.article-content :global(.emdash-buttons) {
+		margin: 2em 0;
+	}
+
+	.article-content :global(.emdash-button) {
+		--emdash-button-bg: var(--color-accent);
+		--emdash-button-bg-hover: var(--color-accent-hover);
+		--emdash-button-color: var(--color-on-accent);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0.7em 1.35em;
+		border-radius: var(--radius-sm);
+		font-family: var(--font-sans);
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: 0;
+		color: var(--color-on-accent);
+		text-decoration: none;
+		text-underline-offset: 0;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.article-content :global(.emdash-button:hover) {
+		color: var(--color-on-accent);
+		text-decoration: none;
+	}
+
+	.article-content :global(.emdash-button--outline) {
+		color: var(--color-accent);
+		background-color: transparent;
+		border-color: var(--color-accent);
+	}
+
+	.article-content :global(.emdash-button--outline:hover) {
+		color: var(--color-on-accent);
+		background-color: var(--color-accent);
+		border-color: var(--color-accent);
 	}
 
 	/* Right column: TOC + Sidebar panels */
