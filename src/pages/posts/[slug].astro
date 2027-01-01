@@ -429,14 +429,13 @@ const publishDate =
 	}
 
 	/* :global is required: the <Image> component renders the <img> outside
-	   this component's scope, so a plain `.article-hero img` never matches. */
+	   this component's scope, so a plain `.article-hero img` never matches.
+	   Keep the full image visible (no fixed max-height / cover cropping). */
 	.article-hero :global(img) {
 		display: block;
 		width: 100%;
 		max-width: 100%;
 		height: auto;
-		max-height: 500px;
-		object-fit: cover;
 	}
 
 	.article-hero :global(picture) {
