@@ -1,0 +1,106 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import LandingPage from "../components/LandingPage.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seoTitle = `Desarrollo WordPress a medida | ${siteTitle}`;
+const seoDescription =
+	"Sitios web en WordPress a medida, rápidos, seguros y fáciles de gestionar. Diseño limpio, optimización SEO técnica y soporte cercano.";
+
+const content = {
+	eyebrow: "WordPress",
+	title: "Sitios WordPress rápidos, seguros y fáciles de gestionar.",
+	titleMark: "rápidos, seguros",
+	lead: "Desarrollamos webs corporativas y blogs en WordPress pensados para durar: sin plantillas pesadas, con carga rápida y un panel claro para que edites tus contenidos sin depender de nadie.",
+	primaryLabel: "Pedir presupuesto",
+	primaryUrl: "/contacto",
+	secondaryLabel: "Qué incluye",
+	secondaryUrl: "#servicios",
+	heroMeta: [
+		{ label: "A medida" },
+		{ label: "Alto rendimiento" },
+		{ label: "SEO técnico" },
+		{ label: "Fácil de editar" },
+	],
+	indexLabel: "Soluciones WordPress",
+	indexFoot: "Arquitectura limpia preparada para crecer con tu negocio.",
+	indexItems: [
+		{ kicker: "Web corporativa", title: "Diseño y desarrollo a medida", url: "#wp-01" },
+		{ kicker: "Rendimiento", title: "Optimización de velocidad y Core Web Vitals", url: "#wp-02" },
+		{ kicker: "Seguridad", title: "Mantenimiento y migraciones sin cortes", url: "#wp-03" },
+	],
+	sectionEyebrow: "Qué hacemos en WordPress",
+	sectionTitle: "Todo lo que necesitas para que tu web rinda desde el primer día.",
+	sectionNote: "Código limpio, plugins justos y formación para tu equipo.",
+	cards: [
+		{
+			id: "wp-01",
+			icon: "globe",
+			title: "Webs corporativas y blogs a medida",
+			description:
+				"Creamos páginas estructuradas con bloques editables y una identidad visual coherente para que actualices textos, imágenes y entradas en minutos.",
+			tag: "/01 · a medida",
+		},
+		{
+			id: "wp-02",
+			icon: "bolt",
+			title: "Velocidad y SEO técnico",
+			description:
+				"Optimizamos imágenes, caché, estructura semántica y metadatos para mejorar la experiencia de usuario y tu visibilidad en buscadores.",
+			tag: "/02 · rendimiento",
+		},
+		{
+			id: "wp-03",
+			icon: "check",
+			title: "Seguridad, migraciones y soporte",
+			description:
+				"Actualizaciones controladas, copias de seguridad, endurecimiento de seguridad y migraciones ordenadas sin pérdida de posicionamiento.",
+			tag: "/03 · estabilidad",
+		},
+	],
+	darkEyebrow: "Enfoque técnico",
+	darkTitle: "Un WordPress bien hecho no da problemas.",
+	darkTitleAccent: "no da problemas.",
+	darkLead:
+		"Evitamos sobrecargar el sitio con constructores pesados o decenas de plugins innecesarios. Cada pieza tiene un propósito claro.",
+	benefits: [
+		{
+			title: "Edición intuitiva.",
+			description: "Cambia secciones, textos y entradas sin miedo a romper el diseño.",
+		},
+		{
+			title: "Carga ligera.",
+			description: "Base optimizada para responder rápido en móvil y escritorio.",
+		},
+		{
+			title: "Escalable y mantenible.",
+			description: "Preparado para añadir idiomas, landing pages o integraciones cuando lo necesites.",
+		},
+		{
+			title: "Acompañamiento real.",
+			description: "Te entregamos el proyecto con guía clara y soporte tras el lanzamiento.",
+		},
+	],
+	terminalTitle: "webgae — wordpress",
+	terminalCommand: "webgae deploy wordpress",
+	terminalRows: [
+		{ key: "estructura", value: "bloques ligeros y editables" },
+		{ key: "rendimiento", value: "optimizado para móvil y escritorio", accent: true },
+		{ key: "seo", value: "semántica y URLs limpias" },
+		{ key: "seguridad", value: "copias y buenas prácticas activas" },
+	],
+	terminalStatusKey: "estado",
+	terminalStatusValue: "listo para publicar",
+	ctaEyebrow: "Siguiente paso",
+	ctaTitle: "¿Necesitas una web en WordPress?",
+	ctaText: "Cuéntanos tu proyecto o la web que quieres mejorar y te enviamos una propuesta clara.",
+	ctaLabel: "Hablar del proyecto",
+	ctaUrl: "/contacto",
+};
+---
+
+<Base title={seoTitle} description={seoDescription}>
+	<LandingPage {...content} />
+</Base>

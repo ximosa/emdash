@@ -1,0 +1,106 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import LandingPage from "../components/LandingPage.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seoTitle = `Tiendas Online con WooCommerce | ${siteTitle}`;
+const seoDescription =
+	"Desarrollo de tiendas online en WooCommerce optimizadas para vender: catálogo claro, pasarelas de pago, gestión de inventario y checkout rápido.";
+
+const content = {
+	eyebrow: "WooCommerce",
+	title: "Tiendas online diseñadas para convertir visitas en ventas.",
+	titleMark: "convertir visitas",
+	lead: "Creamos e-commerce en WooCommerce claros, fiables y fáciles de administrar. Desde la estructura del catálogo y los filtros hasta las pasarelas de pago, envíos y analítica.",
+	primaryLabel: "Pedir presupuesto",
+	primaryUrl: "/contacto",
+	secondaryLabel: "Ver qué incluye",
+	secondaryUrl: "#servicios",
+	heroMeta: [
+		{ label: "Checkout optimizado" },
+		{ label: "Pagos seguros" },
+		{ label: "Gestión de stock" },
+		{ label: "Formación incluida" },
+	],
+	indexLabel: "Soluciones WooCommerce",
+	indexFoot: "Vende productos físicos, digitales o servicios con control total.",
+	indexItems: [
+		{ kicker: "E-commerce", title: "Tienda online lista para vender", url: "#wc-01" },
+		{ kicker: "Pagos y envíos", title: "Integración de pasarelas y logística", url: "#wc-02" },
+		{ kicker: "Conversión", title: "Optimización de catálogo y checkout", url: "#wc-03" },
+	],
+	sectionEyebrow: "Qué construimos",
+	sectionTitle: "Una tienda online pensada para tus clientes y para tu día a día.",
+	sectionNote: "Administración sencilla sin comisiones por cada venta.",
+	cards: [
+		{
+			id: "wc-01",
+			icon: "star",
+			title: "Catálogo, fichas y filtros claros",
+			description:
+				"Organizamos categorías, atributos, variaciones y fichas de producto para que encontrar y comprar sea sencillo desde cualquier dispositivo.",
+			tag: "/01 · catálogo",
+		},
+		{
+			id: "wc-02",
+			icon: "check",
+			title: "Pasarelas de pago y envíos",
+			description:
+				"Configuramos Stripe, PayPal, Redsys o transferencia bancaria, además de zonas, tarifas de envío, impuestos y correos automáticos.",
+			tag: "/02 · operativa",
+		},
+		{
+			id: "wc-03",
+			icon: "bolt",
+			title: "Rendimiento y checkout sin fricción",
+			description:
+				"Reducimos tiempos de carga y pasos innecesarios en el carrito y pago para evitar abandonos y mejorar la tasa de conversión.",
+			tag: "/03 · conversión",
+		},
+	],
+	darkEyebrow: "Control total de tu tienda",
+	darkTitle: "Tu catálogo, tus pedidos y tus datos siempre contigo.",
+	darkTitleAccent: "siempre contigo.",
+	darkLead:
+		"A diferencia de plataformas cerradas, con WooCommerce eres dueño de tu tienda, tu base de clientes y la evolución de tu negocio.",
+	benefits: [
+		{
+			title: "Panel de administración claro.",
+			description: "Gestiona productos, stock, cupones y pedidos desde un único lugar.",
+		},
+		{
+			title: "Adaptado a móvil.",
+			description: "Experiencia de compra cómoda en las pantallas desde las que más se compra.",
+		},
+		{
+			title: "Preparado para SEO.",
+			description: "Estructura limpia en categorías y productos para captar tráfico orgánico.",
+		},
+		{
+			title: "Formación y soporte.",
+			description: "Te enseñamos a gestionar la tienda y te acompañamos en los primeros meses.",
+		},
+	],
+	terminalTitle: "webgae — woocommerce",
+	terminalCommand: "webgae launch store",
+	terminalRows: [
+		{ key: "catálogo", value: "categorías, filtros y variaciones" },
+		{ key: "pagos", value: "pasarela segura integrada", accent: true },
+		{ key: "envíos", value: "zonas, tarifas e impuestos" },
+		{ key: "entrega", value: "formación y soporte incluidos" },
+	],
+	terminalStatusKey: "estado",
+	terminalStatusValue: "tienda lista para recibir pedidos",
+	ctaEyebrow: "Siguiente paso",
+	ctaTitle: "¿Listo para lanzar o mejorar tu tienda online?",
+	ctaText: "Consulta nuestros planes orientativos o escríbenos para recibir una propuesta ajustada a tu catálogo.",
+	ctaLabel: "Ver precios",
+	ctaUrl: "/precios/",
+};
+---
+
+<Base title={seoTitle} description={seoDescription}>
+	<LandingPage {...content} />
+</Base>

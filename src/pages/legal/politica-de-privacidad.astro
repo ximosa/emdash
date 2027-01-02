@@ -1,0 +1,214 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../../layouts/Base.astro";
+import { resolveBlogSiteIdentity } from "../../utils/site-identity";
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seoTitle = `Política de Privacidad | ${siteTitle}`;
+const seoDescription =
+	"Consulta nuestra política de privacidad para entender cómo recopilamos, utilizamos y protegemos tus datos personales.";
+---
+
+<Base title={seoTitle} description={seoDescription}>
+	<article class="legal-page">
+		<div class="legal-inner">
+			<header class="legal-header">
+				<p class="eyebrow"><span class="dot"></span> Legal</p>
+				<h1>Política de Privacidad</h1>
+				<p class="legal-meta">Última actualización: 2 de enero de 2027</p>
+			</header>
+
+			<div class="legal-content">
+				<p>
+					En <strong>{siteTitle}</strong> (accesible desde
+					<a href="https://webgae.com/">webgae.com</a>), la privacidad de las
+					personas que visitan el sitio y contactan con nosotros es una
+					prioridad. Esta política explica qué datos recopilamos, con qué
+					finalidad los tratamos y cuáles son tus derechos.
+				</p>
+
+				<h2>1. Información que recopilamos</h2>
+				<p>
+					Solo recopilamos la información estrictamente necesaria para
+					responder a tus consultas y mantener el funcionamiento técnico del
+					sitio:
+				</p>
+				<ul>
+					<li>
+						<strong>Datos que nos proporcionas directamente:</strong> nombre,
+						correo electrónico y el contenido del mensaje cuando utilizas el
+						formulario de contacto o nos escribes a
+						<a href="mailto:info@webgae.com">info@webgae.com</a>.
+					</li>
+					<li>
+						<strong>Comentarios en el blog (si los publicas):</strong> los
+						datos necesarios para mostrar y gestionar el comentario enviado.
+					</li>
+					<li>
+						<strong>Preferencias técnicas locales:</strong> por ejemplo, la
+						preferencia de tema claro u oscuro almacenada en tu navegador.
+					</li>
+				</ul>
+
+				<h2>2. Finalidad del tratamiento</h2>
+				<ul>
+					<li>Responder consultas y solicitudes de presupuesto.</li>
+					<li>Prestar y dar soporte a los servicios solicitados.</li>
+					<li>
+						Proteger el sitio frente a spam, abusos o incidentes de seguridad.
+					</li>
+				</ul>
+
+				<h2>3. Conservación y cesión de datos</h2>
+				<p>
+					Conservamos los datos únicamente durante el tiempo necesario para
+					atender tu solicitud o cumplir con las obligaciones legales
+					aplicables. No vendemos ni cedemos tus datos personales a terceros,
+					salvo cuando sea imprescindible para prestar el servicio técnico o
+					por obligación legal.
+				</p>
+
+				<h2>4. Derechos de los usuarios</h2>
+				<p>
+					Puedes ejercer en cualquier momento tus derechos de acceso,
+					rectificación, supresión, limitación, oposición y portabilidad de
+					tus datos escribiendo a
+					<a href="mailto:info@webgae.com">info@webgae.com</a>.
+				</p>
+
+				<h2>5. Cambios en esta política</h2>
+				<p>
+					Podemos actualizar esta política de privacidad cuando sea necesario
+					para reflejar cambios técnicos o normativos. La versión vigente
+					estará siempre publicada en esta página.
+				</p>
+
+				<div class="legal-contact">
+					<h2>Contacto</h2>
+					<p>
+						Si tienes cualquier duda sobre esta política o el tratamiento de
+						tus datos, puedes escribirnos a
+						<a href="mailto:info@webgae.com">info@webgae.com</a> o usar el
+						<a href="/contacto">formulario de contacto</a>.
+					</p>
+				</div>
+			</div>
+		</div>
+	</article>
+</Base>
+
+<style>
+	.legal-page {
+		padding: var(--spacing-16) var(--spacing-6) var(--spacing-20);
+	}
+
+	.legal-inner {
+		max-width: 72ch;
+		margin: 0 auto;
+	}
+
+	.legal-header {
+		margin-bottom: var(--spacing-10);
+		padding-bottom: var(--spacing-8);
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
+	.eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-wide);
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-4);
+	}
+
+	.dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--color-accent);
+	}
+
+	.legal-header h1 {
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 4.5vw, 3rem);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		color: var(--color-text);
+		margin-bottom: var(--spacing-3);
+	}
+
+	.legal-meta {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: var(--color-muted);
+	}
+
+	.legal-content {
+		font-size: 1.03125rem;
+		line-height: 1.75;
+		color: var(--color-text);
+	}
+
+	.legal-content p {
+		margin-bottom: 1.4em;
+		color: var(--color-text-secondary);
+	}
+
+	.legal-content h2 {
+		font-family: var(--font-display);
+		font-size: 1.4rem;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		color: var(--color-text);
+		margin-top: 2.2em;
+		margin-bottom: 0.7em;
+	}
+
+	.legal-content ul {
+		margin: 0 0 1.5em;
+		padding-left: 1.4em;
+		color: var(--color-text-secondary);
+	}
+
+	.legal-content li {
+		margin-bottom: 0.6em;
+	}
+
+	.legal-content strong {
+		color: var(--color-text);
+		font-weight: 500;
+	}
+
+	.legal-content a {
+		color: var(--color-accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.legal-contact {
+		margin-top: var(--spacing-10);
+		padding: var(--spacing-6);
+		background: var(--color-surface);
+		border: 1px solid var(--color-line-soft);
+		border-radius: var(--radius-lg);
+	}
+
+	.legal-contact h2 {
+		margin-top: 0;
+	}
+
+	.legal-contact p {
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 640px) {
+		.legal-page {
+			padding: var(--spacing-12) var(--spacing-4) var(--spacing-16);
+		}
+	}
+</style>

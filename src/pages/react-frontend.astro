@@ -1,0 +1,106 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import LandingPage from "../components/LandingPage.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seoTitle = `Desarrollo React y Frontend Moderno | ${siteTitle}`;
+const seoDescription =
+	"Aplicaciones web e interfaces modernas con React, Astro y TypeScript. Rendimiento sobresaliente, arquitectura mantenible y excelente experiencia de usuario.";
+
+const content = {
+	eyebrow: "React / Frontend",
+	title: "Interfaces rápidas y aplicaciones web modernas a medida.",
+	titleMark: "modernas a medida.",
+	lead: "Desarrollamos frontends con React, Astro y TypeScript orientados al rendimiento, la accesibilidad y la mantenibilidad. Ideales para productos digitales, webs de alto tráfico e integraciones con APIs.",
+	primaryLabel: "Contar tu proyecto",
+	primaryUrl: "/contacto",
+	secondaryLabel: "Capacidades",
+	secondaryUrl: "#servicios",
+	heroMeta: [
+		{ label: "React & TypeScript" },
+		{ label: "Astro & SSR" },
+		{ label: "Core Web Vitals" },
+		{ label: "Código mantenible" },
+	],
+	indexLabel: "Stack y enfoque",
+	indexFoot: "Arquitectura moderna adaptada al tamaño real de cada proyecto.",
+	indexItems: [
+		{ kicker: "Interfaces", title: "Componentes reutilizables y sistemas UI", url: "#fe-01" },
+		{ kicker: "Rendimiento", title: "Webs rápidas con Astro y despliegue edge", url: "#fe-02" },
+		{ kicker: "Integraciones", title: "Conexión limpia con APIs y headless CMS", url: "#fe-03" },
+	],
+	sectionEyebrow: "Qué desarrollamos",
+	sectionTitle: "Frontend sólido, pensado para crecer sin acumular deuda técnica.",
+	sectionNote: "TypeScript estricto, accesibilidad base y diseño responsive.",
+	cards: [
+		{
+			id: "fe-01",
+			icon: "code",
+			title: "Aplicaciones y componentes en React",
+			description:
+				"Creamos interfaces interactivas, paneles y bibliotecas de componentes reutilizables con estado predecible y código fácil de evolucionar.",
+			tag: "/01 · react",
+		},
+		{
+			id: "fe-02",
+			icon: "bolt",
+			title: "Webs ultrarrápidas con Astro",
+			description:
+				"Enviamos el mínimo JavaScript necesario al navegador para lograr cargas casi instantáneas y excelentes métricas de rendimiento.",
+			tag: "/02 · velocidad",
+		},
+		{
+			id: "fe-03",
+			icon: "globe",
+			title: "APIs, headless CMS y despliegue cloud",
+			description:
+				"Conectamos tu frontend con CMS headless, bases de datos y servicios externos, listo para desplegar en infraestructura moderna.",
+			tag: "/03 · arquitectura",
+		},
+	],
+	darkEyebrow: "Calidad de ingeniería",
+	darkTitle: "Menos complejidad innecesaria, más velocidad real.",
+	darkTitleAccent: "más velocidad real.",
+	darkLead:
+		"Cada decisión técnica responde a una necesidad del producto: carga más rápida, código comprensible y una experiencia fluida en cualquier dispositivo.",
+	benefits: [
+		{
+			title: "Código limpio y tipado.",
+			description: "Estructura modular en TypeScript pensada para facilitar futuras mejoras.",
+		},
+		{
+			title: "Experiencia fluida.",
+			description: "Interacciones ágiles, estados claros y transiciones cuidadas.",
+		},
+		{
+			title: "Accesibilidad y semántica.",
+			description: "HTML semántico, foco visible y soporte de teclado desde el inicio.",
+		},
+		{
+			title: "Listo para producción.",
+			description: "Compilación optimizada y preparada para entornos cloud y CDN globales.",
+		},
+	],
+	terminalTitle: "webgae — frontend",
+	terminalCommand: "npm run build",
+	terminalRows: [
+		{ key: "stack", value: "React · Astro · TypeScript" },
+		{ key: "rendimiento", value: "mínimo JS en el cliente", accent: true },
+		{ key: "integración", value: "APIs REST y headless CMS" },
+		{ key: "calidad", value: "responsive y accesible" },
+	],
+	terminalStatusKey: "estado",
+	terminalStatusValue: "compilado sin errores",
+	ctaEyebrow: "Siguiente paso",
+	ctaTitle: "¿Tienes un desarrollo frontend en mente?",
+	ctaText: "Cuéntanos el stack actual, los objetivos y los plazos para definir juntos la mejor solución.",
+	ctaLabel: "Solicitar propuesta",
+	ctaUrl: "/contacto",
+};
+---
+
+<Base title={seoTitle} description={seoDescription}>
+	<LandingPage {...content} />
+</Base>

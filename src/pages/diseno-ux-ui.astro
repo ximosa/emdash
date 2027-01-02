@@ -1,0 +1,106 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import LandingPage from "../components/LandingPage.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seoTitle = `Diseño UX/UI centrado en el usuario | ${siteTitle}`;
+const seoDescription =
+	"Diseño de interfaces y experiencia de usuario minimalista, clara y orientada a conversión. Prototipos, sistemas de diseño y diseño responsive.";
+
+const content = {
+	eyebrow: "Diseño UX/UI",
+	title: "Interfaces claras, intuitivas y pensadas para convertir.",
+	titleMark: "pensadas para convertir.",
+	lead: "Diseñamos experiencias digitales sin ruido visual: jerarquía tipográfica limpia, navegación directa y flujos pensados para que tus usuarios entiendan tu propuesta y den el siguiente paso.",
+	primaryLabel: "Hablar de tu diseño",
+	primaryUrl: "/contacto",
+	secondaryLabel: "Cómo trabajamos",
+	secondaryUrl: "#servicios",
+	heroMeta: [
+		{ label: "Enfoque minimalista" },
+		{ label: "Mobile first" },
+		{ label: "Alta conversión" },
+		{ label: "Sistemas de diseño" },
+	],
+	indexLabel: "Áreas UX/UI",
+	indexFoot: "Cada pantalla se diseña con un objetivo claro para el usuario.",
+	indexItems: [
+		{ kicker: "UX", title: "Arquitectura de información y flujos", url: "#ux-01" },
+		{ kicker: "UI", title: "Diseño visual y sistemas coherentes", url: "#ux-02" },
+		{ kicker: "Auditoría", title: "Revisión de usabilidad y mejora continua", url: "#ux-03" },
+	],
+	sectionEyebrow: "Qué incluye",
+	sectionTitle: "Del concepto inicial a una interfaz lista para desarrollar.",
+	sectionNote: "Equilibrio entre estética, claridad y facilidad de uso.",
+	cards: [
+		{
+			id: "ux-01",
+			icon: "check",
+			title: "Experiencia de usuario y prototipado",
+			description:
+				"Definimos la estructura de páginas, navegación y recorridos clave para eliminar fricciones antes de pasar al desarrollo.",
+			tag: "/01 · ux",
+		},
+		{
+			id: "ux-02",
+			icon: "star",
+			title: "Diseño visual e identidad digital",
+			description:
+				"Creamos tipografías, paletas, espaciados y componentes consistentes que funcionan igual de bien en escritorio, tablet y móvil.",
+			tag: "/02 · ui",
+		},
+		{
+			id: "ux-03",
+			icon: "heart",
+			title: "Mejora de webs existentes",
+			description:
+				"Detectamos puntos de fuga, problemas de legibilidad o contraste y rediseñamos las secciones con mayor impacto en tus resultados.",
+			tag: "/03 · optimización",
+		},
+	],
+	darkEyebrow: "Criterio de diseño",
+	darkTitle: "Buen diseño es que el usuario no tenga que pensar.",
+	darkTitleAccent: "no tenga que pensar.",
+	darkLead:
+		"No diseñamos para llenar pantallas de efectos, sino para destacar tu mensaje, generar confianza y facilitar la acción.",
+	benefits: [
+		{
+			title: "Jerarquía clara.",
+			description: "Lo importante destaca primero para facilitar la lectura rápida.",
+		},
+		{
+			title: "Consistencia visual.",
+			description: "Componentes y tokens reutilizables en todo el sitio.",
+		},
+		{
+			title: "Contraste y accesibilidad.",
+			description: "Textos legibles, tamaños cómodos y navegación cuidada.",
+		},
+		{
+			title: "Entrega lista para código.",
+			description: "Diseño realista y alineado con las posibilidades del desarrollo.",
+		},
+	],
+	terminalTitle: "webgae — ux/ui",
+	terminalCommand: "webgae review ui",
+	terminalRows: [
+		{ key: "jerarquía", value: "lectura clara y directa" },
+		{ key: "sistema", value: "componentes y tokens coherentes", accent: true },
+		{ key: "responsive", value: "móvil, tablet y escritorio" },
+		{ key: "objetivo", value: "claridad y conversión" },
+	],
+	terminalStatusKey: "estado",
+	terminalStatusValue: "listo para desarrollo",
+	ctaEyebrow: "Siguiente paso",
+	ctaTitle: "¿Quieres renovar la imagen de tu web?",
+	ctaText: "Envíanos tu web actual o la idea de tu nuevo proyecto y te indicamos cómo mejorarlo.",
+	ctaLabel: "Contactar ahora",
+	ctaUrl: "/contacto",
+};
+---
+
+<Base title={seoTitle} description={seoDescription}>
+	<LandingPage {...content} />
+</Base>

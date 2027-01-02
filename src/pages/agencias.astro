@@ -1,0 +1,106 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import LandingPage from "../components/LandingPage.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seoTitle = `Desarrollo Web Marca Blanca para Agencias | ${siteTitle}`;
+const seoDescription =
+	"Socio técnico de desarrollo web en marca blanca para agencias de marketing y diseño. WordPress, WooCommerce, React y Astro con confidencialidad y plazos claros.";
+
+const content = {
+	eyebrow: "Agencias · Marca Blanca",
+	title: "Tu socio técnico de confianza en marca blanca.",
+	titleMark: "en marca blanca.",
+	lead: "Tú gestionas la estrategia y la relación con tu cliente; nosotros nos encargamos del desarrollo limpio, rápido y puntual bajo tu marca y con total confidencialidad.",
+	primaryLabel: "Hablar de colaboración",
+	primaryUrl: "/contacto",
+	secondaryLabel: "Cómo colaboramos",
+	secondaryUrl: "#servicios",
+	heroMeta: [
+		{ label: "100% marca blanca" },
+		{ label: "Confidencialidad" },
+		{ label: "Plazos claros" },
+		{ label: "WordPress y React" },
+	],
+	indexLabel: "Modelo de colaboración",
+	indexFoot: "Integración ágil con tu equipo de diseño, SEO o cuentas.",
+	indexItems: [
+		{ kicker: "Proyectos", title: "Desarrollo completo llave en mano", url: "#ag-01" },
+		{ kicker: "Bolsa de horas", title: "Soporte técnico recurrente y mejoras", url: "#ag-02" },
+		{ kicker: "Maquetación", title: "De Figma a web rápida y fiel", url: "#ag-03" },
+	],
+	sectionEyebrow: "Servicios para agencias",
+	sectionTitle: "Amplía tu capacidad técnica sin ampliar estructura fija.",
+	sectionNote: "Comunicación directa, entregables claros y cero contacto con tu cliente final.",
+	cards: [
+		{
+			id: "ag-01",
+			icon: "globe",
+			title: "Proyectos cerrados en marca blanca",
+			description:
+				"Presupuesto fijo y calendario definido desde el primer día para webs corporativas, landings y tiendas online de tus clientes.",
+			tag: "/01 · proyecto",
+		},
+		{
+			id: "ag-02",
+			icon: "bolt",
+			title: "Soporte continuo y evolutivos",
+			description:
+				"Resolvemos incidencias, mejoras de rendimiento, cambios de maquetación y mantenimiento técnico cuando tu equipo está saturado.",
+			tag: "/02 · soporte",
+		},
+		{
+			id: "ag-03",
+			icon: "code",
+			title: "Maquetación fiel a tu diseño",
+			description:
+				"Convertimos tus diseños en sitios WordPress, Astro o React rápidos, responsive y listos para que el equipo SEO trabaje sobre una base sólida.",
+			tag: "/03 · frontend",
+		},
+	],
+	darkEyebrow: "Por qué las agencias trabajan con nosotros",
+	darkTitle: "Tu marca siempre delante. Nosotros detrás.",
+	darkTitleAccent: "Nosotros detrás.",
+	darkLead:
+		"Nos adaptamos a vuestras herramientas y forma de trabajar para que la entrega al cliente final sea impecable y sin sorpresas.",
+	benefits: [
+		{
+			title: "Confidencialidad total.",
+			description: "Tu cliente es solo tuyo. Trabajamos de forma discreta bajo tu marca.",
+		},
+		{
+			title: "Estimaciones realistas.",
+			description: "Validamos el alcance técnico antes de presupuestar para evitar desviaciones.",
+		},
+		{
+			title: "Calidad constante.",
+			description: "Código ordenado, pruebas en varios dispositivos y entrega documentada.",
+		},
+		{
+			title: "Flexibilidad por proyecto u horas.",
+			description: "Desde encargos puntuales hasta colaboración continua mes a mes.",
+		},
+	],
+	terminalTitle: "webgae — agencias",
+	terminalCommand: "webgae partner start",
+	terminalRows: [
+		{ key: "visibilidad", value: "100% marca blanca" },
+		{ key: "stack", value: "WordPress · WooCommerce · React · Astro", accent: true },
+		{ key: "facturación", value: "proyecto cerrado o por horas" },
+		{ key: "comunicación", value: "directa con tu equipo" },
+	],
+	terminalStatusKey: "estado",
+	terminalStatusValue: "disponible para agencias",
+	ctaEyebrow: "Colaboración",
+	ctaTitle: "¿Buscas apoyo técnico para tus próximos proyectos?",
+	ctaText: "Escríbenos con el tipo de proyectos que manejáis y vemos cómo encajar la colaboración.",
+	ctaLabel: "Proponer colaboración",
+	ctaUrl: "/contacto",
+};
+---
+
+<Base title={seoTitle} description={seoDescription}>
+	<LandingPage {...content} />
+</Base>

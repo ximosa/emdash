@@ -1,0 +1,471 @@
+---
+import { getSiteSettings } from "emdash";
+import Base from "../layouts/Base.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const seoTitle = `Precios de Diseño y Desarrollo Web | ${siteTitle}`;
+const seoDescription =
+	"Descubre nuestras opciones de facturación por horas o presupuestos fijos para tus proyectos de diseño y desarrollo web.";
+
+const plans = [
+	{
+		name: "Landing Page",
+		subtitle: "Perfecto para promociones y campañas",
+		price: "450 €",
+		unit: "/ proyecto",
+		featured: false,
+		features: [
+			"Diseño personalizado",
+			"Responsive (móvil, tablet y escritorio)",
+			"Formulario de contacto",
+			"Optimización SEO básica",
+			"2 revisiones incluidas",
+			"1 mes de soporte",
+		],
+		cta: "Solicitar presupuesto",
+		href: "/contacto",
+	},
+	{
+		name: "Tienda Online",
+		subtitle: "E-commerce completo con WooCommerce",
+		price: "850 €",
+		unit: "/ proyecto",
+		featured: true,
+		badge: "Más popular",
+		features: [
+			"Hasta 20 productos",
+			"Pasarela de pago integrada",
+			"Gestión de inventario",
+			"Panel de administración",
+			"5 revisiones incluidas",
+			"3 meses de soporte",
+			"Formación incluida",
+		],
+		cta: "Empezar ahora",
+		href: "/contacto",
+	},
+	{
+		name: "Facturación por Horas",
+		subtitle: "Flexibilidad para proyectos personalizados",
+		price: "Desde 25 €",
+		unit: "/ hora",
+		featured: false,
+		features: [
+			"Desarrollo personalizado",
+			"Sin compromiso mínimo",
+			"Pago por trabajo realizado",
+			"Soporte incluido",
+			"Completamente adaptable",
+		],
+		cta: "Consultar disponibilidad",
+		href: "/contacto",
+	},
+];
+
+const guarantees = [
+	{
+		title: "Garantía de satisfacción",
+		description:
+			"Trabajamos con revisiones claras y comunicación continua para que el resultado encaje con lo acordado.",
+	},
+	{
+		title: "Entrega puntual",
+		description:
+			"Definimos fechas realistas desde el inicio y respetamos los plazos acordados.",
+	},
+	{
+		title: "Soporte continuo",
+		description:
+			"Te acompañamos durante el desarrollo y seguimos disponibles tras el lanzamiento.",
+	},
+	{
+		title: "Transparencia total",
+		description:
+			"Sin costes ocultos ni sorpresas en el presupuesto final.",
+	},
+];
+---
+
+<Base title={seoTitle} description={seoDescription}>
+	<section class="pricing-page">
+		<div class="pricing-inner">
+			<header class="pricing-hero">
+				<p class="eyebrow"><span class="dot"></span> Precios</p>
+				<h1>Planes claros y presupuestos sin sorpresas.</h1>
+				<p class="hero-lead">
+					Opciones con precio cerrado para lanzar tu web o tienda online, y
+					facturación por horas si necesitas desarrollo a medida o soporte
+					continuo.
+				</p>
+			</header>
+
+			<div class="plans-grid" aria-label="Planes de precios">
+				{plans.map((plan) => (
+					<article class:list={["plan-card", { "plan-card--featured": plan.featured }]}>
+						<div class="plan-top">
+							<div class="plan-header">
+								<h2>{plan.name}</h2>
+								{plan.badge && <span class="plan-badge">{plan.badge}</span>}
+							</div>
+							<p class="plan-subtitle">{plan.subtitle}</p>
+							<div class="plan-price">
+								<span class="price-value">{plan.price}</span>
+								<span class="price-unit">{plan.unit}</span>
+							</div>
+						</div>
+
+						<ul class="plan-features">
+							{plan.features.map((item) => (
+								<li>
+									<span class="feature-check" aria-hidden="true">→</span>
+									<span>{item}</span>
+								</li>
+							))}
+						</ul>
+
+						<a
+							href={plan.href}
+							class:list={["plan-cta", plan.featured ? "plan-cta--primary" : "plan-cta--secondary"]}
+						>
+							{plan.cta}
+						</a>
+					</article>
+				))}
+			</div>
+
+			<section class="guarantees" aria-labelledby="guarantees-title">
+				<div class="guarantees-head">
+					<p class="eyebrow">Nuestras garantías</p>
+					<h2 id="guarantees-title">Compromiso claro en cada proyecto</h2>
+				</div>
+				<div class="guarantees-grid">
+					{guarantees.map((item, idx) => (
+						<div class="guarantee-card">
+							<span class="guarantee-num">0{idx + 1}</span>
+							<h3>{item.title}</h3>
+							<p>{item.description}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<section class="pricing-cta">
+				<p class="eyebrow">Siguiente paso</p>
+				<h2>¿Listo para empezar tu proyecto?</h2>
+				<p>
+					Cuéntanos qué necesitas y recibe un presupuesto personalizado sin
+					compromiso.
+				</p>
+				<a href="/contacto" class="plan-cta plan-cta--primary cta-inline">
+					Solicitar presupuesto
+				</a>
+			</section>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.pricing-page {
+		padding: var(--spacing-16) var(--spacing-6) var(--spacing-20);
+	}
+
+	.pricing-inner {
+		max-width: var(--wide-width);
+		margin: 0 auto;
+	}
+
+	.pricing-hero {
+		max-width: 720px;
+		margin: 0 auto var(--spacing-14);
+		text-align: center;
+	}
+
+	.eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: 12px;
+		text-transform: uppercase;
+		letter-spacing: var(--tracking-wide);
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-4);
+	}
+
+	.dot {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--color-accent);
+	}
+
+	.pricing-hero h1 {
+		font-family: var(--font-display);
+		font-size: clamp(2.15rem, 5vw, 3.4rem);
+		font-weight: 500;
+		line-height: 1.08;
+		letter-spacing: -0.03em;
+		color: var(--color-text);
+		margin-bottom: var(--spacing-5);
+	}
+
+	.hero-lead {
+		font-size: var(--font-size-lg);
+		line-height: var(--leading-relaxed);
+		color: var(--color-text-secondary);
+	}
+
+	.plans-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--spacing-6);
+		align-items: stretch;
+		margin-bottom: var(--spacing-16);
+	}
+
+	.plan-card {
+		display: flex;
+		flex-direction: column;
+		padding: var(--spacing-8);
+		background: var(--color-surface-raised);
+		border: 1px solid var(--color-line-soft);
+		border-radius: var(--radius-lg);
+		transition:
+			border-color var(--transition-fast),
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.plan-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--color-line);
+		box-shadow: var(--shadow-md);
+	}
+
+	.plan-card--featured {
+		border-color: var(--color-accent);
+		box-shadow: var(--shadow-md);
+	}
+
+	.plan-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--spacing-3);
+		margin-bottom: var(--spacing-2);
+	}
+
+	.plan-header h2 {
+		font-family: var(--font-display);
+		font-size: 1.45rem;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		color: var(--color-text);
+	}
+
+	.plan-badge {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		padding: 3px 8px;
+		border-radius: var(--radius-sm);
+		background: var(--color-accent-soft);
+		color: var(--color-accent);
+		white-space: nowrap;
+	}
+
+	.plan-subtitle {
+		font-size: var(--font-size-sm);
+		color: var(--color-text-secondary);
+		margin-bottom: var(--spacing-6);
+	}
+
+	.plan-price {
+		display: flex;
+		align-items: baseline;
+		gap: var(--spacing-2);
+		padding-bottom: var(--spacing-6);
+		margin-bottom: var(--spacing-6);
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
+	.price-value {
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 3vw, 2.5rem);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		color: var(--color-text);
+	}
+
+	.price-unit {
+		font-family: var(--font-mono);
+		font-size: 13px;
+		color: var(--color-muted);
+	}
+
+	.plan-features {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 var(--spacing-8);
+		display: flex;
+		flex-direction: column;
+		gap: var(--spacing-3);
+		flex: 1;
+	}
+
+	.plan-features li {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--spacing-2);
+		font-size: var(--font-size-sm);
+		line-height: 1.5;
+		color: var(--color-text-secondary);
+	}
+
+	.feature-check {
+		color: var(--color-accent);
+		font-family: var(--font-mono);
+		flex-shrink: 0;
+	}
+
+	.plan-cta {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: var(--spacing-3) var(--spacing-5);
+		border-radius: var(--radius-md);
+		font-size: var(--font-size-sm);
+		font-weight: 500;
+		text-decoration: none;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.plan-cta--primary {
+		background: var(--color-accent);
+		color: var(--color-on-accent);
+		border: 1px solid var(--color-accent);
+	}
+
+	.plan-cta--primary:hover {
+		opacity: 0.92;
+	}
+
+	.plan-cta--secondary {
+		background: var(--color-surface);
+		color: var(--color-text);
+		border: 1px solid var(--color-line);
+	}
+
+	.plan-cta--secondary:hover {
+		background: var(--color-hover);
+	}
+
+	.guarantees {
+		padding: var(--spacing-12) 0;
+		border-top: 1px solid var(--color-line-soft);
+	}
+
+	.guarantees-head {
+		margin-bottom: var(--spacing-8);
+	}
+
+	.guarantees-head h2 {
+		font-family: var(--font-display);
+		font-size: clamp(1.6rem, 3vw, 2.2rem);
+		font-weight: 500;
+		letter-spacing: -0.025em;
+		color: var(--color-text);
+	}
+
+	.guarantees-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: var(--spacing-5);
+	}
+
+	.guarantee-card {
+		padding: var(--spacing-6);
+		background: var(--color-surface);
+		border: 1px solid var(--color-line-soft);
+		border-radius: var(--radius-lg);
+	}
+
+	.guarantee-num {
+		display: inline-block;
+		font-family: var(--font-mono);
+		font-size: 12px;
+		color: var(--color-accent);
+		margin-bottom: var(--spacing-3);
+	}
+
+	.guarantee-card h3 {
+		font-size: 1.05rem;
+		font-weight: 500;
+		color: var(--color-text);
+		margin-bottom: var(--spacing-2);
+	}
+
+	.guarantee-card p {
+		font-size: var(--font-size-sm);
+		line-height: 1.6;
+		color: var(--color-text-secondary);
+	}
+
+	.pricing-cta {
+		margin-top: var(--spacing-10);
+		padding: var(--spacing-12) var(--spacing-8);
+		text-align: center;
+		background: var(--color-surface);
+		border: 1px solid var(--color-line-soft);
+		border-radius: var(--radius-lg);
+	}
+
+	.pricing-cta h2 {
+		font-family: var(--font-display);
+		font-size: clamp(1.6rem, 3vw, 2.25rem);
+		font-weight: 500;
+		letter-spacing: -0.025em;
+		margin-bottom: var(--spacing-3);
+	}
+
+	.pricing-cta p {
+		max-width: 560px;
+		margin: 0 auto var(--spacing-6);
+		color: var(--color-text-secondary);
+		line-height: var(--leading-relaxed);
+	}
+
+	.cta-inline {
+		min-width: 220px;
+	}
+
+	@media (max-width: 960px) {
+		.plans-grid {
+			grid-template-columns: 1fr;
+			max-width: 560px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		.guarantees-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.pricing-page {
+			padding: var(--spacing-12) var(--spacing-4) var(--spacing-16);
+		}
+
+		.guarantees-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.pricing-cta {
+			padding: var(--spacing-8) var(--spacing-5);
+		}
+	}
+</style>
