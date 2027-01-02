@@ -68,368 +68,703 @@ const faqJsonLd = {
 		acceptedAnswer: { "@type": "Answer", text: faq.answer },
 	})),
 };
+
+const serviceCards = [
+	{
+		num: "01",
+		eyebrow: "/01 · tu empresa",
+		title: "Web corporativa",
+		description:
+			"Explica quién eres, qué haces y por qué confiar en ti. Clara, profesional y fácil de entender.",
+		href: "/servicios",
+		icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"></path></svg>',
+	},
+	{
+		num: "02",
+		eyebrow: "/02 · más clientes",
+		title: "Página para captar clientes",
+		description:
+			"Una sola página, enfocada en un objetivo: que te escriban, pidan presupuesto o compren.",
+		href: "/servicios",
+		icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
+	},
+	{
+		num: "03",
+		eyebrow: "/03 · ventas",
+		title: "Tienda online",
+		description:
+			"Vende por internet sin complicaciones: catálogo, pagos y envíos, todo fácil de gestionar por ti.",
+		href: "/servicios",
+		icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12.2 2.4 2.4 4.6-4.8"></path></svg>',
+	},
+];
+
+const processSteps = [
+	{
+		num: "01",
+		title: "Entendemos",
+		description: "Nos cuentas qué necesitas y a quién quieres llegar.",
+		icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m20 20-4.9-4.9"></path></svg>',
+	},
+	{
+		num: "02",
+		title: "Diseñamos",
+		description: "Te mostramos cómo se verá tu web antes de construirla.",
+		icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8M16 7h4M4 17h4M12 17h8"></path><circle cx="14" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>',
+	},
+	{
+		num: "03",
+		title: "Construimos",
+		description: "Hacemos una web rápida, cuidada y perfecta en el móvil y en el ordenador.",
+		icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.8 13.5h6.1L10 21.5l8.2-11h-6.1L13 2.5Z"></path></svg>',
+	},
+	{
+		num: "04",
+		title: "Lanzamos",
+		description: "Tu web sale online y seguimos a tu lado para mejorarla.",
+		icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.2c0 4.3 2.9 7.7 7 9.8 4.1-2.1 7-5.5 7-9.8V6l-7-3Z"></path><path d="m8.8 11.8 2.2 2.2 4.2-4.4"></path></svg>',
+	},
+];
+
+const CHECK_SVG =
+	'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1"></circle><path d="m4.8 8.2 2.1 2.1 4.3-4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+const ARROW_DIAG =
+	'<svg class="service-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>';
 ---
 
 <Base title={seoTitle} description={seoDescription}>
-	<section class="hero">
-		<div class="container hero-inner">
-			<div class="hero-copy" data-hero-in>
-				<span class="eyebrow"><span class="dot"></span> Diseño y desarrollo web · {siteTitle}</span>
-				<h1 class="t-display">
-					Hacemos webs que te traen clientes.
-				</h1>
-				<p class="t-lead">
-					En {siteTitle} diseñamos y desarrollamos tu web de principio a fin: clara,
-					rápida y pensada para que quien te visite termine escribiéndote.
-				</p>
-				<div class="hero-actions">
-					<a href="/contacto" class="btn btn--lg btn--primary">
-						Quiero mi propuesta
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-					</a>
-					<a href="/servicios" class="btn btn--lg btn--outline">Ver servicios</a>
-				</div>
-				<p class="hero-meta">Rápida · Fácil de actualizar · Lista para Google</p>
-			</div>
-
-			<div class="hero-visual" data-hero-in data-delay="1">
-				<div class="window window--dark">
-					<div class="window-bar">
-						<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-						<span class="window-title">webgae — nuevo proyecto</span>
-					</div>
-					<div class="window-body">
-						<div class="window-line">
-							<span class="window-key">$</span>
-							<span class="window-val">webgae nuevo proyecto</span>
-						</div>
-						<hr class="window-rule" />
-						<div class="window-line">
-							<span class="window-key">01</span>
-							<span class="window-val">entendemos tu negocio</span>
-						</div>
-						<div class="window-line">
-							<span class="window-key">02</span>
-							<span class="window-val">diseño claro y a tu medida</span>
-						</div>
-						<div class="window-line">
-							<span class="window-key">03</span>
-							<span class="window-val">web rápida y fácil de usar</span>
-						</div>
-						<div class="window-line">
-							<span class="window-key">04</span>
-							<span class="window-val">lista para Google y para vender</span>
-						</div>
-						<hr class="window-rule" />
-						<div class="window-line">
-							<span class="window-key">$</span>
-							<span class="window-val">
-								publicar tu web <span class="window-cursor" aria-hidden="true"></span>
-							</span>
-						</div>
-					</div>
-				</div>
-				<p class="hero-note">
-					<span class="hero-note-dot" aria-hidden="true"></span>
-					Sin tecnicismos: solo una web que funciona.
-				</p>
-				<a
-					href="https://revision.webgae.com/"
-					class="btn btn--lg btn--primary hero-audit-btn"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					Analiza tu Web
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-				</a>
-			</div>
-		</div>
-	</section>
-
-	<section class="section" id="servicios">
-		<div class="container">
-			<header class="section-head" data-reveal>
-				<div>
-					<span class="eyebrow"><span class="dot"></span> Servicios</span>
-					<h2 class="t-h2">
-						Elige cómo quieres que tu web trabaje para ti.
-					</h2>
-				</div>
-				<a href="/servicios" class="link-arrow">
-					Ver servicios
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-				</a>
-			</header>
-
-			<div class="services-grid" data-stagger>
-				<a href="/servicios" class="card card--interactive service-card">
-					<span class="card__eyebrow">/01 · tu empresa</span>
-					<h3 class="card__title">Web corporativa</h3>
-					<p class="card__body">
-						Explica quién eres, qué haces y por qué confiar en ti. Clara,
-						profesional y fácil de entender.
+	<div class="home-page">
+		<!-- ============================== HERO ============================== -->
+		<section class="hero">
+			<div class="container hero-inner">
+				<div class="hero-copy" data-hero-in>
+					<span class="eyebrow"><span class="dot"></span> Diseño y desarrollo web · {siteTitle}</span>
+					<h1 class="t-display hero-title">
+						Hacemos webs que te <span class="title-mark">traen clientes.</span>
+					</h1>
+					<p class="t-lead hero-lead">
+						En {siteTitle} diseñamos y desarrollamos tu web de principio a fin: clara,
+						rápida y pensada para que quien te visite termine escribiéndote.
 					</p>
-					<span class="card__footer card-link">
-						Explorar
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-					</span>
-				</a>
-				<a href="/servicios" class="card card--interactive service-card">
-					<span class="card__eyebrow">/02 · más clientes</span>
-					<h3 class="card__title">Página para captar clientes</h3>
-					<p class="card__body">
-						Una sola página, enfocada en un objetivo: que te escriban, pidan
-						presupuesto o compren.
-					</p>
-					<span class="card__footer card-link">
-						Explorar
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-					</span>
-				</a>
-				<a href="/servicios" class="card card--interactive service-card">
-					<span class="card__eyebrow">/03 · ventas</span>
-					<h3 class="card__title">Tienda online</h3>
-					<p class="card__body">
-						Vende por internet sin complicaciones: catálogo, pagos y envíos, todo
-						fácil de gestionar por ti.
-					</p>
-					<span class="card__footer card-link">
-						Explorar
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-					</span>
-				</a>
-			</div>
-		</div>
-	</section>
-
-	<section class="band-dark band" id="proceso">
-		<div class="container">
-			<header class="section-head" data-reveal>
-				<div>
-					<span class="eyebrow eyebrow--light"><span class="dot"></span> Cómo trabajamos</span>
-					<h2 class="t-h2">Un proceso simple, claro y sin sorpresas.</h2>
-				</div>
-			</header>
-
-			<ol class="steps" data-stagger>
-				<li>
-					<span class="step-num" aria-hidden="true">01</span>
-					<h3>Entendemos</h3>
-					<p>Nos cuentas qué necesitas y a quién quieres llegar.</p>
-				</li>
-				<li>
-					<span class="step-num" aria-hidden="true">02</span>
-					<h3>Diseñamos</h3>
-					<p>Te mostramos cómo se verá tu web antes de construirla.</p>
-				</li>
-				<li>
-					<span class="step-num" aria-hidden="true">03</span>
-					<h3>Construimos</h3>
-					<p>Hacemos una web rápida, cuidada y perfecta en el móvil y en el ordenador.</p>
-				</li>
-				<li>
-					<span class="step-num" aria-hidden="true">04</span>
-					<h3>Lanzamos</h3>
-					<p>Tu web sale online y seguimos a tu lado para mejorarla.</p>
-				</li>
-			</ol>
-		</div>
-	</section>
-
-	<section class="section" id="proyectos">
-		<div class="container">
-			<header class="section-head" data-reveal>
-				<div>
-					<span class="eyebrow"><span class="dot"></span> Portafolio web</span>
-					<h2 class="t-h2">Proyectos diseñados a medida.</h2>
-				</div>
-				<a href="/contacto" class="link-arrow">
-					Quiero una web así
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-				</a>
-			</header>
-
-			<div data-reveal>
-				<PortfolioSlider />
-			</div>
-		</div>
-	</section>
-
-	<section class="section latest-posts" id="articulos">
-		<div class="container">
-			<header class="section-head" data-reveal>
-				<div>
-					<span class="eyebrow"><span class="dot"></span> Últimos artículos</span>
-					<h2 class="t-h2">Casos reales y consejos, contados en claro.</h2>
-				</div>
-				<a href="/posts" class="link-arrow">
-					Ver el blog
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-				</a>
-			</header>
-
-			{
-				latestPosts.length === 0 ? (
-					<div class="empty-projects card" data-reveal>
-						<p>
-							Muy pronto publicaremos nuevos artículos. ¿Tienes una duda sobre tu
-							web? Escríbenos y te ayudamos.
-						</p>
+					<div class="hero-actions">
+						<a href="/contacto" class="btn btn--lg btn--primary hero-btn">
+							Quiero mi propuesta
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+						</a>
+						<a href="/servicios" class="hero-link">
+							Ver servicios
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+						</a>
 					</div>
-				) : (
-					<div class="project-grid" data-stagger>
-						{latestPosts.map((post) => (
-							<a href={`/posts/${post.id}`} class="card card--interactive project-card">
-								{post.data.featured_image && (
-									<div class="project-media">
-										<Image image={post.data.featured_image} />
-									</div>
-								)}
-								<div class="project-copy">
-									<h3 class="card__title">{post.data.title}</h3>
-									<p class="card__body">
-										{post.data.excerpt || "Leer artículo completo"}
-									</p>
-									<span class="card__footer card-link">
-										Leer artículo
-										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					<ul class="hero-meta" aria-label="Características">
+						<li>
+							<Fragment set:html={CHECK_SVG} />
+							Rápida
+						</li>
+						<li>
+							<Fragment set:html={CHECK_SVG} />
+							Fácil de actualizar
+						</li>
+						<li>
+							<Fragment set:html={CHECK_SVG} />
+							Lista para Google
+						</li>
+					</ul>
+				</div>
+
+				<div class="hero-visual" data-hero-in data-delay="1">
+					<div class="terminal">
+						<div class="window window--dark terminal-window">
+							<div class="window-bar">
+								<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+								<span class="window-title">webgae — nuevo proyecto</span>
+							</div>
+							<div class="window-body terminal-body">
+								<div class="window-line terminal-command">
+									<span class="window-key">$</span>
+									<span class="window-val">webgae nuevo proyecto</span>
+								</div>
+								<hr class="window-rule" />
+								<div class="window-line">
+									<span class="window-key">01</span>
+									<span class="window-val">entendemos tu negocio</span>
+								</div>
+								<div class="window-line">
+									<span class="window-key">02</span>
+									<span class="window-val">diseño claro y a tu medida</span>
+								</div>
+								<div class="window-line">
+									<span class="window-key">03</span>
+									<span class="window-val">web rápida y fácil de usar</span>
+								</div>
+								<div class="window-line">
+									<span class="window-key">04</span>
+									<span class="window-val window-accent">lista para Google y para vender</span>
+								</div>
+								<hr class="window-rule" />
+								<div class="window-line terminal-status">
+									<span class="window-key">$</span>
+									<span class="window-val">
+										publicar tu web <span class="window-cursor" aria-hidden="true"></span>
 									</span>
 								</div>
-							</a>
-						))}
-					</div>
-				)
-			}
-		</div>
-	</section>
-
-	<section class="section faq" id="preguntas">
-		<script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
-		<div class="container faq-grid">
-			<header class="faq-head" data-reveal>
-				<span class="eyebrow"><span class="dot"></span> Preguntas frecuentes</span>
-				<h2 class="t-h2">Resolvemos tus dudas antes de empezar.</h2>
-				<p class="t-body faq-lead">
-					Y si te queda alguna, escríbenos y te la contestamos sin compromiso.
-				</p>
-				<a href="/contacto" class="link-arrow">
-					Hacer mi consulta
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-				</a>
-			</header>
-
-			<div class="faq-list" data-stagger>
-				{faqs.map((faq, index) => (
-					<details class="faq-item" name="faq">
-						<summary class="faq-q">
-							<span class="faq-num" aria-hidden="true">{`/${String(index + 1).padStart(2, "0")}`}</span>
-							<span class="faq-q-text">{faq.question}</span>
-							<span class="faq-icon" aria-hidden="true"></span>
-						</summary>
-						<div class="faq-a">
-							<p>{faq.answer}</p>
+							</div>
 						</div>
-					</details>
-				))}
+					</div>
+					<div class="hero-visual-foot">
+						<p class="hero-note">
+							<span class="hero-note-dot" aria-hidden="true"></span>
+							Sin tecnicismos: solo una web que funciona.
+						</p>
+						<a
+							href="https://revision.webgae.com/"
+							class="btn btn--lg btn--primary hero-btn hero-audit-btn"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Analiza tu Web
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+						</a>
+					</div>
+				</div>
 			</div>
-		</div>
-	</section>
+		</section>
 
-	<section class="cta-wrap" data-reveal>
-		<div class="cta-band">
-			<div class="cta-band__lead">
-				<span class="eyebrow eyebrow--light"><span class="dot"></span> Siguiente paso</span>
-				<h2 class="t-h2">¿Tienes un proyecto en mente?</h2>
-				<p>
-					Cuéntanos qué necesitas y te proponemos un camino claro, sin compromiso.
-				</p>
+		<!-- ============================ SERVICIOS ============================ -->
+		<section class="services-section" id="servicios">
+			<div class="container">
+				<header class="services-head" data-reveal>
+					<div class="services-head__title">
+						<span class="eyebrow"><span class="dot"></span> Servicios</span>
+						<h2 class="t-h2">
+							Elige cómo quieres que tu web trabaje para ti.
+						</h2>
+					</div>
+					<a href="/servicios" class="link-arrow services-head__link">
+						Ver servicios
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</a>
+				</header>
+
+				<div class="services-grid" data-stagger>
+					{serviceCards.map((card) => (
+						<a href={card.href} class="service-card">
+							<div class="service-card__top">
+								<span class="tile-mark" aria-hidden="true" set:html={card.icon} />
+								<span class="service-num" aria-hidden="true">{card.num}</span>
+							</div>
+							<div class="service-card__content">
+								<h3 class="service-card__title">{card.title}</h3>
+								<p class="service-card__body">{card.description}</p>
+							</div>
+							<div class="service-card__foot">
+								<span class="service-tag">{card.eyebrow}</span>
+								<span class="service-foot-action">
+									Explorar
+									<Fragment set:html={ARROW_DIAG} />
+								</span>
+							</div>
+						</a>
+					))}
+				</div>
 			</div>
-			<div class="cta-band__action">
-				<a href="/contacto" class="btn btn--lg btn--zero">
-					Hablemos
-					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
-				</a>
+		</section>
+
+		<!-- ========================== CÓMO TRABAJAMOS ========================== -->
+		<section class="band-dark why" id="proceso">
+			<div class="container">
+				<header class="why-head" data-reveal>
+					<div class="why-head__title">
+						<span class="eyebrow eyebrow--light"><span class="dot"></span> Cómo trabajamos</span>
+						<h2 class="t-h2 why-title">
+							Un proceso simple, claro y <span class="why-accent">sin sorpresas.</span>
+						</h2>
+					</div>
+				</header>
+
+				<ol class="steps" data-stagger>
+					{processSteps.map((step) => (
+						<li class="benefit">
+							<div class="step-top">
+								<span class="benefit__icon" aria-hidden="true" set:html={step.icon} />
+								<span class="step-num" aria-hidden="true">{step.num}</span>
+							</div>
+							<h3 class="benefit__title">{step.title}</h3>
+							<p class="benefit__text">{step.description}</p>
+						</li>
+					))}
+				</ol>
 			</div>
-		</div>
-	</section>
+		</section>
+
+		<!-- ========================== PORTAFOLIO WEB ========================== -->
+		<section class="section portfolio-section" id="proyectos">
+			<div class="container">
+				<header class="services-head" data-reveal>
+					<div class="services-head__title">
+						<span class="eyebrow"><span class="dot"></span> Portafolio web</span>
+						<h2 class="t-h2">Proyectos diseñados a medida.</h2>
+					</div>
+					<a href="/contacto" class="link-arrow services-head__link">
+						Quiero una web así
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</a>
+				</header>
+
+				<div class="portfolio-frame" data-reveal>
+					<PortfolioSlider />
+				</div>
+			</div>
+		</section>
+
+		<!-- ========================= ÚLTIMOS ARTÍCULOS ========================= -->
+		<section class="services-section latest-posts" id="articulos">
+			<div class="container">
+				<header class="services-head" data-reveal>
+					<div class="services-head__title">
+						<span class="eyebrow"><span class="dot"></span> Últimos artículos</span>
+						<h2 class="t-h2">Casos reales y consejos, contados en claro.</h2>
+					</div>
+					<a href="/posts" class="link-arrow services-head__link">
+						Ver el blog
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</a>
+				</header>
+
+				{
+					latestPosts.length === 0 ? (
+						<div class="empty-projects" data-reveal>
+							<p>
+								Muy pronto publicaremos nuevos artículos. ¿Tienes una duda sobre tu
+								web? Escríbenos y te ayudamos.
+							</p>
+						</div>
+					) : (
+						<div class="project-grid" data-stagger>
+							{latestPosts.map((post, i) => (
+								<a href={`/posts/${post.id}`} class="service-card project-card">
+									{post.data.featured_image && (
+										<div class="project-media">
+											<Image image={post.data.featured_image} />
+										</div>
+									)}
+									<div class="project-copy">
+										<h3 class="service-card__title project-title">{post.data.title}</h3>
+										<p class="service-card__body">
+											{post.data.excerpt || "Leer artículo completo"}
+										</p>
+										<div class="service-card__foot">
+											<span class="service-tag">{`/${String(i + 1).padStart(2, "0")} · artículo`}</span>
+											<span class="service-foot-action">
+												Leer artículo
+												<Fragment set:html={ARROW_DIAG} />
+											</span>
+										</div>
+									</div>
+								</a>
+							))}
+						</div>
+					)
+				}
+			</div>
+		</section>
+
+		<!-- ======================= PREGUNTAS FRECUENTES ======================= -->
+		<section class="section faq" id="preguntas">
+			<script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+			<div class="container faq-grid">
+				<header class="faq-head" data-reveal>
+					<span class="eyebrow"><span class="dot"></span> Preguntas frecuentes</span>
+					<h2 class="t-h2">Resolvemos tus dudas antes de empezar.</h2>
+					<p class="t-body faq-lead">
+						Y si te queda alguna, escríbenos y te la contestamos sin compromiso.
+					</p>
+					<a href="/contacto" class="hero-link">
+						Hacer mi consulta
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</a>
+				</header>
+
+				<div class="faq-list" data-stagger>
+					{faqs.map((faq, index) => (
+						<details class="faq-item" name="faq">
+							<summary class="faq-q">
+								<span class="faq-num" aria-hidden="true">{`/${String(index + 1).padStart(2, "0")}`}</span>
+								<span class="faq-q-text">{faq.question}</span>
+								<span class="faq-icon" aria-hidden="true"></span>
+							</summary>
+							<div class="faq-a">
+								<p>{faq.answer}</p>
+							</div>
+						</details>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- ============================== CTA ============================== -->
+		<section class="cta-wrap" data-reveal>
+			<div class="cta-band cta-band--services">
+				<div class="cta-band__lead">
+					<span class="eyebrow eyebrow--light"><span class="dot"></span> Siguiente paso</span>
+					<h2 class="t-h2">¿Tienes un proyecto en mente?</h2>
+					<p>
+						Cuéntanos qué necesitas y te proponemos un camino claro, sin compromiso.
+					</p>
+				</div>
+				<div class="cta-band__action">
+					<a href="/contacto" class="btn btn--lg btn--zero cta-btn">
+						Hablemos
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+					</a>
+				</div>
+			</div>
+		</section>
+	</div>
 </Base>
 
 <style>
-	/* Hero con rejilla técnica muy tenue, como la retícula de Docker */
+	/* ==========================================================================
+	   Página de inicio · lenguaje visual alineado con /servicios (LandingPage).
+	   ========================================================================== */
+
+	.home-page {
+		--svc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.home-page a:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+		border-radius: var(--radius-md);
+	}
+
+	/* ------------------------------- Hero ------------------------------- */
 	.hero {
 		position: relative;
 		overflow: hidden;
+		isolation: isolate;
 		border-bottom: 1px solid var(--color-line-soft);
+		background: var(--color-bg);
+	}
+
+	.hero::before,
+	.hero::after {
+		content: "";
+		position: absolute;
+		z-index: 0;
+		pointer-events: none;
 	}
 
 	.hero::before {
-		content: "";
-		position: absolute;
 		inset: 0;
 		background-image:
 			linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
 			linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
-		background-size: 64px 64px;
-		-webkit-mask-image: radial-gradient(900px 520px at 72% 18%, #000, transparent 78%);
-		mask-image: radial-gradient(900px 520px at 72% 18%, #000, transparent 78%);
-		pointer-events: none;
+		background-size: 56px 56px;
+		-webkit-mask-image: radial-gradient(780px 520px at 12% 10%, #000 20%, transparent 78%);
+		mask-image: radial-gradient(780px 520px at 12% 10%, #000 20%, transparent 78%);
+	}
+
+	.hero::after {
+		right: -8%;
+		top: -24%;
+		width: min(54vw, 760px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background:
+			radial-gradient(
+				circle at 50% 50%,
+				color-mix(in srgb, var(--color-accent) 18%, transparent) 0%,
+				transparent 64%
+			),
+			radial-gradient(
+				circle at 32% 76%,
+				color-mix(in srgb, var(--color-accent-warm) 10%, transparent) 0%,
+				transparent 48%
+			);
+		filter: blur(4px);
 	}
 
 	.hero-inner {
 		position: relative;
+		z-index: 1;
 		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-		gap: clamp(32px, 5vw, 64px);
+		grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+		gap: clamp(40px, 5vw, 80px);
 		align-items: center;
-		padding-block: clamp(56px, 8vw, 104px);
+		padding-block: clamp(56px, 7vw, 104px) clamp(56px, 7vw, 96px);
 	}
 
 	.hero-copy {
 		display: grid;
-		gap: var(--spacing-6);
+		gap: clamp(20px, 2.2vw, 28px);
 		justify-items: start;
 		min-width: 0;
 	}
 
-	.hero-mark {
-		display: grid;
-		place-items: center;
-		width: 46px;
-		height: 46px;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-sm);
-		background: var(--color-surface);
-		color: var(--color-text);
+	.hero-title {
+		max-width: 15ch;
+		font-size: clamp(2.65rem, 4.6vw, 4.6rem);
+		line-height: 1.02;
+		letter-spacing: -0.038em;
+		text-wrap: balance;
 	}
 
-	.hero-mark-svg {
-		width: 28px;
+	.title-mark {
+		color: var(--color-accent);
+		background: linear-gradient(
+			to top,
+			color-mix(in srgb, var(--color-accent) 18%, transparent) 0 26%,
+			transparent 26%
+		);
+		padding-inline: 0.04em;
+		margin-inline: -0.04em;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	.hero-lead {
+		max-width: 50ch;
+		font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+		line-height: 1.55;
+		text-wrap: pretty;
 	}
 
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 12px;
+		align-items: center;
+		gap: 14px 24px;
+		margin-top: 2px;
+	}
+
+	.hero-btn {
+		min-height: 48px;
+		padding: 14px 20px;
+		gap: 10px;
+		border-radius: var(--radius-md);
+		font-size: 0.9375rem;
+		box-shadow: 0 16px 30px -16px color-mix(in srgb, var(--color-accent) 90%, transparent);
+		transition:
+			background-color var(--motion-fast) ease,
+			border-color var(--motion-fast) ease,
+			transform 0.25s var(--svc-ease),
+			box-shadow 0.25s var(--svc-ease);
+	}
+
+	.hero-btn :global(svg) {
+		width: 15px;
+		height: 15px;
+		transition: transform 0.25s var(--svc-ease);
+	}
+
+	.hero-btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 20px 32px -16px color-mix(in srgb, var(--color-accent) 95%, transparent);
+	}
+
+	.hero-btn:hover :global(svg) {
+		transform: translateX(4px);
+	}
+
+	.hero-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		padding-block: 6px;
+		border-bottom: 1px solid var(--color-line-strong);
+		color: var(--color-text);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: none;
+		transition:
+			color var(--motion-fast) ease,
+			border-color var(--motion-fast) ease;
+	}
+
+	.hero-link :global(svg) {
+		width: 14px;
+		height: 14px;
+		transition: transform 0.25s var(--svc-ease);
+	}
+
+	.hero-link:hover {
+		color: var(--color-accent);
+		border-color: var(--color-accent);
+	}
+
+	.hero-link:hover :global(svg) {
+		transform: translateX(3px);
 	}
 
 	.hero-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 10px;
+		margin: 4px 0 0;
+		padding: 0;
+		list-style: none;
 		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.06em;
+		font-size: 0.69rem;
+		letter-spacing: 0.045em;
 		text-transform: uppercase;
 		color: var(--color-muted);
 	}
 
+	.hero-meta li {
+		display: inline-flex;
+		align-items: center;
+		gap: 7px;
+		padding: 7px 11px 7px 9px;
+		border: 1px solid var(--color-line-soft);
+		border-radius: var(--radius-pill);
+		background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+		white-space: nowrap;
+	}
+
+	.hero-meta :global(svg) {
+		width: 14px;
+		height: 14px;
+		flex: none;
+		color: var(--color-accent);
+	}
+
+	/* Visual terminal del hero */
 	.hero-visual {
 		display: grid;
-		gap: 14px;
+		gap: 18px;
 		min-width: 0;
+	}
+
+	.terminal {
+		position: relative;
+		min-width: 0;
+	}
+
+	.terminal::before {
+		content: "";
+		position: absolute;
+		inset: 14% -7% -12% 8%;
+		z-index: 0;
+		border-radius: 50%;
+		background: radial-gradient(ellipse at center, rgba(71, 91, 255, 0.38) 0%, transparent 68%);
+		filter: blur(42px);
+		opacity: 0.58;
+		pointer-events: none;
+	}
+
+	.terminal-window {
+		position: relative;
+		z-index: 1;
+		background: linear-gradient(180deg, #1b1b1e 0%, #131315 100%);
+		box-shadow: 12px 12px 0 0 var(--color-accent);
+		--color-win-ink: #fffdfa;
+		--color-win-muted: rgba(255, 253, 250, 0.52);
+		--color-win-line: rgba(255, 253, 250, 0.11);
+		--color-win-accent: #aab3ff;
+	}
+
+	.terminal-window::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto 0;
+		z-index: 2;
+		height: 2px;
+		background: linear-gradient(90deg, var(--color-accent) 0%, rgba(71, 91, 255, 0.1) 60%, transparent 100%);
+	}
+
+	.terminal-window .window-bar {
+		padding: 14px 20px;
+		gap: 12px;
+	}
+
+	.terminal-window .window-dots i {
+		width: 7px;
+		height: 7px;
+	}
+
+	.terminal-window .window-title {
+		font-size: 0.625rem;
+		letter-spacing: 0.1em;
+		color: var(--color-win-muted);
+	}
+
+	.terminal-body {
+		padding: 22px 24px 24px;
+		font-size: 0.875rem;
+		line-height: 1.7;
+	}
+
+	.terminal-body .window-line {
+		grid-template-columns: 36px minmax(0, 1fr);
+		gap: 14px;
+		padding: 6px 0;
+	}
+
+	.terminal-body .window-line.terminal-command {
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 12px;
+		align-items: center;
+		padding: 0 0 2px;
+	}
+
+	.terminal-command .window-key {
+		color: #aab3ff;
+		font-weight: 500;
+	}
+
+	.terminal-command .window-val {
+		color: #fffdfa;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+	}
+
+	.terminal-body .window-rule {
+		margin: 14px 0;
+	}
+
+	.terminal-body .window-key {
+		color: var(--color-win-muted);
+	}
+
+	.terminal-body .window-val {
+		color: rgba(255, 253, 250, 0.94);
+	}
+
+	.terminal-body .window-accent {
+		color: #aab3ff;
+	}
+
+	.terminal-body .terminal-status {
+		padding-bottom: 0;
+	}
+
+	.terminal-body .terminal-status .window-val {
+		color: #fffdfa;
+	}
+
+	.terminal-body .window-cursor {
+		width: 8px;
+		height: 1em;
+		vertical-align: -2px;
+		background: #aab3ff;
+	}
+
+	.hero-visual-foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px 16px;
+		padding-top: 6px;
 	}
 
 	.hero-note {
 		display: flex;
 		align-items: center;
 		gap: 8px;
+		margin: 0;
 		font-family: var(--font-mono);
 		font-size: 11px;
 		letter-spacing: 0.06em;
@@ -438,140 +773,440 @@ const faqJsonLd = {
 	}
 
 	.hero-note-dot {
-		width: 6px;
-		height: 6px;
+		width: 7px;
+		height: 7px;
 		flex: none;
 		border-radius: 50%;
 		background: var(--color-accent-warm);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent-warm) 20%, transparent);
 	}
 
 	.hero-audit-btn {
-		justify-self: start;
+		flex: none;
 	}
 
-	/* Servicios */
-	.services-grid {
+	/* ---------------------- Secciones con puntos (Servicios / Artículos) ---------------------- */
+	.services-section {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(64px, 7.5vw, 110px);
+		border-bottom: 1px solid var(--color-line-soft);
+		background: var(--color-bg-subtle);
+		scroll-margin-top: 88px;
+	}
+
+	.services-section::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background-image: radial-gradient(var(--color-line) 1px, transparent 1.5px);
+		background-size: 22px 22px;
+		opacity: 0.55;
+		-webkit-mask-image: radial-gradient(900px 560px at 50% 0%, #000, transparent 82%);
+		mask-image: radial-gradient(900px 560px at 50% 0%, #000, transparent 82%);
+	}
+
+	.services-section > .container {
+		position: relative;
+	}
+
+	.services-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 22px 48px;
+		margin-bottom: clamp(34px, 4.4vw, 56px);
+	}
+
+	.services-head__title {
+		display: grid;
+		gap: 16px;
+		justify-items: start;
+		max-width: 760px;
+	}
+
+	.services-head h2 {
+		max-width: 21ch;
+		font-size: clamp(2.05rem, 3.7vw, 3.35rem);
+		line-height: 1.07;
+	}
+
+	.services-head__link {
+		margin-bottom: 6px;
+	}
+
+	/* -------------------------- Tarjetas /servicios -------------------------- */
+	.services-grid,
+	.project-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 16px;
+		gap: clamp(16px, 1.8vw, 24px);
 	}
 
 	.service-card {
-		min-height: 270px;
-		color: var(--color-text);
+		position: relative;
+		display: flex;
+		flex-direction: column;
 		text-decoration: none;
+		color: var(--color-text);
+		min-width: 0;
+		min-height: clamp(350px, 31vw, 410px);
+		padding: clamp(24px, 2.4vw, 32px);
+		overflow: hidden;
+		isolation: isolate;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		background: var(--color-surface-raised);
+		box-shadow: var(--shadow-soft);
+		transition:
+			transform var(--motion-base) var(--motion-ease-out),
+			box-shadow var(--motion-base) var(--motion-ease-out),
+			border-color var(--motion-fast) ease;
+	}
+
+	.service-card::before {
+		content: "";
+		position: absolute;
+		inset: 0 0 auto 0;
+		z-index: 2;
+		height: 3px;
+		background: var(--color-accent);
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform var(--motion-base) var(--motion-ease-out);
+	}
+
+	.service-card::after {
+		content: "";
+		position: absolute;
+		right: -70px;
+		top: -70px;
+		z-index: 0;
+		width: 220px;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: radial-gradient(
+			circle,
+			color-mix(in srgb, var(--color-accent) 17%, transparent) 0%,
+			transparent 68%
+		);
+		pointer-events: none;
+		transition: transform var(--motion-base) var(--motion-ease-out);
+	}
+
+	.service-card > * {
+		position: relative;
+		z-index: 1;
 	}
 
 	.service-card:hover {
 		color: var(--color-text);
+		transform: translateY(-6px);
+		border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-line));
+		box-shadow:
+			10px 10px 0 0 var(--color-card-shadow),
+			var(--shadow-soft);
 	}
 
-	.card-link {
+	.service-card:hover::before {
+		transform: scaleX(1);
+	}
+
+	.service-card:hover::after {
+		transform: scale(1.35);
+	}
+
+	.service-card__top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: clamp(28px, 3vw, 40px);
+	}
+
+	.tile-mark {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 56px;
+		height: 56px;
+		border-radius: 50%;
+		background: var(--color-ink);
+		color: var(--color-bg);
+		box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-ink) 8%, transparent);
+		transition: transform var(--motion-base) var(--motion-ease-out);
+	}
+
+	.tile-mark :global(svg) {
+		width: 24px;
+		height: 24px;
+	}
+
+	.service-card:hover .tile-mark {
+		transform: translateY(-4px) rotate(-6deg);
+	}
+
+	.service-num {
+		font-family: var(--font-display);
+		font-size: clamp(3.4rem, 4.6vw, 4.8rem);
+		font-weight: 300;
+		line-height: 0.78;
+		letter-spacing: -0.06em;
+		color: color-mix(in srgb, var(--color-accent) 7%, transparent);
+		-webkit-text-stroke: 1.2px var(--color-line-strong);
+		font-variant-numeric: tabular-nums;
+		pointer-events: none;
+		transition:
+			color var(--motion-base) ease,
+			-webkit-text-stroke-color var(--motion-base) ease;
+	}
+
+	.service-card:hover .service-num {
+		color: color-mix(in srgb, var(--color-accent) 16%, transparent);
+		-webkit-text-stroke-color: var(--color-accent);
+	}
+
+	.service-card__content {
+		display: grid;
+		gap: 13px;
+		margin-bottom: 24px;
+	}
+
+	.service-card__title {
+		max-width: 18ch;
+		margin: 0;
+		font-size: clamp(1.45rem, 1.8vw, 1.75rem);
+		font-weight: 400;
+		line-height: 1.18;
+		letter-spacing: -0.025em;
+		color: var(--color-text);
+		text-wrap: balance;
+	}
+
+	.service-card__body {
+		max-width: 38ch;
+		margin: 0;
+		font-size: 0.9375rem;
+		line-height: 1.66;
+		color: var(--color-text-secondary);
+		text-wrap: pretty;
+	}
+
+	.service-card__foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-top: auto;
+		padding-top: 18px;
+		border-top: 1px solid var(--color-line-soft);
+	}
+
+	.service-tag {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.service-foot-action {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
 		font-family: var(--font-mono);
-		font-size: 11px;
+		font-size: 0.68rem;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--color-accent);
 	}
 
-	.card-link svg {
-		width: 13px;
-		height: 13px;
-		transition: transform var(--motion-fast) var(--motion-ease-out);
+	.service-card :global(.service-arrow) {
+		flex: none;
+		width: 16px;
+		height: 16px;
+		color: var(--color-accent);
+		transition: transform var(--motion-base) var(--motion-ease-out);
 	}
 
-	.card--interactive:hover .card-link svg {
-		transform: translateX(3px);
+	.service-card:hover :global(.service-arrow) {
+		transform: translate(3px, -3px);
 	}
 
-	/* Banda oscura del método */
-	.band {
-		padding-block: clamp(56px, 8vw, 112px);
+	/* ----------------------- Banda oscura (Cómo trabajamos) ----------------------- */
+	.why {
+		position: relative;
+		overflow: hidden;
+		padding-block: clamp(64px, 8vw, 112px);
 	}
 
-	.band .section-head {
-		margin-bottom: clamp(32px, 5vw, 56px);
+	.why::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background-image:
+			linear-gradient(to right, rgba(255, 253, 250, 0.045) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(255, 253, 250, 0.045) 1px, transparent 1px);
+		background-size: 64px 64px;
+		-webkit-mask-image: radial-gradient(ellipse 70% 74% at 80% 30%, #000, transparent 82%);
+		mask-image: radial-gradient(ellipse 70% 74% at 80% 30%, #000, transparent 82%);
+	}
+
+	.why::after {
+		content: "";
+		position: absolute;
+		right: -16%;
+		top: -24%;
+		width: min(62vw, 760px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		pointer-events: none;
+		background: radial-gradient(circle, rgba(71, 91, 255, 0.32) 0%, transparent 66%);
+		filter: blur(10px);
+	}
+
+	.why > .container {
+		position: relative;
+		z-index: 1;
+	}
+
+	.why-head {
+		margin-bottom: clamp(36px, 4.5vw, 56px);
+	}
+
+	.why-head__title {
+		display: grid;
+		gap: 18px;
+		justify-items: start;
+	}
+
+	.why-title {
+		max-width: 19ch;
+		font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+		line-height: 1.05;
+		color: var(--bd-ink, #fffdfa);
+	}
+
+	.why-accent {
+		color: #aab3ff;
 	}
 
 	.steps {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
-	.steps li {
-		padding: 0 24px;
-		border-left: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
+	.benefit {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+		padding: 24px 24px 26px;
+		border: 1px solid rgba(255, 253, 250, 0.12);
+		border-radius: 18px;
+		background: linear-gradient(
+			180deg,
+			rgba(255, 253, 250, 0.055) 0%,
+			rgba(255, 253, 250, 0.02) 100%
+		);
+		transition:
+			border-color var(--motion-fast) ease,
+			background-color var(--motion-fast) ease,
+			transform var(--motion-base) var(--motion-ease-out);
 	}
 
-	.steps li:first-child {
-		padding-left: 0;
-		border-left: 0;
+	.benefit:hover {
+		transform: translateY(-3px);
+		border-color: rgba(170, 179, 255, 0.55);
+		background-color: rgba(71, 91, 255, 0.1);
 	}
 
-	.steps li:last-child {
-		padding-right: 0;
+	.step-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		margin-bottom: 24px;
+	}
+
+	.benefit__icon {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 40px;
+		height: 40px;
+		border: 1px solid rgba(170, 179, 255, 0.28);
+		border-radius: 12px;
+		background: rgba(71, 91, 255, 0.16);
+		color: #c2c9ff;
+	}
+
+	.benefit__icon :global(svg) {
+		width: 20px;
+		height: 20px;
 	}
 
 	.step-num {
-		display: block;
-		margin-bottom: var(--spacing-6);
 		font-family: var(--font-display);
-		font-size: clamp(3rem, 5vw, 4.5rem);
+		font-size: 2rem;
 		font-weight: 300;
 		line-height: 1;
-		letter-spacing: -0.05em;
-		color: var(--bd-ink, #fffdfa);
+		letter-spacing: -0.04em;
+		color: rgba(255, 253, 250, 0.34);
 		font-variant-numeric: tabular-nums;
 	}
 
-	.steps h3 {
-		margin-bottom: var(--spacing-2);
-		font-size: 1.25rem;
-		font-weight: 400;
+	.benefit__title {
+		margin: 0 0 8px;
+		font-family: var(--font-display);
+		font-size: clamp(1.1rem, 1.35vw, 1.28rem);
+		font-weight: 500;
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+		color: var(--bd-ink, #fffdfa);
 	}
 
-	.steps p {
-		font-size: 0.9375rem;
-		line-height: 1.6;
+	.benefit__text {
+		margin: 0;
+		font-size: 0.92rem;
+		line-height: 1.62;
+		color: var(--bd-muted, rgba(255, 253, 250, 0.68));
 	}
 
-	/* Proyectos (la barra sticky del header deja aire al saltar al ancla) */
+	/* -------------------------- Portafolio web -------------------------- */
+	.portfolio-section {
+		border-bottom: 1px solid var(--color-line-soft);
+	}
+
 	#proyectos,
 	#articulos {
 		scroll-margin-top: 88px;
 	}
 
-	/* Últimos artículos */
+	/* ------------------------- Últimos artículos ------------------------- */
 	.latest-posts {
-		border-top: 1px solid var(--color-line-soft);
-	}
-
-	.project-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 16px;
+		border-top: 0;
 	}
 
 	.project-card {
+		min-height: 0;
 		padding: 0;
-		overflow: hidden;
-		color: var(--color-text);
-		text-decoration: none;
 	}
 
-	.project-card:hover {
-		color: var(--color-text);
+	.project-card::after {
+		display: none;
 	}
 
 	.project-media {
 		overflow: hidden;
-		border-bottom: 1px solid var(--color-line);
+		border-bottom: 1px solid var(--color-line-soft);
 		background: var(--color-bg-subtle);
 	}
 
@@ -583,32 +1218,42 @@ const faqJsonLd = {
 	}
 
 	.project-card:hover .project-media :global(img) {
-		transform: scale(1.03);
+		transform: scale(1.035);
 	}
 
 	.project-copy {
 		display: flex;
 		flex-direction: column;
 		flex: 1;
-		padding: var(--spacing-6);
+		gap: 12px;
+		padding: clamp(20px, 2vw, 26px);
 	}
 
-	.project-copy .card__title {
-		margin-top: 0;
+	.project-title {
+		max-width: none;
+		font-size: clamp(1.22rem, 1.45vw, 1.4rem);
 	}
 
-	.project-copy .card-link {
-		margin-top: auto;
-		padding-top: var(--spacing-6);
+	.project-copy .service-card__body {
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 
 	.empty-projects {
-		display: flex;
-		align-items: center;
-		gap: var(--spacing-4);
+		padding: var(--spacing-8);
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-card);
+		background: var(--color-surface-raised);
+		color: var(--color-text-secondary);
 	}
 
-	/* Preguntas frecuentes */
+	/* ----------------------- Preguntas frecuentes ----------------------- */
+	.faq {
+		scroll-margin-top: 88px;
+	}
+
 	.faq-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -624,6 +1269,8 @@ const faqJsonLd = {
 
 	.faq-head .t-h2 {
 		max-width: 18ch;
+		font-size: clamp(2rem, 3.4vw, 3rem);
+		line-height: 1.08;
 	}
 
 	.faq-lead {
@@ -636,6 +1283,11 @@ const faqJsonLd = {
 
 	.faq-item {
 		border-bottom: 1px solid var(--color-line);
+		transition: background-color var(--motion-fast) ease;
+	}
+
+	.faq-item:hover {
+		background: color-mix(in srgb, var(--color-accent-soft) 50%, transparent);
 	}
 
 	.faq-q {
@@ -643,7 +1295,7 @@ const faqJsonLd = {
 		grid-template-columns: 2.25rem minmax(0, 1fr) auto;
 		gap: var(--spacing-4);
 		align-items: start;
-		padding: 22px 0;
+		padding: 22px 10px;
 		list-style: none;
 		cursor: pointer;
 	}
@@ -654,7 +1306,7 @@ const faqJsonLd = {
 
 	.faq-q:focus-visible {
 		outline: 2px solid var(--color-accent);
-		outline-offset: 4px;
+		outline-offset: 2px;
 		border-radius: var(--radius-sm);
 	}
 
@@ -664,6 +1316,11 @@ const faqJsonLd = {
 		line-height: 2.1;
 		letter-spacing: var(--tracking-label);
 		color: var(--color-muted);
+		transition: color var(--motion-fast) ease;
+	}
+
+	.faq-item[open] .faq-num {
+		color: var(--color-accent);
 	}
 
 	.faq-q-text {
@@ -679,13 +1336,17 @@ const faqJsonLd = {
 	.faq-icon {
 		position: relative;
 		flex: none;
-		width: 26px;
-		height: 26px;
+		width: 28px;
+		height: 28px;
 		margin-top: 1px;
 		border: 1px solid var(--color-line);
 		border-radius: var(--radius-pill);
 		color: var(--color-accent);
-		transition: border-color 0.2s ease;
+		background: var(--color-surface-raised);
+		transition:
+			border-color 0.2s ease,
+			background-color 0.2s ease,
+			color 0.2s ease;
 	}
 
 	.faq-icon::before,
@@ -710,11 +1371,13 @@ const faqJsonLd = {
 
 	.faq-item:hover .faq-icon,
 	.faq-q:focus-visible .faq-icon {
-		border-color: var(--color-line-strong);
+		border-color: var(--color-accent);
 	}
 
 	.faq-item[open] .faq-icon {
 		border-color: var(--color-accent);
+		background: var(--color-accent);
+		color: var(--color-on-accent);
 	}
 
 	.faq-item[open] .faq-icon::after {
@@ -724,7 +1387,7 @@ const faqJsonLd = {
 
 	.faq-a {
 		max-width: 60ch;
-		padding: 0 40px 24px calc(2.25rem + var(--spacing-4));
+		padding: 0 44px 24px calc(2.25rem + var(--spacing-4) + 10px);
 		font-size: 0.9375rem;
 		line-height: 1.65;
 		color: var(--color-text-secondary);
@@ -735,11 +1398,6 @@ const faqJsonLd = {
 		color: inherit;
 	}
 
-	/* La barra del header es sticky (68px): dejamos aire al saltar al ancla */
-	.faq {
-		scroll-margin-top: 88px;
-	}
-
 	@media (min-width: 961px) {
 		.faq-head {
 			position: sticky;
@@ -747,47 +1405,135 @@ const faqJsonLd = {
 		}
 	}
 
-	/* CTA azul */
+	/* -------------------------------- CTA -------------------------------- */
 	.cta-wrap {
 		max-width: var(--wide-width);
 		margin: 0 auto;
-		padding: 0 var(--spacing-4) clamp(48px, 6vw, 72px);
+		padding: clamp(24px, 4vw, 48px) var(--spacing-4) clamp(56px, 7vw, 88px);
 	}
 
-	/* Responsive */
-	@media (max-width: 960px) {
-		.hero-inner {
-			grid-template-columns: 1fr;
-			padding-block: clamp(40px, 6vw, 72px);
-		}
+	.cta-wrap .cta-band--services {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		min-height: clamp(280px, 30vw, 360px);
+		padding: clamp(36px, 6vw, 76px);
+	}
 
+	.cta-wrap .cta-band--services > * {
+		position: relative;
+		z-index: 1;
+	}
+
+	.cta-wrap .cta-band--services::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background: repeating-radial-gradient(
+			circle at 86% 50%,
+			transparent 0 73px,
+			rgba(255, 255, 255, 0.11) 74px 75px
+		);
+		opacity: 0.85;
+	}
+
+	.cta-wrap .cta-band--services::after {
+		content: "";
+		position: absolute;
+		right: 6%;
+		top: 50%;
+		z-index: -1;
+		width: 240px;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		transform: translateY(-50%);
+		background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, transparent 68%);
+		pointer-events: none;
+	}
+
+	.cta-wrap .cta-band__lead {
+		gap: 18px;
+		max-width: 48ch;
+	}
+
+	.cta-wrap .cta-band--services .t-h2 {
+		max-width: 15ch;
+		font-size: clamp(2.2rem, 3.9vw, 3.7rem);
+		line-height: 1.02;
+	}
+
+	.cta-wrap .cta-band--services p {
+		max-width: 42ch;
+		font-size: 1.02rem;
+		line-height: 1.6;
+	}
+
+	.cta-btn {
+		min-height: 52px;
+		padding: 15px 22px;
+		gap: 10px;
+		border-radius: var(--radius-md);
+		font-size: 1rem;
+		font-weight: 600;
+		box-shadow: 0 18px 32px -18px rgba(16, 16, 16, 0.48);
+		transition:
+			transform 0.25s var(--svc-ease),
+			box-shadow 0.25s var(--svc-ease),
+			background-color var(--motion-fast) ease,
+			border-color var(--motion-fast) ease;
+	}
+
+	.cta-btn :global(svg) {
+		width: 16px;
+		height: 16px;
+		transition: transform 0.25s var(--svc-ease);
+	}
+
+	.cta-btn:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 22px 36px -18px rgba(16, 16, 16, 0.55);
+	}
+
+	.cta-btn:hover :global(svg) {
+		transform: translateX(4px);
+	}
+
+	.cta-wrap .cta-band--services a:focus-visible {
+		outline-color: #fffdfa;
+	}
+
+	/* ----------------------------- Responsive ----------------------------- */
+	@media (max-width: 1040px) {
 		.services-grid,
 		.project-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
+		.services-grid .service-card:last-child {
+			grid-column: 1 / -1;
+			min-height: 0;
+		}
+	}
+
+	@media (max-width: 1020px) {
+		.hero-inner {
+			grid-template-columns: minmax(0, 1fr);
+			gap: clamp(36px, 6vw, 56px);
+		}
+
+		.hero-title {
+			max-width: 18ch;
+			font-size: clamp(2.8rem, 6.2vw, 4.1rem);
+		}
+
+		.hero-visual {
+			max-width: 620px;
+		}
+
 		.steps {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-		.steps li {
-			padding: 24px;
-			border-left: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
-			border-top: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
-		}
-
-		.steps li:nth-child(odd) {
-			padding-left: 0;
-			border-left: 0;
-		}
-
-		.steps li:nth-child(even) {
-			padding-right: 0;
-		}
-
-		.steps li:nth-child(-n + 2) {
-			padding-top: 0;
-			border-top: 0;
 		}
 
 		.faq-grid {
@@ -795,69 +1541,132 @@ const faqJsonLd = {
 		}
 	}
 
-	@media (max-width: 640px) {
-		.hero-mark {
-			width: 40px;
-			height: 40px;
-		}
-
-		.hero-mark-svg {
-			width: 24px;
-		}
-
+	@media (max-width: 720px) {
 		.services-grid,
-		.project-grid,
+		.project-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.service-card,
+		.services-grid .service-card:last-child {
+			grid-column: auto;
+			min-height: 0;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.hero-inner {
+			padding-block: 44px 56px;
+			gap: 36px;
+		}
+
+		.hero-title {
+			font-size: clamp(2.35rem, 9.4vw, 3rem);
+			letter-spacing: -0.035em;
+		}
+
+		.terminal-window {
+			box-shadow: 8px 8px 0 0 var(--color-accent);
+		}
+
+		.terminal-body {
+			padding: 18px 16px 20px;
+			font-size: 0.8125rem;
+		}
+
+		.hero-visual-foot {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.hero-audit-btn {
+			width: 100%;
+			justify-content: center;
+		}
+
+		.services-section {
+			padding-block: 56px 64px;
+		}
+
+		.services-head h2 {
+			font-size: clamp(1.9rem, 8vw, 2.4rem);
+		}
+
+		.why {
+			padding-block: 60px 64px;
+		}
+
+		.why-title {
+			font-size: clamp(2rem, 8.4vw, 2.6rem);
+		}
+
 		.steps {
 			grid-template-columns: 1fr;
-		}
-
-		.steps li {
-			padding: 20px 0;
-			border-left: 0;
-			border-top: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
-		}
-
-		.steps li:nth-child(2),
-		.steps li:nth-child(3) {
-			padding-top: 20px;
-			border-top: 1px solid var(--bd-line, rgba(255, 253, 250, 0.18));
-		}
-
-		.steps li:first-child {
-			padding-top: 0;
-			border-top: 0;
-		}
-
-		.steps li:last-child {
-			padding-bottom: 0;
-		}
-
-		.steps li:nth-child(odd),
-		.steps li:nth-child(even) {
-			padding-left: 0;
-			padding-right: 0;
+			gap: 12px;
 		}
 
 		.faq-q {
 			grid-template-columns: 1.75rem minmax(0, 1fr) auto;
 			gap: var(--spacing-3);
-			padding: 18px 0;
+			padding: 18px 6px;
 		}
 
 		.faq-a {
-			padding: 0 0 20px calc(1.75rem + var(--spacing-3));
+			padding: 0 0 20px calc(1.75rem + var(--spacing-3) + 6px);
+		}
+
+		.cta-wrap {
+			padding: 24px 16px 56px;
+		}
+
+		.cta-wrap .cta-band--services {
+			min-height: 0;
+			padding: 32px 24px 28px;
+		}
+
+		.cta-wrap .cta-band--services .t-h2 {
+			font-size: clamp(2rem, 9vw, 2.6rem);
+		}
+
+		.cta-wrap .cta-band--services .cta-band__action,
+		.cta-wrap .cta-btn {
+			width: 100%;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.project-card:hover .project-media :global(img),
-		.card--interactive:hover .card-link svg {
-			transform: none;
-		}
-
+		.hero-btn,
+		.hero-btn :global(svg),
+		.hero-link,
+		.hero-link :global(svg),
+		.service-card,
+		.service-card::before,
+		.service-card::after,
+		.tile-mark,
+		.service-num,
+		.service-card :global(.service-arrow),
+		.benefit,
+		.project-card .project-media :global(img),
+		.cta-btn,
+		.cta-btn :global(svg),
+		.faq-icon,
 		.faq-icon::before,
 		.faq-icon::after {
 			transition: none;
+		}
+
+		.hero-btn:hover,
+		.cta-btn:hover,
+		.benefit:hover,
+		.service-card:hover,
+		.service-card:hover .tile-mark,
+		.service-card:hover :global(.service-arrow),
+		.service-card:hover::after,
+		.project-card:hover .project-media :global(img),
+		.hero-btn:hover :global(svg),
+		.hero-link:hover :global(svg),
+		.cta-btn:hover :global(svg) {
+			transform: none;
 		}
 	}
 </style>
