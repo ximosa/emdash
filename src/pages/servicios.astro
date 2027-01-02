@@ -7,7 +7,7 @@ import { resolveBlogSiteIdentity } from "../utils/site-identity";
 const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const seoTitle = `Servicios | ${siteTitle}`;
 const seoDescription =
-	"Webs corporativas, páginas para captar clientes, tiendas online y proyectos a medida. Te acompañamos desde la idea hasta el lanzamiento.";
+	"Webs corporativas, WordPress a medida, tiendas online WooCommerce, React/Frontend, diseño UX/UI, marca blanca para agencias, SEO técnico y mantenimiento.";
 
 const content = {
 	eyebrow: "Servicios",
@@ -27,13 +27,15 @@ const content = {
 	indexLabel: "Índice de servicios",
 	indexFoot: "Elige cómo quieres que tu web trabaje para ti.",
 	indexItems: [
-		{ kicker: "Editable", title: "Web que puedes actualizar tú mismo", url: "#servicio-01" },
-		{ kicker: "Velocidad", title: "Webs ultrarrápidas y seguras", url: "#servicio-02" },
-		{ kicker: "A medida", title: "Hecho a tu medida", url: "#servicio-03" },
+		{ kicker: "CMS", title: "WordPress a medida", url: "#servicio-04" },
+		{ kicker: "E-commerce", title: "Tiendas online WooCommerce", url: "#servicio-05" },
+		{ kicker: "Frontend", title: "React, Astro y TypeScript", url: "#servicio-06" },
+		{ kicker: "Diseño", title: "Diseño UX/UI y conversión", url: "#servicio-07" },
+		{ kicker: "Partners", title: "Agencias (Marca Blanca)", url: "#servicio-08" },
 	],
 	sectionEyebrow: "Servicios",
 	sectionTitle: "Elige cómo quieres que tu web trabaje para ti.",
-	sectionNote: "Te acompañamos desde la idea hasta el lanzamiento.",
+	sectionNote: "Te acompañamos desde la estrategia y el diseño hasta el lanzamiento y la mejora continua.",
 	cards: [
 		{
 			id: "servicio-01",
@@ -42,6 +44,7 @@ const content = {
 			description:
 				"Sube noticias, cambia fotos o añade servicios sin depender de nadie. Te dejamos un panel fácil de usar y una web rápida y segura.",
 			tag: "/01 · editable",
+			anchor: "/contacto",
 		},
 		{
 			id: "servicio-02",
@@ -50,6 +53,7 @@ const content = {
 			description:
 				"Tu web carga al instante, aguanta visitas masivas y está protegida frente a ataques. Ideal si tu web es clave para tu negocio.",
 			tag: "/02 · velocidad",
+			anchor: "/contacto",
 		},
 		{
 			id: "servicio-03",
@@ -58,6 +62,61 @@ const content = {
 			description:
 				"Si tu proyecto no encaja en una solución estándar, lo construimos desde cero pensando en lo que necesitas hoy y en lo que necesitarás mañana.",
 			tag: "/03 · a medida",
+			anchor: "/contacto",
+		},
+		{
+			id: "servicio-04",
+			icon: "globe",
+			title: "WordPress a medida",
+			description:
+				"Webs corporativas y blogs ligeros con bloques editables, sin plantillas pesadas y preparados para posicionar y escalar sin problemas.",
+			tag: "/04 · wordpress",
+			anchor: "/wordpress/",
+		},
+		{
+			id: "servicio-05",
+			icon: "star",
+			title: "Tiendas online WooCommerce",
+			description:
+				"E-commerce optimizados para vender: catálogo claro, pasarelas de pago seguras (Stripe, PayPal, Redsys), stock, envíos y formación incluida.",
+			tag: "/05 · e-commerce",
+			anchor: "/woocommerce/",
+		},
+		{
+			id: "servicio-06",
+			icon: "code",
+			title: "React y Frontend moderno",
+			description:
+				"Interfaces rápidas y aplicaciones web a medida con React, Astro y TypeScript. Mínimo JavaScript en cliente y código fácil de mantener.",
+			tag: "/06 · frontend",
+			anchor: "/react-frontend/",
+		},
+		{
+			id: "servicio-07",
+			icon: "heart",
+			title: "Diseño UX/UI y conversión",
+			description:
+				"Estructura clara, jerarquía tipográfica limpia y recorridos pensados para reducir fricciones y convertir más visitas en consultas o ventas.",
+			tag: "/07 · ux/ui",
+			anchor: "/diseno-ux-ui/",
+		},
+		{
+			id: "servicio-08",
+			icon: "check",
+			title: "Agencias (Marca Blanca)",
+			description:
+				"Tu socio técnico discreto: desarrollo de proyectos cerrados, maquetación fiel a tu diseño y soporte evolutivo 100% bajo tu marca.",
+			tag: "/08 · agencias",
+			anchor: "/agencias/",
+		},
+		{
+			id: "servicio-09",
+			icon: "bolt",
+			title: "SEO técnico y mantenimiento",
+			description:
+				"Core Web Vitals, estructura semántica, migraciones sin pérdida de tráfico, copias de seguridad y soporte continuo para que tu web siga al día.",
+			tag: "/09 · soporte",
+			anchor: "/contacto",
 		},
 	],
 	darkEyebrow: "Por qué notarás la diferencia",
